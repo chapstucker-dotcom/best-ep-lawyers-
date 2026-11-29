@@ -16,12 +16,15 @@ import SearchFilters from './SearchFilters';
 import Footer from './Footer';
 
 import { getAllFirms } from '@/services/firmService';
+import { supabase } from '@/lib/supabase';
 import {
   categories,
   getPracticeAreaTitle,
 } from '../data/categories';
 import { articles } from '../data/articles';
 import {
+  getMarketByKey,
+  getMarketByName,
   getMarketForPracticeArea,
   getPracticeAreaByValue,
 } from '../data/platformModel';
@@ -144,7 +147,24 @@ const rotateFeaturedFirms = (
   ];
 };
 
+type PaidPlacement = {
+  firm_id: string;
+  legal_market: string;
+  plan_key: "category-featured" | "category-exclusive";
+};
+
+type CommercialHomepageFirm = Firm & {
+  paidPlacementMarket?: string;
+};
+
 const getFeaturedCategory = (firm: Firm): string => {
+  const purchasedMarket =
+    (firm as CommercialHomepageFirm).paidPlacementMarket;
+
+  if (purchasedMarket) {
+    return getMarketByKey(purchasedMarket)?.name ?? purchasedMarket;
+  }
+
   const exclusiveCategory = getLocalExclusiveShowcase(firm.id)?.exclusiveCategory?.trim();
 
   if (exclusiveCategory) return exclusiveCategory;
@@ -218,6 +238,8 @@ export default function AppLayout() {
   const navigate = useNavigate();
   const location = useLocation();
   const [firms, setFirms] = useState<Firm[]>([]);
+  const [paidPlacements, setPaidPlacements] =
+    useState<PaidPlacement[] | null>(null);
   const [loading, setLoading] = useState(true);
   const [featuredStartIndex, setFeaturedStartIndex] = useState(0);
   const [featuredPaused, setFeaturedPaused] = useState(false);
@@ -273,10 +295,32 @@ export default function AppLayout() {
     const loadFirms = async () => {
       setLoading(true);
 
-      const { data, error } =
-        await getAllFirms();
+      const [firmResult, placementResult] =
+        await Promise.all([
+          getAllFirms(),
+          supabase
+            ? supabase.rpc("get_public_paid_premium_placements")
+            : Promise.resolve({
+                data: null,
+                error: { message: "Placement verification unavailable" },
+              }),
+        ]);
+
+      const { data, error } = firmResult;
 
       if (!active) return;
+
+      if (placementResult.error) {
+        console.error(
+          "Unable to verify commercial homepage placements:",
+          placementResult.error
+        );
+        setPaidPlacements(null);
+      } else {
+        setPaidPlacements(
+          (placementResult.data ?? []) as PaidPlacement[]
+        );
+      }
 
       if (error) {
         console.error(
@@ -384,14 +428,118 @@ export default function AppLayout() {
     setSortBy('relevance');
   };
 
+  const paidPlacementsByFirm = useMemo(
+    () => new Map(
+      (paidPlacements ?? []).map(
+        (placement) => [placement.firm_id, placement]
+      )
+    ),
+    [paidPlacements]
+  );
+
+  const purchasedExclusiveMarkets = useMemo(
+    () => new Set(
+      (paidPlacements ?? [])
+        .filter(
+          (placement) =>
+            placement.plan_key === "category-exclusive"
+        )
+        .map((placement) => placement.legal_market)
+    ),
+    [paidPlacements]
+  );
+
   const matchedFirms = useMemo(() => firms.flatMap((firm) => {
     const categoryScore = scoreDirectoryCategory(firm, selectedCategory);
     const textScore = scoreDirectoryText(firm, searchQuery);
-    const matchesFeatured = !featuredOnly || Boolean(firm.is_featured || firm.featured) ||
-      getPlanRules(getFirmPlanKey(firm)).featuredPlacement;
-    if (!categoryScore || !textScore || !matchesFeatured || (freeConsultationOnly && firm.consultation_free !== true)) return [];
-    return [{ firm, score: categoryScore + textScore }];
-  }), [firms, searchQuery, selectedCategory, featuredOnly, freeConsultationOnly]);
+
+    const selectedMarket =
+      getMarketByKey(selectedCategory) ??
+      getMarketForPracticeArea(selectedCategory);
+
+    const placement = paidPlacementsByFirm.get(firm.id);
+    const rules = getPlanRules(getFirmPlanKey(firm));
+
+    const promotionCategory = getFeaturedCategory(firm);
+
+    const promotionalMarket =
+      getMarketByKey(promotionCategory) ??
+      getMarketByName(promotionCategory) ??
+      getMarketForPracticeArea(promotionCategory) ??
+      getMarketForPracticeArea(
+        getLocalExclusiveShowcase(firm.id)?.exclusivePracticeArea
+      ) ??
+      getMarketByName(firm.primary_category ?? firm.category) ??
+      getMarketForPracticeArea(firm.primary_category ?? firm.category);
+
+    const broadDirectory =
+      selectedCategory === "all" && !searchQuery;
+
+    const outsidePurchasedMarket =
+      Boolean(placement) &&
+      !broadDirectory &&
+      placement?.legal_market !== selectedMarket?.key;
+
+    const competingPromotion =
+      !placement &&
+      Boolean(
+        (selectedMarket &&
+          purchasedExclusiveMarkets.has(selectedMarket.key)) ||
+        (promotionalMarket &&
+          purchasedExclusiveMarkets.has(promotionalMarket.key))
+      );
+
+    const hasPremiumPresentation =
+      rules.featuredPlacement ||
+      rules.categoryOwner ||
+      Boolean(firm.is_featured || firm.featured || firm.is_exclusive);
+
+    const suppressPremium =
+      hasPremiumPresentation &&
+      (
+        paidPlacements === null ||
+        outsidePurchasedMarket ||
+        competingPromotion
+      );
+
+    const displayedFirm = suppressPremium
+      ? ({
+          ...firm,
+          plan: "free",
+          plan_key: "free",
+          is_featured: false,
+          featured: false,
+          is_exclusive: false,
+          exclusive: false,
+        } as Firm)
+      : firm;
+
+    const matchesFeatured =
+      !featuredOnly ||
+      Boolean(displayedFirm.is_featured || displayedFirm.featured) ||
+      getPlanRules(getFirmPlanKey(displayedFirm)).featuredPlacement;
+
+    if (
+      !categoryScore ||
+      !textScore ||
+      !matchesFeatured ||
+      (freeConsultationOnly && firm.consultation_free !== true)
+    ) return [];
+
+    return [{
+      firm: displayedFirm,
+      score: categoryScore + textScore,
+    }];
+  }), [
+    firms,
+    searchQuery,
+    selectedCategory,
+    featuredOnly,
+    freeConsultationOnly,
+    paidPlacements,
+    paidPlacementsByFirm,
+    purchasedExclusiveMarkets,
+  ]);
 
   const sortedFirms = useMemo(() => {
     const sorted = matchedFirms.map(({ firm }) => firm);
@@ -456,6 +604,8 @@ export default function AppLayout() {
   }, [matchedFirms, sortBy]);
 
   const homepageExclusiveFirms = useMemo(() => {
+    if (paidPlacements === null) return [];
+
     const homepageGoldIds = [
       CESAR_ORNELAS_DEMO_FIRM_ID,
       LABINOTI_DEMO_FIRM_ID,
@@ -464,40 +614,124 @@ export default function AppLayout() {
       CARTER_DEMO_FIRM_ID,
     ];
 
-    const eligible = homepageGoldIds
+    const purchased = firms.flatMap(
+      (firm): CommercialHomepageFirm[] => {
+        const placement = paidPlacementsByFirm.get(firm.id);
+
+        if (placement?.plan_key !== "category-exclusive") {
+          return [];
+        }
+
+        return [{
+          ...firm,
+          paidPlacementMarket: placement.legal_market,
+        }];
+      }
+    ).sort((a, b) =>
+      String(a.name ?? "").localeCompare(String(b.name ?? ""))
+    );
+
+    const promotional = homepageGoldIds
       .map((id) => firms.find((firm) =>
         firm.id === id &&
         getPlanRules(getFirmPlanKey(firm)).categoryOwner
       ))
-      .filter((firm): firm is Firm => firm !== undefined);
+      .filter((firm): firm is Firm => firm !== undefined)
+      .filter((firm) => {
+        if (paidPlacementsByFirm.has(firm.id)) return false;
 
-    if (eligible.length <= 1) return eligible;
-    const offset = exclusiveVisitOffset % eligible.length;
-    return [...eligible.slice(offset), ...eligible.slice(0, offset)];
-  }, [firms, exclusiveVisitOffset]);
+        const category = getFeaturedCategory(firm);
+
+        const market =
+          getMarketByName(category) ??
+          getMarketForPracticeArea(category) ??
+          getMarketForPracticeArea(
+            getLocalExclusiveShowcase(firm.id)?.exclusivePracticeArea
+          ) ??
+          getMarketByName(firm.primary_category ?? firm.category) ??
+          getMarketForPracticeArea(firm.primary_category ?? firm.category);
+
+        return !market ||
+          !purchasedExclusiveMarkets.has(market.key);
+      });
+
+    const rotate = (items: Firm[]): Firm[] => {
+      if (items.length <= 1) return items;
+      const offset = exclusiveVisitOffset % items.length;
+      return [...items.slice(offset), ...items.slice(0, offset)];
+    };
+
+    return [
+      ...rotate(purchased),
+      ...rotate(promotional).slice(
+        0,
+        Math.max(0, 5 - purchased.length)
+      ),
+    ];
+  }, [
+    firms,
+    paidPlacements,
+    paidPlacementsByFirm,
+    purchasedExclusiveMarkets,
+    exclusiveVisitOffset,
+  ]);
 
   const homepageFeaturedFirms = useMemo(() => {
-    const rotatingFeatured = rotateFeaturedFirms(
-      firms
-        .filter((firm) => {
-          const rules = getPlanRules(
-            getFirmPlanKey(firm)
-          );
+    if (paidPlacements === null) return [];
 
-          return (
-            rules.featuredPlacement &&
-            !rules.categoryOwner
-          );
-        })
-        .sort((a, b) =>
-          String(a.name ?? '').localeCompare(
-            String(b.name ?? '')
-          )
-        )
+    const eligible = firms.flatMap(
+      (firm): CommercialHomepageFirm[] => {
+        const placement = paidPlacementsByFirm.get(firm.id);
+
+        if (placement) {
+          return placement.plan_key === "category-featured"
+            ? [{
+                ...firm,
+                paidPlacementMarket: placement.legal_market,
+              }]
+            : [];
+        }
+
+        const rules = getPlanRules(getFirmPlanKey(firm));
+
+        if (!rules.featuredPlacement || rules.categoryOwner) {
+          return [];
+        }
+
+        const category = getFeaturedCategory(firm);
+
+        const market =
+          getMarketByName(category) ??
+          getMarketForPracticeArea(category) ??
+          getMarketForPracticeArea(
+            getLocalExclusiveShowcase(firm.id)?.exclusivePracticeArea
+          ) ??
+          getMarketByName(firm.primary_category ?? firm.category) ??
+          getMarketForPracticeArea(firm.primary_category ?? firm.category);
+
+        if (
+          market &&
+          purchasedExclusiveMarkets.has(market.key)
+        ) {
+          return [];
+        }
+
+        return [firm];
+      }
     );
 
-    return rotatingFeatured;
-  }, [firms]);
+    return rotateFeaturedFirms(
+      eligible.sort((a, b) =>
+        String(a.name ?? "").localeCompare(String(b.name ?? ""))
+      )
+    );
+  }, [
+    firms,
+    paidPlacements,
+    paidPlacementsByFirm,
+    purchasedExclusiveMarkets,
+  ]);
+
 
   const canRotateFeatured = homepageFeaturedFirms.length > 3;
   const visibleFeaturedFirms = useMemo(() => {
@@ -571,7 +805,7 @@ export default function AppLayout() {
 
                 <p className="mb-7 text-center text-xs text-slate-300">Gold and Silver designations reflect advertising placements, not legal ability or professional rankings.</p>
                 <div className="grid gap-x-2.5 gap-y-7 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
-                  {homepageExclusiveFirms.slice(0, 5).map((firm) => {
+                  {homepageExclusiveFirms.map((firm) => {
                     const category = getFeaturedCategory(firm);
                     const logo = getHomepageFirmLogo(firm);
                     const location = getHomepageFirmLocation(firm);

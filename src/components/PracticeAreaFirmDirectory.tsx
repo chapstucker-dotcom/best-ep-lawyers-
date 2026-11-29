@@ -19,6 +19,7 @@ import { Link } from "react-router-dom";
 import type { Firm } from "../data/types";
 import type { PracticeAreaPageData } from "../data/practiceAreaPages";
 import { getAllFirms } from "../services/firmService";
+import { supabase } from "@/lib/supabase";
 import seoFirmSnapshot from "../data/seoFirmSnapshot.json";
 import { piFirmPublishedPracticeAreas } from "../data/piFirmPublishedPracticeAreas";
 import { trackEvent } from "@/services/analyticsService";
@@ -35,7 +36,14 @@ type Props = {
   page: PracticeAreaPageData;
 };
 
+type PaidPlacement = {
+  firm_id: string;
+  legal_market: string;
+  plan_key: "category-featured" | "category-exclusive";
+};
+
 type PublicFirm = Firm & {
+  paidPlacement?: PaidPlacement;
   category?: string;
   categories?: string[];
   specialties?: string[];
@@ -251,6 +259,18 @@ function isExclusiveForPracticeArea(
     return false;
   }
 
+  if (firm.paidPlacement) {
+    const resolution = resolvePracticeAreaPage(
+      page.path,
+      page.shortTitle
+    );
+
+    return (
+      firm.paidPlacement.plan_key === "category-exclusive" &&
+      firm.paidPlacement.legal_market === resolution.market?.key
+    );
+  }
+
   const showcase = getLocalExclusiveShowcase(String(firm.id ?? ""));
   const exclusivePracticeArea = showcase?.exclusivePracticeArea?.trim();
 
@@ -313,13 +333,38 @@ export default function PracticeAreaFirmDirectory({
   const [loading, setLoading] =
     useState(false);
 
+  const [paidPlacements, setPaidPlacements] =
+    useState<PaidPlacement[] | null>(null);
+
   useEffect(() => {
     let active = true;
 
     const loadFirms = async () => {
       try {
-        const { data, error } =
-          await getAllFirms();
+        const [firmResult, placementResult] =
+          await Promise.all([
+            getAllFirms(),
+            supabase
+            ? supabase.rpc("get_public_paid_premium_placements")
+            : Promise.resolve({
+                data: null,
+                error: { message: "Placement verification unavailable" },
+              }),
+          ]);
+
+        const { data, error } = firmResult;
+
+        if (placementResult.error) {
+          if (active) setPaidPlacements(null);
+          console.error(
+            "Unable to verify paid commercial placements:",
+            placementResult.error
+          );
+        } else if (active) {
+          setPaidPlacements(
+            (placementResult.data ?? []) as PaidPlacement[]
+          );
+        }
 
         if (error) {
           console.error(
@@ -353,11 +398,72 @@ export default function PracticeAreaFirmDirectory({
   }, []);
 
   const matchingFirms = useMemo(() => {
-    const matched = firms.filter(
-      (firm) =>
-        firm?.name &&
-        matchesPracticeArea(firm, page)
+    const market = pageResolution.market?.key;
+
+    const exclusivePlacement = (paidPlacements ?? []).find(
+      (placement) =>
+        placement.legal_market === market &&
+        placement.plan_key === "category-exclusive"
     );
+
+    const placementsByFirm = new Map(
+      (paidPlacements ?? []).map(
+        (placement) => [placement.firm_id, placement]
+      )
+    );
+
+    const matched = firms
+      .filter(
+        (firm) =>
+          firm?.name &&
+          matchesPracticeArea(firm, page)
+      )
+      .map((firm): PublicFirm => {
+        const placement = placementsByFirm.get(firm.id);
+
+        if (
+          placement &&
+          placement.legal_market === market
+        ) {
+          return {
+            ...firm,
+            plan: placement.plan_key,
+            plan_key: placement.plan_key,
+            paidPlacement: placement,
+          };
+        }
+
+        const product = getCommercialProductForFirm(firm);
+
+        const competingPromotion =
+          Boolean(exclusivePlacement) &&
+          firm.id !== exclusivePlacement?.firm_id &&
+          product.premium;
+
+        const outsidePurchasedMarket =
+          Boolean(placement) &&
+          placement?.legal_market !== market;
+
+        if (
+          competingPromotion ||
+          outsidePurchasedMarket ||
+          (paidPlacements === null && product.premium)
+        ) {
+          // Presentation only. Never downgrade the
+          // underlying firm or remove its profile.
+          return {
+            ...firm,
+            plan: "free",
+            plan_key: "free",
+            is_featured: false,
+            featured: false,
+            is_exclusive: false,
+            exclusive: false,
+          };
+        }
+
+        return firm;
+      });
 
     const alphabetical = (
       a: PublicFirm,
@@ -419,15 +525,24 @@ export default function PracticeAreaFirmDirectory({
       )
       .sort(alphabetical);
 
+    const paidFeatured = featuredFirms.filter(
+      (firm) => Boolean(firm.paidPlacement)
+    );
+
+    const promotionalFeatured = featuredFirms.filter(
+      (firm) => !firm.paidPlacement
+    );
+
     return [
       ...exclusiveFirms,
+      ...paidFeatured,
       ...premierFirms,
-      ...featuredFirms,
+      ...promotionalFeatured,
       ...expertFirms,
       ...ordinaryExclusiveFirms,
       ...freeFirms,
     ].slice(0, 12);
-  }, [firms, page]);
+  }, [firms, page, pageResolution, paidPlacements]);
   useEffect(() => {
     if (loading || matchingFirms.length === 0) {
       return;

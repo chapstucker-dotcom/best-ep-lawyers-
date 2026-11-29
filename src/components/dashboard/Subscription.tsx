@@ -54,6 +54,26 @@ import {
   useToast,
 } from "@/hooks/use-toast";
 
+const PREMIUM_TERMS_VERSION = "epbl-membership-v1";
+
+// Purchasing remains disabled until final terms are published
+// and the complete payment workflow is validated.
+const PREMIUM_TERMS_READY: boolean = false;
+
+type PremiumReservation = {
+  request_id: string;
+  firm_id: string;
+  plan_key: string;
+  legal_market: string;
+  monthly_amount_cents: number;
+  status: string;
+  expires_at: string;
+  terms_accepted: boolean;
+};
+
+const isPremiumPlan = (plan: string) =>
+  ["category-featured", "category-exclusive"].includes(plan);
+
 const PLAN_LABELS: Record<string, string> = {
   free: "Free Listing",
   expert: "Expert",
@@ -142,6 +162,11 @@ export const Subscription =
       status: string;
       created_at: string;
     }[]>([]);
+    const [premiumReservations, setPremiumReservations] =
+      useState<PremiumReservation[]>([]);
+
+    const [termsAccepted, setTermsAccepted] = useState(false);
+
     const [requestBusy, setRequestBusy] = useState(false);
     const [requestsReady, setRequestsReady] = useState(false);
     const [requestError, setRequestError] = useState("");
@@ -345,24 +370,38 @@ export const Subscription =
     const refreshPlanRequests = async () => {
       if (!supabase || !firmId) return;
 
-      const { data, error } = await supabase.rpc(
-        "get_firm_plan_change_requests",
-        { p_firm_id: firmId }
-      );
+      const [requestResult, inventoryResult] =
+        await Promise.all([
+          supabase.rpc(
+            "get_firm_plan_change_requests",
+            { p_firm_id: firmId }
+          ),
+          supabase.rpc(
+            "get_premium_reservation_status",
+            { p_firm_id: firmId }
+          ),
+        ]);
+
+      const error =
+        requestResult.error || inventoryResult.error;
 
       if (error) {
         setRequestsReady(false);
         setRequestError(error.message);
+        setPremiumReservations([]);
         return;
       }
 
-      setPlanRequests(data || []);
+      setPlanRequests(requestResult.data || []);
+      setPremiumReservations(inventoryResult.data || []);
       setRequestsReady(true);
       setRequestError("");
     };
 
     useEffect(() => {
       setPlanRequests([]);
+      setPremiumReservations([]);
+      setTermsAccepted(false);
       setRequestsReady(false);
       if (user && firmId) void refreshPlanRequests();
     }, [user, firmId]);
@@ -370,6 +409,114 @@ export const Subscription =
     const pendingRequest = planRequests.find(
       (request) => request.status === "pending"
     );
+
+    const pendingReservation = premiumReservations.find(
+      (reservation) =>
+        reservation.request_id === pendingRequest?.id &&
+        reservation.firm_id === firmId
+    );
+
+    useEffect(() => {
+      setTermsAccepted(false);
+    }, [pendingRequest?.id]);
+
+    const premiumCheckoutProtected =
+      pendingReservation?.status === "checkout_pending" ||
+      pendingReservation?.status === "active";
+
+    const premiumApprovalExpired =
+      pendingReservation?.status === "approval_expired" ||
+      (
+        pendingReservation?.status === "approved" &&
+        Date.parse(pendingReservation.expires_at) <= Date.now()
+      );
+
+    const canPurchasePremium =
+      Boolean(pendingReservation) &&
+      !premiumApprovalExpired &&
+      (
+        pendingReservation?.status === "approved" ||
+        pendingReservation?.status === "checkout_pending"
+      );
+
+    const handlePremiumPurchase = async () => {
+      if (
+        !PREMIUM_TERMS_READY ||
+        !supabase ||
+        !user ||
+        !pendingRequest ||
+        !pendingReservation ||
+        !requestsReady ||
+        !canPurchasePremium ||
+        !termsAccepted ||
+        requestBusy
+      ) return;
+
+      setRequestBusy(true);
+      setRequestError("");
+
+      try {
+        const { data, error } =
+          await supabase.functions.invoke(
+            "create-premium-checkout",
+            {
+              body: {
+                requestId: pendingRequest.id,
+                termsVersion: PREMIUM_TERMS_VERSION,
+                termsAccepted: true,
+              },
+            }
+          );
+
+        if (error) {
+          let serverMessage = "";
+
+          const context =
+            (error as { context?: Response }).context;
+
+          if (context && typeof context.json === "function") {
+            try {
+              const payload = await context.json();
+
+              if (typeof payload?.error === "string") {
+                serverMessage = payload.error;
+              }
+            } catch {
+              // Preserve the original error.
+            }
+          }
+
+          throw new Error(serverMessage || error.message);
+        }
+
+        if (typeof data?.url !== "string") {
+          throw new Error("Checkout did not return a payment URL.");
+        }
+
+        const checkoutUrl = new URL(data.url);
+
+        if (
+          checkoutUrl.protocol !== "https:" ||
+          checkoutUrl.hostname !== "checkout.stripe.com"
+        ) {
+          throw new Error("Invalid Stripe checkout URL.");
+        }
+
+        window.location.assign(checkoutUrl.toString());
+
+      } catch (error) {
+        const message =
+          error instanceof Error
+            ? error.message
+            : "Unable to start premium checkout.";
+
+        await refreshPlanRequests();
+        setRequestError(message);
+
+      } finally {
+        setRequestBusy(false);
+      }
+    };
 
     const handlePlanRequest = async (planId: string) => {
       if (!supabase || !firmId || !user || requestBusy ||
@@ -855,18 +1002,166 @@ export const Subscription =
                     pendingRequest.requested_plan}
                 </strong>
               </p>
-              <p className="text-sm text-gray-600">
-                Your request is being reviewed. Your existing
-                membership remains active until the change is completed.
-              </p>
-              <Button
-                type="button"
-                variant="outline"
-                disabled={requestBusy}
-                onClick={() => void cancelPlanRequest(pendingRequest.id)}
-              >
-                Cancel Request
-              </Button>
+              {!pendingReservation && (
+                <p className="text-sm text-gray-600">
+                  Your request is being reviewed. Your existing
+                  membership remains active until the change
+                  is completed.
+                </p>
+              )}
+
+              {pendingReservation && (
+                <div className="space-y-3 rounded-lg border p-4">
+                  <p className="font-semibold">
+                    {premiumApprovalExpired
+                      ? "Availability Approval Expired"
+                      : pendingReservation.status === "approved"
+                        ? "Availability Approved"
+                        : pendingReservation.status === "checkout_pending"
+                          ? "Checkout Pending"
+                          : pendingReservation.status}
+                  </p>
+
+                  <p className="text-sm">
+                    Legal market:{" "}
+                    <strong className="capitalize">
+                      {pendingReservation.legal_market.replace(/-/g, " ")}
+                    </strong>
+                  </p>
+
+                  <p className="text-xl font-bold text-[#1FA8A1]">
+                    {(pendingReservation.monthly_amount_cents / 100)
+                      .toLocaleString("en-US", {
+                        style: "currency",
+                        currency: "USD",
+                      })}/month
+                  </p>
+
+                  {pendingReservation.status === "approved" && (
+                    <p className="text-sm text-gray-600">
+                      Approval expires:{" "}
+                      {new Date(
+                        pendingReservation.expires_at
+                      ).toLocaleString()}
+                    </p>
+                  )}
+
+                  {premiumApprovalExpired && (
+                    <p className="text-sm text-gray-600">
+                      Cancel this request and submit a new
+                      availability request.
+                    </p>
+                  )}
+
+                  {canPurchasePremium && (
+                    <>
+                      <div className="space-y-2 rounded-md bg-gray-50 p-3 text-sm">
+                        <p className="font-semibold">
+                          Premium Membership Purchase
+                        </p>
+                        <p>
+                          Your subscription renews monthly at
+                          the displayed price until cancelled.
+                          Your premium placement applies to the
+                          approved legal market.
+                        </p>
+                        <p>
+                          Paid placement is advertising, not a
+                          professional ranking or guarantee of
+                          consultations, clients or results.
+                        </p>
+                        <p>
+                          Membership activation requires verified
+                          Stripe payment.
+                        </p>
+                      </div>
+
+                      {!PREMIUM_TERMS_READY && (
+                        <p className="text-sm text-gray-600">
+                          Purchasing will be enabled once the
+                          membership terms and payment workflow
+                          are finalized.
+                        </p>
+                      )}
+
+                      <label className="flex items-start gap-3 text-sm">
+                        <input
+                          type="checkbox"
+                          className="mt-1 h-4 w-4"
+                          checked={termsAccepted}
+                          disabled={!PREMIUM_TERMS_READY || requestBusy}
+                          onChange={(event) =>
+                            setTermsAccepted(event.target.checked)
+                          }
+                        />
+                        <span>
+                          I am authorized to purchase this
+                          membership for my firm and accept the
+                          <a
+                            href="/terms#membership-terms"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="font-semibold underline"
+                          >
+                            membership terms
+                          </a>{" "}and recurring monthly
+                          payment obligation.
+                        </span>
+                      </label>
+
+                      <Button
+                        type="button"
+                        className="w-full bg-[#1FA8A1] hover:bg-[#178d87]"
+                        disabled={
+                          !PREMIUM_TERMS_READY ||
+                          !termsAccepted ||
+                          !requestsReady ||
+                          requestBusy
+                        }
+                        onClick={() => void handlePremiumPurchase()}
+                      >
+                        {requestBusy
+                          ? "Processing..."
+                          : pendingReservation.status === "checkout_pending"
+                            ? "Resume Secure Checkout"
+                            : "Continue to Secure Checkout"}
+                      </Button>
+                    </>
+                  )}
+
+                  {premiumCheckoutProtected && (
+                    <p className="text-sm text-gray-600">
+                      An existing checkout or subscription must
+                      be reconciled before this request can be
+                      cancelled.
+                    </p>
+                  )}
+                </div>
+              )}
+
+              <div className="flex flex-wrap gap-2">
+                <Button
+                  type="button"
+                  variant="outline"
+                  disabled={requestBusy}
+                  onClick={() => void refreshPlanRequests()}
+                >
+                  Refresh Request Status
+                </Button>
+
+                {!premiumCheckoutProtected && (
+                  <Button
+                    type="button"
+                    variant="outline"
+                    disabled={requestBusy || !requestsReady}
+                    onClick={() =>
+                      void cancelPlanRequest(pendingRequest.id)
+                    }
+                  >
+                    Cancel Request
+                  </Button>
+                )}
+              </div>
             </CardContent>
           </Card>
         )}
@@ -888,7 +1183,10 @@ export const Subscription =
         )}
 
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-          {plans.filter((plan) => isSelfServicePlanId(plan.id)).map(
+          {plans.filter((plan) =>
+            isSelfServicePlanId(plan.id) ||
+            plan.id === "category-exclusive"
+          ).map(
             (plan) => {
               const normalizedPlanId =
                 normalizePlan(
@@ -908,8 +1206,18 @@ export const Subscription =
                 plan.id;
 
               const isFeaturedPlan =
-                plan.id ===
-                "category-featured";
+                plan.id === "category-featured";
+
+              const isExclusivePlan =
+                plan.id === "category-exclusive";
+
+              const isPremium =
+                isFeaturedPlan || isExclusivePlan;
+
+              const canRequestCurrentPremium =
+                isPremium &&
+                isCurrentPlan &&
+                billingConnection === "unconnected";
 
               return (
                 <Card
@@ -942,7 +1250,7 @@ export const Subscription =
 
                   <CardContent>
                     <ul className="mb-6 space-y-2">
-                      {plan.features.map(
+                      {plan.features.filter((feature) => !["Limited to 10 firms total", "Only 5 total available in El Paso"].includes(feature)).map(
                         (
                           feature,
                           index
@@ -963,7 +1271,7 @@ export const Subscription =
                       )}
                     </ul>
 
-                    {isCurrentPlan ? (
+                    {isCurrentPlan && !canRequestCurrentPremium ? (
                       <Button
                         type="button"
                         className="w-full"
@@ -971,7 +1279,7 @@ export const Subscription =
                       >
                         Current Plan
                       </Button>
-                    ) : isFreePlan || isFeaturedPlan || currentPlan !== "free" ? (
+                    ) : isFreePlan || isPremium || currentPlan !== "free" ? (
                       <Button
                         type="button"
                         className="w-full bg-[#1FA8A1] hover:bg-[#178d87]"
@@ -984,9 +1292,11 @@ export const Subscription =
                             ? "Processing..."
                             : isFreePlan
                               ? "Request Switch to Free"
-                              : isFeaturedPlan
-                                ? "Request Featured Placement"
-                                : "Request Switch to Expert"}
+                              : isExclusivePlan
+                                ? "Request Exclusive Availability"
+                                : isFeaturedPlan
+                                  ? "Request Featured Availability"
+                                  : "Request Switch to Expert"}
                       </Button>
                     ) : (
                       <Button

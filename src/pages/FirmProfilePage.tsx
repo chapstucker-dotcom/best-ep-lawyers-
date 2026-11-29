@@ -40,10 +40,21 @@ import LeadCaptureForm from "../components/LeadCaptureForm";
 import { getFirmById } from "@/services/firmService";
 import { supabase } from "@/lib/supabase";
 import { getPlanRules } from "@/config/planRules";
+import {
+  getMarketByKey,
+  getMarketByName,
+  getMarketForPracticeArea,
+} from "../data/platformModel";
 import { trackEvent } from "@/services/analyticsService";
 
 import { getLocalExclusiveShowcase, getLocalShowcasePracticeAreaLink } from "../data/exclusiveShowcases";
 import { useSeo } from "../hooks/use-seo";
+
+type PaidProfilePlacement = {
+  firm_id: string;
+  legal_market: string;
+  plan_key: "category-featured" | "category-exclusive";
+};
 
 interface Review {
   id: string;
@@ -218,6 +229,47 @@ export default function FirmProfilePage() {
   const [loadingAttorneys, setLoadingAttorneys] = useState(false);
   const [liveFirm, setLiveFirm] = useState<PublicFirm | null>(null);
   const [loadingFirm, setLoadingFirm] = useState(true);
+  const [placementLookup, setPlacementLookup] = useState<{
+    profileId: string;
+    placements: PaidProfilePlacement[];
+  } | null>(null);
+
+  useEffect(() => {
+    let active = true;
+
+    setPlacementLookup(null);
+
+    const loadPlacements = async () => {
+      if (!supabase || !id) return;
+
+      try {
+        const { data, error } = await supabase.rpc(
+          "get_public_paid_premium_placements"
+        );
+
+        if (error) throw error;
+
+        if (active) {
+          setPlacementLookup({
+            profileId: id,
+            placements: (data ?? []) as PaidProfilePlacement[],
+          });
+        }
+      } catch (error) {
+        console.error(
+          "Unable to verify profile advertising placement:",
+          error
+        );
+      }
+    };
+
+    void loadPlacements();
+
+    return () => {
+      active = false;
+    };
+  }, [id]);
+
   const seoDescription =
     liveFirm?.description?.trim() ||
     liveFirm?.blurb?.trim() ||
@@ -436,6 +488,50 @@ export default function FirmProfilePage() {
   const isCategoryExclusive =
     planKey === "category_exclusive" || planKey === "exclusive";
 
+  const verifiedPlacements =
+    placementLookup?.profileId === id
+      ? placementLookup?.placements ?? null
+      : null;
+
+  const purchasedPlacement = verifiedPlacements?.find(
+    (placement) =>
+      placement.firm_id === publicFirm.id ||
+      placement.firm_id === localExclusiveShowcase?.liveFirmId
+  );
+
+  const promotionMarket =
+    getMarketForPracticeArea(
+      localExclusiveShowcase?.exclusivePracticeArea
+    ) ??
+    getMarketByName(localExclusiveShowcase?.exclusiveCategory) ??
+    getMarketByKey(publicFirm.primary_category) ??
+    getMarketByName(publicFirm.primary_category) ??
+    getMarketForPracticeArea(publicFirm.primary_category) ??
+    getMarketByName(publicFirm.category) ??
+    getMarketForPracticeArea(publicFirm.category);
+
+  const competingExclusive = verifiedPlacements?.some(
+    (placement) =>
+      placement.plan_key === "category-exclusive" &&
+      (!promotionMarket ||
+        placement.legal_market === promotionMarket.key) &&
+      placement.firm_id !== publicFirm.id &&
+      placement.firm_id !== localExclusiveShowcase?.liveFirmId
+  );
+
+  const allowPromotionalBadge =
+    verifiedPlacements !== null && !competingExclusive;
+
+  const showGoldAdvertisingBadge = purchasedPlacement
+    ? purchasedPlacement.plan_key === "category-exclusive"
+    : allowPromotionalBadge && isCategoryExclusive;
+
+  const showSilverAdvertisingBadge = purchasedPlacement
+    ? purchasedPlacement.plan_key === "category-featured"
+    : allowPromotionalBadge &&
+      !isCategoryExclusive &&
+      (isCategoryFeatured || isFeatured);
+
   const videoEmbedUrl =
     (isCategoryFeatured || isCategoryExclusive) &&
     publicFirm.video_url
@@ -641,18 +737,26 @@ export default function FirmProfilePage() {
 
             <div className="min-w-0 flex-1">
               <div className="mb-3 flex flex-wrap gap-2">
-                {isCategoryExclusive && (
+                {showGoldAdvertisingBadge && (
                   <Badge className="bg-[#F5B800] text-[#0F2A43]">
                     <Crown className="h-5 w-5 fill-current" aria-label="Gold advertising placement" />
                   </Badge>
                 )}
 
-                {!isCategoryExclusive && (isCategoryFeatured || isFeatured) && (
+                {showSilverAdvertisingBadge && (
                   <Badge className="bg-gradient-to-r from-slate-300 via-slate-100 to-slate-300 text-slate-900">
                     <Award className="h-5 w-5 fill-current" aria-label="Silver advertising placement" />
                   </Badge>
                 )}
 
+                {purchasedPlacement && (
+                  <Badge className="border border-white/30 bg-white/15 text-white">
+                    Advertising: {
+                      getMarketByKey(purchasedPlacement.legal_market)?.name ??
+                      purchasedPlacement.legal_market
+                    }
+                  </Badge>
+                )}
                 {isVerified && (
                   <Badge className="border border-white/30 bg-white/15 text-white">
                     Verified Listing

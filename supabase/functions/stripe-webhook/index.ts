@@ -85,6 +85,210 @@ const determinePlan = (
   return getPlanFromAmount(session.amount_total ?? null);
 };
 
+const PREMIUM_PRICES: Record<string, {
+  id: string;
+  amount: number;
+}> = {
+  "category-featured": {
+    id: "price_1TXOwgC9X7qoxVlJzWcxLiaG",
+    amount: 200000,
+  },
+  "category-exclusive": {
+    id: "price_1TXOxsC9X7qoxVlJpIvRQzO4",
+    amount: 500000,
+  },
+};
+
+async function verifyPremiumSession(sessionId: string) {
+  const session =
+    await stripe.checkout.sessions.retrieve(sessionId);
+
+  const metadata = session.metadata;
+
+  if (
+    !session.livemode ||
+    session.mode !== "subscription" ||
+    !metadata?.premium_reservation_id ||
+    !metadata.checkout_attempt_id ||
+    !metadata.request_id ||
+    !metadata.firm_id ||
+    !metadata.user_id ||
+    metadata.terms_version !== "epbl-membership-v1"
+  ) {
+    throw new Error("Invalid premium checkout metadata");
+  }
+
+  const price = PREMIUM_PRICES[metadata.plan_key];
+
+  if (
+    !price ||
+    session.currency !== "usd" ||
+    session.amount_total !== price.amount ||
+    session.client_reference_id !== metadata.firm_id
+  ) {
+    throw new Error("Premium checkout pricing mismatch");
+  }
+
+  const { data: reservation, error } =
+    await supabaseAdmin
+      .from("premium_inventory_reservations")
+      .select("*")
+      .eq("id", metadata.premium_reservation_id)
+      .single();
+
+  if (
+    error ||
+    !reservation ||
+    reservation.request_id !== metadata.request_id ||
+    reservation.firm_id !== metadata.firm_id ||
+    reservation.user_id !== metadata.user_id ||
+    reservation.plan_key !== metadata.plan_key ||
+    reservation.legal_market !== metadata.legal_market ||
+    reservation.checkout_attempt_id !== metadata.checkout_attempt_id ||
+    reservation.terms_version !== metadata.terms_version ||
+    reservation.stripe_price_id !== price.id ||
+    reservation.monthly_amount_cents !== price.amount ||
+    (
+      reservation.stripe_session_id !== null &&
+      reservation.stripe_session_id !== session.id
+    )
+  ) {
+    throw new Error("Premium reservation verification failed");
+  }
+
+  return {
+    session,
+    reservation,
+    metadata,
+    price,
+  };
+}
+
+async function recordVerifiedPremiumSession(
+  reservationId: string,
+  attemptId: string,
+  sessionId: string,
+) {
+  const { error } = await supabaseAdmin.rpc(
+    "record_premium_checkout_session",
+    {
+      p_reservation_id: reservationId,
+      p_attempt_id: attemptId,
+      p_stripe_session_id: sessionId,
+    },
+  );
+
+  if (error) {
+    throw new Error(
+      `Premium session recording failed: ${error.message}`
+    );
+  }
+}
+
+async function reconcilePaidPremiumSession(
+  sessionId: string,
+  expectedSubscriptionId?: string,
+  requireCancelled = false,
+) {
+  const verified =
+    await verifyPremiumSession(sessionId);
+
+  const paidSession = verified.session;
+  const reservation = verified.reservation;
+  const metadata = verified.metadata;
+  const price = verified.price;
+
+  if (
+    paidSession.status !== "complete" ||
+    paidSession.payment_status !== "paid" ||
+    !paidSession.customer ||
+    !paidSession.subscription
+  ) {
+    throw new Error(
+      "Premium checkout payment is not confirmed"
+    );
+  }
+
+  const subscriptionId =
+    typeof paidSession.subscription === "string"
+      ? paidSession.subscription
+      : paidSession.subscription.id;
+
+  const customerId =
+    typeof paidSession.customer === "string"
+      ? paidSession.customer
+      : paidSession.customer.id;
+
+  if (expectedSubscriptionId && subscriptionId !== expectedSubscriptionId) {
+    throw new Error("Premium cancellation subscription mismatch");
+  }
+
+  const subscription =
+    await stripe.subscriptions.retrieve(
+      subscriptionId
+    );
+
+  const subscriptionCustomer =
+    typeof subscription.customer === "string"
+      ? subscription.customer
+      : subscription.customer.id;
+
+  if (
+    !subscription.livemode ||
+    !["active", "past_due", "canceled"].includes(subscription.status) ||
+    (requireCancelled && subscription.status !== "canceled") ||
+    subscriptionCustomer !== customerId ||
+    subscription.items.has_more ||
+    subscription.items.data.length !== 1 ||
+    subscription.items.data[0].price.id !== price.id ||
+    subscription.items.data[0].price.unit_amount !== price.amount ||
+    subscription.items.data[0].price.currency !== "usd" ||
+    subscription.items.data[0].price.recurring?.interval !== "month" ||
+    subscription.items.data[0].price.recurring?.interval_count !== 1 ||
+    subscription.items.data[0].quantity !== 1 ||
+    Object.entries(metadata).some(
+      ([key, value]) =>
+        subscription.metadata?.[key] !== value
+    )
+  ) {
+    throw new Error(
+      "Premium subscription requires billing review"
+    );
+  }
+
+  const { error: activationError } =
+    await supabaseAdmin.rpc(
+      "reconcile_verified_premium_payment",
+      {
+        p_reservation_id: reservation.id,
+        p_attempt_id:
+          reservation.checkout_attempt_id,
+        p_stripe_session_id: paidSession.id,
+        p_stripe_customer_id: customerId,
+        p_stripe_subscription_id: subscriptionId,
+        p_stripe_price_id: price.id,
+        p_paid_amount_cents:
+          paidSession.amount_total,
+        p_currency: paidSession.currency,
+        p_firm_id: reservation.firm_id,
+        p_user_id: reservation.user_id,
+        p_subscription_status: subscription.status,
+      },
+    );
+
+  if (activationError) {
+    throw new Error(
+      `Premium activation failed: ${activationError.message}`
+    );
+  }
+
+  console.log(
+    "Verified premium payment reconciled:",
+    reservation.id,
+    subscription.status,
+  );
+}
+
 Deno.serve(async (req: Request) => {
   if (req.method === "OPTIONS") {
     return new Response("ok", {
@@ -208,6 +412,15 @@ Deno.serve(async (req: Request) => {
           throw new Error(
             "Invalid paid subscription checkout session"
           );
+        }
+
+        if (
+          session.metadata?.premium_reservation_id ||
+          determinePlan(session) === "category-featured" ||
+          determinePlan(session) === "category-exclusive"
+        ) {
+          await reconcilePaidPremiumSession(session.id);
+          break;
         }
 
         const firmId =
@@ -409,6 +622,62 @@ Deno.serve(async (req: Request) => {
         break;
       }
 
+      case "checkout.session.expired": {
+        const eventSession =
+          event.data.object as Stripe.Checkout.Session;
+
+        if (!eventSession.metadata?.premium_reservation_id) {
+          break;
+        }
+
+        const {
+          session,
+          reservation,
+        } = await verifyPremiumSession(eventSession.id);
+
+        if (
+          session.status !== "expired" ||
+          session.payment_status !== "unpaid" ||
+          session.subscription
+        ) {
+          throw new Error(
+            "Premium checkout cannot safely be released"
+          );
+        }
+
+        if (
+          reservation.status === "released" &&
+          reservation.release_reason === "checkout_expired" &&
+          reservation.stripe_session_id === session.id
+        ) {
+          break;
+        }
+
+        await recordVerifiedPremiumSession(
+          reservation.id,
+          reservation.checkout_attempt_id,
+          session.id,
+        );
+
+        const { error } = await supabaseAdmin.rpc(
+          "release_expired_premium_checkout",
+          {
+            p_reservation_id: reservation.id,
+            p_attempt_id:
+              reservation.checkout_attempt_id,
+            p_stripe_session_id: session.id,
+          },
+        );
+
+        if (error) {
+          throw new Error(
+            `Premium checkout release failed: ${error.message}`
+          );
+        }
+
+        break;
+      }
+
       case "invoice.paid":
       case "invoice.payment_failed":
       case "customer.subscription.updated": {
@@ -529,6 +798,82 @@ Deno.serve(async (req: Request) => {
       case "customer.subscription.deleted": {
         const subscription =
           event.data.object as Stripe.Subscription;
+
+        const { data: premium, error: premiumError } =
+          await supabaseAdmin
+            .from("premium_inventory_reservations")
+            .select("*")
+            .eq(
+              "stripe_subscription_id",
+              subscription.id
+            )
+            .maybeSingle();
+
+        if (premiumError) {
+          throw new Error(
+            `Premium cancellation lookup failed: ${premiumError.message}`
+          );
+        }
+
+        if (premium) {
+          const current =
+            await stripe.subscriptions.retrieve(
+              subscription.id
+            );
+
+          const customerId =
+            typeof current.customer === "string"
+              ? current.customer
+              : current.customer.id;
+
+          if (
+            !current.livemode ||
+            current.status !== "canceled" ||
+            current.metadata?.premium_reservation_id !== premium.id ||
+            current.metadata?.firm_id !== premium.firm_id ||
+            current.metadata?.user_id !== premium.user_id
+          ) {
+            throw new Error(
+              "Premium cancellation verification failed"
+            );
+          }
+
+          const { error } = await supabaseAdmin.rpc(
+            "release_cancelled_premium_membership",
+            {
+              p_stripe_subscription_id: current.id,
+              p_stripe_customer_id: customerId,
+            },
+          );
+
+          if (error) {
+            throw new Error(
+              `Premium cancellation failed: ${error.message}`
+            );
+          }
+
+          break;
+        }
+
+        if (subscription.metadata?.premium_reservation_id) {
+          // A subscription may be canceled before its checkout event is
+          // delivered. Verify the original paid session before reconciliation.
+          const sessions = await stripe.checkout.sessions.list({
+            subscription: subscription.id,
+            limit: 2,
+          });
+
+          if (sessions.has_more || sessions.data.length !== 1) {
+            throw new Error("Premium cancellation checkout requires review");
+          }
+
+          await reconcilePaidPremiumSession(
+            sessions.data[0].id,
+            subscription.id,
+            true,
+          );
+          break;
+        }
 
         const {
           data: canceledFirm,

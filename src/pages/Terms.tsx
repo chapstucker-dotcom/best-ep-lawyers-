@@ -102,6 +102,191 @@ export default function Terms() {
               </p>
             </section>
 
+            <section
+              id="membership-terms"
+              className="scroll-mt-8 border-t pt-8"
+            >
+              <h2 className="text-2xl font-bold text-[#0F2A43]">
+                Law Firm Membership Terms
+              </h2>
+
+              <p className="mt-2 text-sm text-gray-500">
+                Version: epbl-membership-v1
+              </p>
+
+              <h3 className="mt-6 text-lg font-semibold">
+                1. Membership and Authorization
+              </h3>
+
+              <p className="mt-3">
+                Paid memberships are commercial advertising
+                and directory services provided by El
+                Paso&apos;s Best Lawyers. By accepting these
+                terms and completing a purchase, you confirm
+                that you are authorized to act for the
+                participating law firm.
+              </p>
+
+              <h3 className="mt-6 text-lg font-semibold">
+                2. Membership Pricing
+              </h3>
+
+              <ul className="mt-3 list-disc space-y-1 pl-6">
+                <li>Free Listing: $0 per month.</li>
+                <li>Expert: $299 per month.</li>
+                <li>Category Featured: $2,000 per month.</li>
+                <li>Category Exclusive: $5,000 per month.</li>
+              </ul>
+
+              <p className="mt-3">
+                Prices are stated in US dollars. Any applicable
+                taxes must be disclosed before payment.
+              </p>
+
+              <h3 className="mt-6 text-lg font-semibold">
+                3. Premium Availability
+              </h3>
+
+              <p className="mt-3">
+                Category Featured and Category Exclusive
+                require availability approval for a specific
+                legal market. A maximum of two paid Featured
+                placements or one paid Exclusive placement
+                may occupy that market at the same time.
+                These premium placement types cannot coexist
+                within the same approved market.
+              </p>
+
+              <p className="mt-3">
+                Availability approval does not constitute
+                payment or activate membership benefits.
+                Unused approvals may expire. Activation
+                requires verified payment.
+              </p>
+
+              <h3 className="mt-6 text-lg font-semibold">
+                4. Scope of Exclusive Advertising
+              </h3>
+
+              <p className="mt-3">
+                Category Exclusive provides exclusive paid
+                premium advertising placement in the
+                approved legal market. It does not prevent
+                other firms from maintaining ordinary
+                directory listings, appearing in relevant
+                search results, or accepting clients.
+              </p>
+
+              <p className="mt-3">
+                Other practice areas listed on a
+                participating firm&apos;s profile do not
+                independently receive premium placement
+                rights under the same subscription.
+              </p>
+
+              <h3 className="mt-6 text-lg font-semibold">
+                5. Recurring Billing
+              </h3>
+
+              <p className="mt-3">
+                Paid subscriptions renew automatically each
+                month at the agreed subscription price until
+                cancelled. By completing checkout, you
+                authorize recurring charges through our
+                payment processor.
+              </p>
+
+              <p className="mt-3">
+                We will provide advance notice of any
+                subscription price increase and an
+                opportunity to cancel before the increase
+                takes effect.
+              </p>
+
+              <h3 className="mt-6 text-lg font-semibold">
+                6. Cancellation and Refunds
+              </h3>
+
+              <p className="mt-3">
+                Memberships are monthly and do not require
+                a long-term commitment. You may cancel
+                recurring renewal through available billing
+                management controls or by contacting support.
+                Cancellation ordinarily takes effect at the
+                end of the current paid billing period.
+              </p>
+
+              <p className="mt-3">
+                Fees for a properly delivered current billing
+                period are generally nonrefundable. This does
+                not limit rights arising from billing errors,
+                failure to deliver purchased services, or
+                applicable law.
+              </p>
+
+              <h3 className="mt-6 text-lg font-semibold">
+                7. Payment Failure
+              </h3>
+
+              <p className="mt-3">
+                If payment cannot be collected, paid
+                membership benefits may be suspended or
+                terminated following billing reconciliation.
+                Terminated premium inventory may be made
+                available to other eligible firms.
+              </p>
+
+              <h3 className="mt-6 text-lg font-semibold">
+                8. Advertising and Consultation Inquiries
+              </h3>
+
+              <p className="mt-3">
+                Membership fees purchase directory and
+                advertising services, not legal referrals,
+                retained clients, case outcomes, or a share
+                of legal fees. Paid placement is not an
+                endorsement of professional qualifications
+                or a guarantee of leads, consultations,
+                revenue, or results.
+              </p>
+
+              <p className="mt-3">
+                Participating law firms remain responsible
+                for their own advertising compliance,
+                licensing, professional obligations,
+                representations, and handling of prospective
+                client information.
+              </p>
+
+              <h3 className="mt-6 text-lg font-semibold">
+                9. Electronic Acceptance
+              </h3>
+
+              <p className="mt-3">
+                Electronic acceptance of these membership
+                terms records your agreement to the selected
+                membership, approved market, recurring
+                price, and applicable subscription conditions.
+                No separate handwritten signature is required
+                by this purchasing workflow.
+              </p>
+
+              <h3 className="mt-6 text-lg font-semibold">
+                10. Membership Support
+              </h3>
+
+              <p className="mt-3">
+                Membership, billing, and cancellation
+                questions may be directed to{" "}
+                <a
+                  href="mailto:support@elpasosbestlawyers.com"
+                  className="font-semibold text-[#0F2A43] underline"
+                >
+                  support@elpasosbestlawyers.com
+                </a>.
+              </p>
+            </section>
+
             <section>
               <h2 className="text-2xl font-bold text-[#0F2A43]">
                 Directory Information

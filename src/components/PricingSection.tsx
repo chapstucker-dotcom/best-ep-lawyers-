@@ -80,7 +80,7 @@ export default function PricingSection() {
                 </div>
 
                 <span className="inline-flex rounded-full bg-[#FFF6D8] px-4 py-2 text-xs font-extrabold uppercase tracking-wide text-[#8A6500]">
-                  1 Exclusive Firm Per Category
+                  1 Exclusive Firm Per Legal Market
                 </span>
               </div>
 
@@ -91,7 +91,7 @@ export default function PricingSection() {
                   "Premium top category placement",
                   "Full homepage exposure",
                   "Up to 20 attorney profiles",
-                  "Priority lead routing",
+                  "Enhanced consultation inquiry tools",
                 ].map((feature) => (
                   <div key={feature} className="flex items-start gap-3">
                     <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-50 text-emerald-700">
@@ -141,7 +141,7 @@ export default function PricingSection() {
         </div>
 
         <p className="mx-auto mt-8 max-w-4xl text-center text-sm leading-6 text-slate-500">
-          Category Featured and Category Exclusive placement are limited and
+          Category Featured allows up to two paid placements per legal market. Category Exclusive reserves the paid premium placement for one firm. Both are limited and
           subject to availability. Category Exclusive inquiries are reviewed
           directly by our business team.
         </p>

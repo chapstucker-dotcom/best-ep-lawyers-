@@ -19,16 +19,7 @@ type FormData = {
   agreed: boolean;
 };
 
-const STRIPE_LINKS: Record<
-  Exclude<PlanName, "Free">,
-  string
-> = {
-  Expert:
-    "https://buy.stripe.com/7sY8wOgQU8u65N198SaAw01",
 
-  "Category Featured":
-    "https://buy.stripe.com/fZu6oG0RWeSu2AP98SaAw03",
-};
 
 const INITIAL_FORM: FormData = {
   name: "",
@@ -123,67 +114,7 @@ export default function ListFirmForm() {
     }
   };
 
-  const checkPlanAvailability =
-    async (): Promise<{
-      available: boolean;
-      reason?: string;
-    }> => {
-      if (
-        formData.plan !==
-          "Category Featured"
-      ) {
-        return {
-          available: true,
-        };
-      }
 
-      try {
-        const response = await fetch(
-          "/api/check-plan-availability",
-          {
-            method: "POST",
-            headers: {
-              "Content-Type":
-                "application/json",
-            },
-            body: JSON.stringify({
-              plan: formData.plan,
-              market:
-                formData.practiceArea,
-            }),
-          }
-        );
-
-        const result =
-          await response.json();
-
-        if (!response.ok) {
-          return {
-            available: false,
-            reason:
-              result?.error ||
-              "We could not verify availability. Please try again.",
-          };
-        }
-
-        return {
-          available:
-            result?.available === true,
-          reason: result?.reason,
-        };
-      } catch (error) {
-        console.error(
-          "Availability check failed:",
-          error
-        );
-
-        return {
-          available: false,
-          reason:
-            "We could not verify availability. Please try again.",
-        };
-      }
-    };
 
   const handleSubmit = async (
     event: React.FormEvent<HTMLFormElement>
@@ -224,86 +155,26 @@ export default function ListFirmForm() {
         ? `https://${formData.website.trim()}`
         : formData.website.trim();
 
-    /*
-     * LIMITED INVENTORY CHECK
-     *
-     * Featured plans must pass the
-     * server-side market availability
-     * check before checkout.
-     */
-    if (
-      formData.plan ===
-        "Category Featured"
-    ) {
-      setStatus(
-        "Checking market availability..."
-      );
+    // All paid memberships must use authenticated onboarding.
+    // Never send a prospective member to an unrestricted payment link.
 
-      const availability =
-        await checkPlanAvailability();
-
-      if (!availability.available) {
-        setStatus(
-          availability.reason ||
-            "This position is no longer available."
-        );
-
-        setSubmitting(false);
-        return;
-      }
-    }
-
-    setStatus(
-      "Processing your submission..."
-    );
-
-    /*
-     * Preserve the submission before
-     * redirecting to Stripe.
-     */
-    const emailSent =
-      await sendListingEmail(website);
-
-    /*
-     * PAID PLAN FLOW
-     *
-     * Premium status is not assigned until
-     * payment has been confirmed and the
-     * listing is approved.
-     */
     if (formData.plan !== "Free") {
-      const checkoutUrl =
-        STRIPE_LINKS[formData.plan];
+      const plan = formData.plan === "Expert"
+        ? "expert"
+        : "category-featured";
 
-      localStorage.setItem(
-        "pending-paid-firm-listing",
-        JSON.stringify({
-          ...formData,
-          website,
-          submittedAt:
-            new Date().toISOString(),
-        })
-      );
+      const params = new URLSearchParams({
+        plan,
+        practiceArea: formData.practiceArea,
+      });
 
-      if (!emailSent) {
-        setStatus(
-          "We could not preserve your information. Please try again before continuing to checkout."
-        );
-
-        setSubmitting(false);
-        return;
-      }
-
-      setStatus(
-        "Opening secure Stripe checkout..."
-      );
-
-      window.location.assign(
-        checkoutUrl
-      );
-
+      window.location.assign(`/signup?${params.toString()}`);
       return;
     }
+
+    setStatus("Processing your submission...");
+
+    const emailSent = await sendListingEmail(website);
 
     /*
      * FREE LISTING FLOW

@@ -25,7 +25,7 @@ interface LegalMarket {
 const SELF_SERVICE_PLAN_IDS = new Set(["free", "expert", "category-featured"]);
 
 const isSelfServicePlanId = (value: unknown): boolean =>
-  SELF_SERVICE_PLAN_IDS.has(String(value ?? "").trim().toLowerCase());
+  SELF_SERVICE_PLAN_IDS.has(String(value ?? "").trim().toLowerCase().replace(/[\s_]+/g, "-"));
 
 const COMMERCIAL_PRODUCTS: Record<CommercialProductKey, CommercialProductDefinition> = {
   free: {
@@ -421,61 +421,28 @@ export default async function handler(
     const supabase =
       getSupabaseServerClient();
 
-    const {
-      data,
-      error,
-    } =
-      await supabase
-        .from("firms")
-        .select("*");
+    const { data, error } = await supabase
+      .from("premium_inventory_reservations")
+      .select("plan_key,status")
+      .eq("legal_market", market.key)
+      .in("status", ["approved", "checkout_pending", "active"]);
 
     if (error) {
-      console.error(
-        "Could not check plan availability:",
-        error
-      );
+      console.error("Could not verify commercial inventory:", error);
 
-      return res
-        .status(500)
-        .json({
-          success: false,
-          available: false,
-          error:
-            "Could not verify plan availability.",
-        });
+      return res.status(503).json({
+        success: false,
+        available: false,
+        error: "Commercial availability is temporarily unavailable.",
+      });
     }
 
-    const firms =
-      (data ?? []).filter(
-        (firm: any) =>
-          firm.is_active !== false
-      );
+    const placementsInMarket = data ?? [];
 
-    const placementsInMarket =
-      firms.filter(
-        (firm: any) => {
-          const firmProduct =
-            getFirmCommercialProduct(
-              firm
-            );
-
-          return (
-            firmProduct.marketPlacement &&
-            firmMatchesMarket(
-              firm,
-              market
-            )
-          );
-        }
-      );
-
-    const exclusiveInMarket =
-      placementsInMarket.filter(
-        (firm: any) =>
-          getFirmCommercialProduct(
-            firm
-          ).competitorLockout
-      );
+    const exclusiveInMarket = placementsInMarket.filter(
+      (placement) =>
+        placement.plan_key === "category-exclusive"
+    );
 
     if (
       !product.competitorLockout &&
