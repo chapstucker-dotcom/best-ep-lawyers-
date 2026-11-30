@@ -1183,20 +1183,10 @@ const getEligibleInquiryFirms = (
           product.placementPriority,
       };
     })
-    .sort((a, b) => {
-      if (
-        a.priority !== b.priority
-      ) {
-        return (
-          a.priority -
-          b.priority
-        );
-      }
-
-      return a.name.localeCompare(
-        b.name
-      );
-    });
+    .sort((a, b) =>
+      a.name.localeCompare(b.name, "en-US", { sensitivity: "base" }) ||
+      a.id.localeCompare(b.id)
+    );
 
 };
 

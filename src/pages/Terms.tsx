@@ -95,8 +95,7 @@ export default function Terms() {
               <p className="mt-3">
                 Some law-firm listings, profiles, showcases, or placements on
                 the platform may be paid advertising or promotional placements.
-                Paid placement may affect where or how a participating firm is
-                displayed or how eligible inquiries are routed. A paid listing
+                Paid advertising may affect directory placement. Participating firms available through consultation tools are listed alphabetically. Consumers choose which firms may receive their information. A paid listing
                 is not a guarantee or representation that a particular lawyer
                 or law firm is the best choice for a particular matter.
               </p>

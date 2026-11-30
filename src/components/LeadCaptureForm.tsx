@@ -312,7 +312,7 @@ export default function LeadCaptureForm({
               </span>
             </label>
           ))}
-          <p className="text-xs text-slate-600">{es ? "Las categorías publicitarias no son recomendaciones." : "Advertising placements are not recommendations."}</p>
+          <p className="text-xs text-slate-600">{es ? "Los despachos participan mediante planes de membres\u00eda de pago o promocionales elegibles y aparecen en orden alfab\u00e9tico, no por categor\u00eda publicitaria. EPBL no recomienda un despacho en particular. Usted elige a qui\u00e9n contactar." : "These firms participate through eligible paid or promotional membership plans and are listed alphabetically, not by advertising tier. EPBL does not recommend a particular firm. You choose whom to contact."}</p>
         </>
       ) : (
         <p className="text-sm">{recipientError
