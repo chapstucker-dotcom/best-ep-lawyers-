@@ -116,7 +116,7 @@ export const COMMERCIAL_PRODUCTS: Record<
 
   market_exclusive: {
     key: "market_exclusive",
-    displayName: "Market Exclusive",
+    displayName: "Category Exclusive",
     inventoryScope: "market_exclusive",
 
     premium: true,

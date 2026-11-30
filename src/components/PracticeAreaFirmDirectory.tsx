@@ -627,7 +627,7 @@ export default function PracticeAreaFirmDirectory({
 
             <h2 className="mt-3 text-3xl font-bold sm:text-4xl">
               El Paso{" "}
-              {page.shortTitle} Law Firms
+              {page.shortTitle.replace(/\s+Law$/i, "")} Law Firms
             </h2>
 
             <p className="mt-4 max-w-3xl leading-7 text-slate-300">

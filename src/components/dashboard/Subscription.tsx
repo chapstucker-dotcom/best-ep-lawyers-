@@ -1,3 +1,4 @@
+import { plans as membershipPricePlans } from "@/data/plans";
 import {
   useEffect,
   useState,
@@ -78,7 +79,7 @@ const PLAN_LABELS: Record<string, string> = {
   free: "Free Listing",
   expert: "Expert",
   "category-featured": "Category Featured",
-  "category-exclusive": "Market Exclusive",
+  "category-exclusive": "Category Exclusive",
 };
 
 const normalizePlan = (
@@ -171,6 +172,7 @@ export const Subscription =
     const [requestsReady, setRequestsReady] = useState(false);
     const [requestError, setRequestError] = useState("");
 
+    const [recordedPaymentStatus, setRecordedPaymentStatus] = useState<string | null>(null);
     const [billingConnection, setBillingConnection] = useState<"loading" | "connected" | "unconnected" | "unavailable">("loading");
 
     const {
@@ -344,6 +346,7 @@ export const Subscription =
 
     useEffect(() => {
       let cancelled = false;
+      setRecordedPaymentStatus(null);
       if (!user || !firmId || currentPlan === "free") {
         setBillingConnection("loading");
         return;
@@ -358,7 +361,12 @@ export const Subscription =
           if (!data || typeof data.connected !== "boolean") {
             throw new Error("Unexpected billing status response");
           }
-          if (!cancelled) setBillingConnection(data.connected ? "connected" : "unconnected");
+          if (!cancelled) {
+            setBillingConnection(data.connected ? "connected" : "unconnected");
+            setRecordedPaymentStatus(
+              typeof data.paymentStatus === "string" ? data.paymentStatus : null
+            );
+          }
         } catch (error) {
           console.error("Unable to check billing connection:", error);
           if (!cancelled) setBillingConnection("unavailable");
@@ -883,9 +891,34 @@ export const Subscription =
               <Badge className="bg-[#1FA8A1] text-white hover:bg-[#1FA8A1]">
                 {PLAN_LABELS[currentPlan] || currentPlan}
               </Badge>
+              {membershipPricePlans.some((plan) => plan.id === currentPlan) && (
+                <p className="mt-2 text-sm text-gray-600">
+                  Standard plan price:{" "}
+                  <span className="font-semibold text-gray-900">
+                    ${membershipPricePlans.find((plan) => plan.id === currentPlan)?.priceMonth.toLocaleString("en-US")}/month
+                  </span>
+                </p>
+              )}
             </div>
 
-            {currentPlan !== "free" && billingConnection === "connected" && (
+            {currentPlan !== "free" &&
+              (billingConnection === "connected" || billingConnection === "unconnected") && (
+                <p className="mt-2 text-sm text-gray-600">
+                  Recorded payment status:{" "}
+                  <span className="font-semibold text-gray-900">
+                    {({
+                      paid: "Paid",
+                      past_due: "Past Due",
+                      unpaid: "Unpaid",
+                      pending: "Pending",
+                      canceled: "Canceled",
+                      cancelled: "Canceled",
+                      failed: "Payment Failed",
+                    } as Record<string, string>)[recordedPaymentStatus ?? ""] || "Not available"}
+                  </span>
+                </p>
+              )}
+{currentPlan !== "free" && billingConnection === "connected" && (
               <div className="mt-4 border-t pt-4">
                 <Button
                   type="button"
@@ -925,7 +958,7 @@ export const Subscription =
                 <div className="mt-4 border-t pt-4">
                   <p className="text-sm font-semibold text-gray-900">
                     {currentPlan === "category-exclusive"
-                      ? "Market Exclusive"
+                      ? "Category Exclusive"
                       : "Featured Legal Market"}
                   </p>
 

@@ -87,7 +87,7 @@ Deno.serve(async (req: Request) => {
     });
     const { data: firm, error: firmError } = await adminClient
       .from("firms")
-      .select("id, user_id, stripe_customer_id, stripe_subscription_id")
+      .select("id, user_id, stripe_customer_id, stripe_subscription_id, payment_status")
       .eq("id", firmId)
       .eq("user_id", authData.user.id)
       .maybeSingle();
@@ -100,7 +100,17 @@ Deno.serve(async (req: Request) => {
 
     // Read-only eligibility check. Never send Stripe identifiers to the browser.
     if ((body as { action?: unknown }).action === "status") {
-      return jsonResponse({ connected: Boolean(firm.stripe_customer_id && firm.stripe_subscription_id) }, 200);
+      const knownPaymentStatuses = [
+        "paid", "past_due", "unpaid", "pending",
+        "canceled", "cancelled", "failed"
+      ];
+
+      return jsonResponse({
+        connected: Boolean(firm.stripe_customer_id && firm.stripe_subscription_id),
+        paymentStatus: knownPaymentStatuses.includes(firm.payment_status)
+          ? firm.payment_status
+          : null,
+      }, 200);
     }
     if (!firm.stripe_customer_id || !firm.stripe_subscription_id) {
       return jsonResponse({ error: "No active billing account is connected to this firm" }, 409);
