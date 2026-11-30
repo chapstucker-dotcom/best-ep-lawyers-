@@ -1,3 +1,4 @@
+import { getMarketByKey as resolveAttributionMarket } from "@/data/platformModel";
 import { useEffect, useMemo, useState } from "react";
 import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import PublicProfileNavigation from "../components/PublicProfileNavigation";
@@ -395,7 +396,7 @@ export default function FirmProfilePage() {
           void loadAttorneys(id);
         }
         void trackEvent(id, "profile_view", {
-          market: attribution?.market,
+          market: resolveAttributionMarket(attribution?.market)?.key,
           specialty: attribution?.specialty,
         }).catch((trackError) => {
           console.error("Failed to track firm profile view:", trackError);
@@ -601,7 +602,7 @@ export default function FirmProfilePage() {
     if (!trackingFirmId) return;
 
     void trackEvent(trackingFirmId, eventType, {
-      market: attribution?.market,
+      market: resolveAttributionMarket(attribution?.market)?.key,
       specialty: attribution?.specialty,
     }).catch((error) => {
       console.error(`Failed to track ${eventType}:`, error);

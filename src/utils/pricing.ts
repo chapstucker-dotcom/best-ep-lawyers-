@@ -12,6 +12,13 @@ export function calculateSubscriptionPrice(
   }
   
   const additionalAttorneys = attorneyCount - includedAttorneys;
+  if (
+    typeof plan.additionalAttorneyPrice !== 'number' ||
+    !Number.isFinite(plan.additionalAttorneyPrice) ||
+    plan.additionalAttorneyPrice < 0
+  ) {
+    throw new Error('Additional attorney pricing is not configured for this plan.');
+  }
   const additionalCost = additionalAttorneys * plan.additionalAttorneyPrice;
   
   return basePrice + additionalCost;

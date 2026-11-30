@@ -39,7 +39,7 @@ export default function SpanishLegalPage({ topic }: { topic: Topic }) {
   const directoryPage: PracticeAreaPageData = {
     path: data.path, shortTitle: data.shortTitle, title: data.heading,
     description: data.intro, metaDescription: data.intro, heroText: data.intro,
-    topics: [data.practiceArea], faqs: [], relatedPages: [],
+    topics: [data.practiceArea], overview: [], whenToHire: [], localContent: [], faqs: [], relatedPages: [],
   };
   return (
     <main lang="es" style={{ minHeight: "100vh", background: "#0f172a", color: "#f8fafc", padding: "32px 20px", fontFamily: "Arial, sans-serif" }}>

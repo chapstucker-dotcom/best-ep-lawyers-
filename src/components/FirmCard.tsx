@@ -1,3 +1,4 @@
+import { getMarketByKey as resolveAttributionMarket } from "@/data/platformModel";
 import type { MouseEvent } from 'react';
 
 import {
@@ -121,7 +122,7 @@ export default function FirmCard({
       await trackEvent(
         firm.id,
         'click_phone',
-        { market: attributionMarket, specialty: attributionSpecialty }
+        { market: resolveAttributionMarket(attributionMarket)?.key, specialty: attributionSpecialty }
       );
     } catch (error) {
       console.error(
@@ -145,7 +146,7 @@ export default function FirmCard({
       await trackEvent(
         firm.id,
         'click_website',
-        { market: attributionMarket, specialty: attributionSpecialty }
+        { market: resolveAttributionMarket(attributionMarket)?.key, specialty: attributionSpecialty }
       );
     } catch (error) {
       console.error(

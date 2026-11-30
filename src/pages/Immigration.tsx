@@ -11,7 +11,7 @@ const immigrationDirectoryPage: PracticeAreaPageData = {
   metaDescription: "",
   heroText: "",
   topics: ["Immigration"],
-  faqs: [],
+  overview: [], whenToHire: [], localContent: [], faqs: [],
   relatedPages: [],
 };
 const relatedPages = [

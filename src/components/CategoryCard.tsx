@@ -1,8 +1,8 @@
 import { Card } from './ui/card';
-import { Category } from '../data/types';
+type CategoryCardData = { icon: string; title: string; description?: string };
 
 interface CategoryCardProps {
-  category: Category;
+  category: CategoryCardData;
   onClick: () => void;
 }
 

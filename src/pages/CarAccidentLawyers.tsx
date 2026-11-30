@@ -11,7 +11,7 @@ const carAccidentDirectoryPage: PracticeAreaPageData = {
   metaDescription: "Compare participating El Paso car accident lawyers and law firms.",
   heroText: "Compare participating El Paso car accident lawyers and law firms.",
   topics: ["Car Accidents"],
-  faqs: [],
+  overview: [], whenToHire: [], localContent: [], faqs: [],
   relatedPages: [],
 };
 

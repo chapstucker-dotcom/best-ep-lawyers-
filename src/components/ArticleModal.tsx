@@ -1,6 +1,6 @@
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from './ui/dialog';
 import { Badge } from './ui/badge';
-import { Article } from '../data/types';
+import type { Article } from '../data/articles';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from './ui/accordion';
 
 interface ArticleModalProps {
@@ -26,7 +26,21 @@ export default function ArticleModal({ article, open, onClose }: ArticleModalPro
           <p className="text-gray-600 italic">{article.summary}</p>
           
           <div className="prose max-w-none">
-            <p className="text-gray-700">{article.body}</p>
+            {article.sections.map((section, index) => (
+              <section key={index}>
+                <h3>{section.heading}</h3>
+                {section.paragraphs.map((paragraph, i) => (
+                  <p key={i}>{paragraph}</p>
+                ))}
+                {section.bullets && (
+                  <ul>
+                    {section.bullets.map((bullet, i) => (
+                      <li key={i}>{bullet}</li>
+                    ))}
+                  </ul>
+                )}
+              </section>
+            ))}
           </div>
           
           {article.faqs && article.faqs.length > 0 && (

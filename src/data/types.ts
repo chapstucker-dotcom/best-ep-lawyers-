@@ -37,6 +37,7 @@ export interface Firm {
   plan_key?: string | null;
   is_featured: boolean;
   featured?: boolean | null;
+  is_exclusive?: boolean | null;
   exclusive?: boolean | null;
   is_verified: boolean;
   verified?: boolean | null;
@@ -56,7 +57,7 @@ export interface Firm {
   gallery_urls?: string[] | null;
 
   created_at: string;
-  updated_at: string;
+  updated_at?: string | null;
 }
 
 export interface Review {
@@ -122,7 +123,8 @@ export interface Plan {
   priceMonth: number;
   features: string[];
   stripePriceId: string;
-  isFeatured: boolean;
+  isFeatured?: boolean;
+  popular?: boolean;
   attorneyProfileLimit: number;
-  additionalAttorneyPrice: number; // Price per additional attorney profile
+  additionalAttorneyPrice?: number; // Price per additional attorney profile
 }

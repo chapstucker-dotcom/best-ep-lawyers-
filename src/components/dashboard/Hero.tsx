@@ -7,7 +7,7 @@ import {
   Search,
 } from "lucide-react";
 
-import heroImage from "../assets/hero-franklin-star.png";
+import heroImage from "../../assets/hero-franklin-star.png";
 import HowItWorksModal from "./HowItWorksModal";
 
 interface HeroProps {
