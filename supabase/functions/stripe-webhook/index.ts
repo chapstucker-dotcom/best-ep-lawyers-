@@ -289,6 +289,46 @@ async function reconcilePaidPremiumSession(
   );
 }
 
+async function reconcilePaidExpertSession(
+  sessionId: string,
+  requiredSubscriptionId?: string,
+  requireCancelled = false,
+) {
+  const session = await stripe.checkout.sessions.retrieve(sessionId);
+  const metadata = session.metadata;
+  const firmId = session.client_reference_id;
+  const userId = metadata?.user_id;
+  const attemptId = metadata?.checkout_attempt_id;
+  const customerId = typeof session.customer === "string" ? session.customer : session.customer?.id;
+  const subscriptionId = typeof session.subscription === "string" ? session.subscription : session.subscription?.id;
+  if (
+    session.livemode !== true || session.status !== "complete" || session.mode !== "subscription" ||
+    session.payment_status !== "paid" || session.amount_total !== 29900 || session.currency !== "usd" ||
+    metadata?.plan_key !== "expert" || !firmId || metadata?.firm_id !== firmId || !userId || !attemptId ||
+    !customerId || !subscriptionId || (requiredSubscriptionId && requiredSubscriptionId !== subscriptionId)
+  ) throw new Error("Expert checkout requires billing review");
+
+  const current = await stripe.subscriptions.retrieve(subscriptionId);
+  const currentCustomer = typeof current.customer === "string" ? current.customer : current.customer.id;
+  const item = current.items.data[0];
+  if (
+    current.livemode !== true || currentCustomer !== customerId ||
+    !["active", "past_due", "canceled"].includes(current.status) ||
+    (requireCancelled && current.status !== "canceled") ||
+    current.items.has_more || current.items.data.length !== 1 ||
+    item?.price.id !== "price_1TXOu8C9X7qoxVlJLgqLVvfH" || item.price.unit_amount !== 29900 ||
+    item.price.currency !== "usd" || item.price.recurring?.interval !== "month" ||
+    item.price.recurring?.interval_count !== 1 || item.quantity !== 1
+  ) throw new Error("Expert subscription requires billing review");
+
+  const { data, error } = await supabaseAdmin.rpc("reconcile_verified_expert_checkout", {
+    p_firm_id: firmId, p_user_id: userId, p_attempt_id: attemptId,
+    p_session_id: session.id, p_customer_id: customerId,
+    p_subscription_id: subscriptionId, p_subscription_status: current.status,
+  });
+  if (error) throw new Error(`Expert reconciliation failed: ${error.message}`);
+  console.log("Expert settlement reconciled:", firmId, data);
+}
 Deno.serve(async (req: Request) => {
   if (req.method === "OPTIONS") {
     return new Response("ok", {
@@ -423,202 +463,7 @@ Deno.serve(async (req: Request) => {
           break;
         }
 
-        const firmId =
-          session.client_reference_id;
-
-        if (!firmId) {
-          throw new Error(
-            "Missing session.client_reference_id"
-          );
-        }
-
-        const planKey =
-          determinePlan(session);
-
-        if (!planKey) {
-          throw new Error(
-            `Unable to determine plan from checkout. amount_total=${session.amount_total}`
-          );
-        }
-
-        const subscriptionId =
-          typeof session.subscription === "string"
-            ? session.subscription
-            : session.subscription.id;
-
-        const customerId =
-          typeof session.customer === "string"
-            ? session.customer
-            : session.customer.id;
-
-        const currentSubscription =
-          await stripe.subscriptions.retrieve(subscriptionId);
-
-        const currentCustomerId =
-          typeof currentSubscription.customer === "string"
-            ? currentSubscription.customer
-            : currentSubscription.customer.id;
-
-        if (
-          !currentSubscription.livemode ||
-          currentCustomerId !== customerId
-        ) {
-          throw new Error("Subscription ownership mismatch");
-        }
-
-        if (
-          currentSubscription.status === "canceled" ||
-          currentSubscription.status === "incomplete_expired"
-        ) {
-          console.log("Ignoring obsolete checkout:", session.id);
-          break;
-        }
-
-        if (
-          currentSubscription.status !== "active" &&
-          currentSubscription.status !== "past_due"
-        ) {
-          throw new Error("Subscription requires billing review");
-        }
-
-        if (
-          planKey === "expert" &&
-          (
-            currentSubscription.items.has_more ||
-            currentSubscription.items.data.length !== 1 ||
-            currentSubscription.items.data[0].price.id !==
-              "price_1TXOu8C9X7qoxVlJLgqLVvfH" ||
-            currentSubscription.items.data[0].quantity !== 1
-          )
-        ) {
-          throw new Error("Unexpected Expert subscription price");
-        }
-
-        const { data: currentFirm, error: lookupError } =
-          await supabaseAdmin
-            .from("firms")
-            .select("id, user_id, plan, plan_key, is_featured, is_exclusive, stripe_subscription_id")
-            .eq("id", firmId)
-            .single();
-
-        if (lookupError || !currentFirm) {
-          throw new Error("Unable to verify firm membership");
-        }
-
-        if (String(planKey) !== "expert") {
-          throw new Error("Only Expert supports automated checkout");
-        }
-
-        if (
-          !currentFirm.user_id ||
-          session.metadata?.user_id !== currentFirm.user_id ||
-          session.metadata?.firm_id !== firmId ||
-          !session.metadata?.checkout_attempt_id
-        ) {
-          throw new Error("Checkout ownership metadata mismatch");
-        }
-
-        const { data: reservation, error: reservationError } =
-          await supabaseAdmin
-            .from("stripe_checkout_attempts")
-            .select("firm_id, user_id, attempt_id, stripe_session_id")
-            .eq("firm_id", firmId)
-            .maybeSingle();
-
-        if (
-          reservationError ||
-          !reservation ||
-          reservation.user_id !== currentFirm.user_id ||
-          reservation.attempt_id !== session.metadata.checkout_attempt_id ||
-          reservation.stripe_session_id !== session.id
-        ) {
-          throw new Error("Checkout reservation verification failed");
-        }
-
-        if (currentFirm.stripe_subscription_id === subscriptionId) {
-          break;
-        }
-
-        const isFree = (value: unknown) =>
-          ["", "free", "basic"].includes(normalizePlan(value));
-
-        if (
-          currentFirm.stripe_subscription_id ||
-          !isFree(currentFirm.plan) ||
-          !isFree(currentFirm.plan_key) ||
-          currentFirm.is_featured ||
-          currentFirm.is_exclusive
-        ) {
-          throw new Error("Existing membership requires billing review");
-        }
-
-        console.log(
-          "Activating plan:",
-          planKey,
-          "for firm:",
-          firmId
-        );
-
-        /*
-         * IMPORTANT:
-         * Only update columns that actually
-         * exist in your firms table.
-         */
-        const {
-          data: updatedFirm,
-          error: firmUpdateError,
-        } = await supabaseAdmin
-          .from("firms")
-          .update({
-            plan: planKey,
-            plan_key: planKey,
-            payment_status: currentSubscription.status === "past_due" ? "past_due" : "paid",
-
-            stripe_customer_id:
-              typeof session.customer === "string"
-                ? session.customer
-                : session.customer?.id ?? null,
-
-            stripe_subscription_id:
-              typeof session.subscription === "string"
-                ? session.subscription
-                : session.subscription?.id ?? null,
-
-            is_featured:
-              planKey === "category-featured",
-
-            is_exclusive:
-              planKey === "category-exclusive",
-          })
-          .eq("id", firmId)
-          .is("stripe_subscription_id", null)
-          .filter("plan", currentFirm.plan == null ? "is" : "eq", currentFirm.plan ?? "null")
-          .filter("plan_key", currentFirm.plan_key == null ? "is" : "eq", currentFirm.plan_key ?? "null")
-          .filter("user_id", currentFirm.user_id == null ? "is" : "eq", currentFirm.user_id ?? "null")
-          .filter("is_featured", currentFirm.is_featured == null ? "is" : "eq", currentFirm.is_featured ?? "null")
-          .filter("is_exclusive", currentFirm.is_exclusive == null ? "is" : "eq", currentFirm.is_exclusive ?? "null")
-          .select(
-            "id, name, plan, plan_key, payment_status, is_featured, is_exclusive, stripe_customer_id, stripe_subscription_id"
-          )
-          .maybeSingle();
-
-        if (firmUpdateError) {
-          throw new Error(
-            `Firm update failed: ${firmUpdateError.message}`
-          );
-        }
-
-        if (!updatedFirm) {
-          throw new Error(
-            `No firm found for ID ${firmId}`
-          );
-        }
-
-        console.log(
-          "Firm subscription activated:",
-          updatedFirm
-        );
-
+        await reconcilePaidExpertSession(session.id);
         break;
       }
 
@@ -873,6 +718,29 @@ Deno.serve(async (req: Request) => {
             true,
           );
           break;
+        }
+
+        // A verified Expert checkout can be canceled before its paid event arrives.
+        const expertSessions = await stripe.checkout.sessions.list({
+          subscription: subscription.id,
+          limit: 2,
+        });
+        if (expertSessions.has_more || expertSessions.data.length > 1) {
+          throw new Error("Subscription cancellation checkout requires review");
+        }
+        const expertSession = expertSessions.data[0];
+        if (expertSession?.metadata?.plan_key === "expert") {
+          await reconcilePaidExpertSession(expertSession.id, subscription.id, true);
+          break;
+        }
+
+        // Older Expert records without a verifiable attempt must not be cleared blindly.
+        const { data: linkedFirm, error: linkedError } = await supabaseAdmin
+          .from("firms").select("plan, plan_key")
+          .eq("stripe_subscription_id", subscription.id).maybeSingle();
+        if (linkedError) throw new Error(`Cancellation ownership lookup failed: ${linkedError.message}`);
+        if (linkedFirm?.plan_key === "expert" || linkedFirm?.plan === "expert") {
+          throw new Error("Legacy Expert cancellation requires billing review");
         }
 
         const {
