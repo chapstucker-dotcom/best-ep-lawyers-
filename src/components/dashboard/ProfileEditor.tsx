@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 import { useAuth } from "@/contexts/AuthContext";
 
@@ -26,14 +26,17 @@ import {
   getFirmByUserId,
   getLocalFirmById,
   saveFirmProfile,
+  saveFirmPracticeAreas,
+  getFirmVideoAccess,
+  getOwnFirmVideo,
+  getOwnEffectiveMembership,
+  saveFirmVideo,
 } from "@/services/firmService";
 
-import {
-  deleteLogo,
-  uploadLogo,
-} from "@/services/storageService";
+import { uploadLogo } from "@/services/storageService";
 
 import { categories } from "@/data/categories";
+import { LEGAL_MARKETS } from "@/data/platformModel";
 import {
   getPlanRules,
   type PlanKey,
@@ -199,38 +202,55 @@ const videoValue = (value: string): string | null => {
  * - category titles
  * - comma-separated strings
  */
-const normalizePracticeAreas = (
-  value: unknown
-): string[] => {
-  let storedValues: string[] = [];
+const normalizePracticeAlias = (value: unknown): string =>
+  String(value ?? "")
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim();
 
-  if (Array.isArray(value)) {
-    storedValues = value
-      .map(String)
-      .map((item) => item.trim())
-      .filter(Boolean);
-  } else if (typeof value === "string") {
-    storedValues = value
-      .split(",")
-      .map((item) => item.trim())
-      .filter(Boolean);
-  }
+const practiceAreaOptions = [
+  ...categories,
+  ...LEGAL_MARKETS
+    .filter(market =>
+      !categories.some(area => area.slug === market.key)
+    )
+    .map(market => ({
+      id: "market-" + market.key,
+      slug: market.key,
+      title: market.name,
+    })),
+];
 
-  const normalized = storedValues.map(
-    (storedValue) => {
-      const matchingCategory = categories.find(
-        (category) =>
-          category.slug.toLowerCase() ===
-            storedValue.toLowerCase() ||
-          category.title.toLowerCase() ===
-            storedValue.toLowerCase()
+const normalizePracticeAreas = (value: unknown): string[] => {
+  const values = Array.isArray(value)
+    ? value
+    : typeof value === "string"
+      ? value.split(",")
+      : [];
+
+  const normalized = values
+    .map(item => String(item ?? "").trim())
+    .filter(Boolean)
+    .map(item => {
+      const alias = normalizePracticeAlias(item);
+
+      const market = LEGAL_MARKETS.find(m =>
+        normalizePracticeAlias(m.key) === alias ||
+        normalizePracticeAlias(m.name) === alias
       );
 
-      return matchingCategory?.slug || storedValue;
-    }
-  );
+      if (market) return market.key;
 
-  return Array.from(new Set(normalized));
+      const area = categories.find(a =>
+        normalizePracticeAlias(a.slug) === alias ||
+        normalizePracticeAlias(a.title) === alias
+      );
+
+      return area?.slug ?? item;
+    });
+
+  return [...new Set(normalized)];
 };
 
 export const ProfileEditor = () => {
@@ -248,6 +268,28 @@ export const ProfileEditor = () => {
   const [uploading, setUploading] =
     useState(false);
 
+  const [pendingLogo, setPendingLogo] =
+    useState<File | null>(null);
+
+  const [logoPreview, setLogoPreview] =
+    useState("");
+
+  useEffect(() => {
+    if (!pendingLogo) {
+      setLogoPreview("");
+      return;
+    }
+
+    const preview = URL.createObjectURL(pendingLogo);
+
+    setLogoPreview(preview);
+
+    return () => URL.revokeObjectURL(preview);
+  }, [pendingLogo]);
+
+  const displayedLogo =
+    pendingLogo ? logoPreview : form.logo_url;
+
   const [message, setMessage] =
     useState("");
 
@@ -257,14 +299,17 @@ export const ProfileEditor = () => {
   const [planKey, setPlanKey] =
     useState<PlanKey>("free");
 
-  // Preserve existing descriptive specialties when only editing contact details.
-  const originalSpecialties = useRef<string[]>([]);
-  const originalPracticeAreas = useRef<string[]>([]);
+  const [firmId, setFirmId] = useState("");
+  const [savingAreas, setSavingAreas] = useState(false);
+  const [savingVideo, setSavingVideo] = useState(false);
+  const [videoEntitled, setVideoEntitled] = useState(false);
+  const [videoReadReady, setVideoReadReady] = useState(false);
+  const [membershipReadReady, setMembershipReadReady] = useState(false);
 
   const planRules = getPlanRules(planKey);
 
   const hasVideoAccess =
-    planRules.video;
+    planRules.video && videoEntitled && videoReadReady;
 
   const practiceAreaLimit =
     planRules.practiceAreas;
@@ -286,12 +331,17 @@ export const ProfileEditor = () => {
     let active = true;
 
     const loadProfile = async () => {
+      setPendingLogo(null);
+      setVideoEntitled(false);
+      setVideoReadReady(false);
+      setMembershipReadReady(false);
       if (!user) {
         setLoading(false);
         return;
       }
 
       setLoading(true);
+      setFirmId("");
 
       const { data, error } =
         await getFirmByUserId(user.id);
@@ -312,27 +362,43 @@ export const ProfileEditor = () => {
         const local = getLocalFirmById(data.id);
         const preferred = (remote: unknown, fallback: unknown): string =>
           text(remote).trim() || text(fallback);
-        const storedCategories =
-          (Array.isArray(data.categories) && data.categories.length
-            ? data.categories
-            : Array.isArray(data.practice_areas) && data.practice_areas.length
-              ? data.practice_areas
-              : local?.categories?.length
-                ? local.categories
-                : local?.category
-                  ? [local.category]
-                  : null);
-        const storedPracticeAreas = storedCategories ?? data.specialties ?? [];
-        const normalizedAreas = normalizePracticeAreas(storedPracticeAreas);
-        originalPracticeAreas.current = normalizedAreas;
-        originalSpecialties.current =
-          Array.isArray(data.specialties) && data.specialties.length
-            ? data.specialties
-            : local?.specialties ?? [];
+        const [
+          verifiedVideoAccess,
+          storedVideo,
+          effectiveMembership,
+        ] = await Promise.all([
+          getFirmVideoAccess(String(data.id)),
+          getOwnFirmVideo(String(data.id)),
+          getOwnEffectiveMembership(String(data.id)),
+        ]);
+
+        if (!active) return;
+
+        setVideoEntitled(verifiedVideoAccess);
+        setVideoReadReady(!storedVideo.error);
+        setFirmId(String(data.id));
+
+        const primaryArea =
+          text(data.primary_category).trim() ||
+          text(data.category).trim();
+
+        const storedPracticeAreas =
+          Array.isArray(data.practice_areas) &&
+          data.practice_areas.length
+            ? data.practice_areas
+            : primaryArea
+              ? [primaryArea]
+              : [];
+
+        const normalizedAreas =
+          normalizePracticeAreas(storedPracticeAreas);
+
+        setMembershipReadReady(
+          effectiveMembership !== null
+        );
+
         setPlanKey(
-          normalizePlanKey(
-            data.plan_key ?? data.plan
-          )
+          normalizePlanKey(effectiveMembership ?? "free")
         );
 
         setForm({
@@ -359,7 +425,7 @@ export const ProfileEditor = () => {
           ),
           consultation_free: data.consultation_free === true,
           logo_url: text(data.logo_url),
-          video_url: text(data.video_url),
+          video_url: text(storedVideo.data),
           office_hours: text(data.office_hours),
           languages: arrayToLines(data.languages),
           awards: arrayToLines(data.awards),
@@ -370,8 +436,7 @@ export const ProfileEditor = () => {
           gallery_urls: arrayToLines(data.gallery_urls),
         });
       } else {
-        originalSpecialties.current = [];
-        originalPracticeAreas.current = [];
+        setFirmId("");
         setForm({ ...EMPTY });
       }
 
@@ -435,7 +500,7 @@ export const ProfileEditor = () => {
     useMemo(() => {
       return form.practiceAreas.map(
         (selectedValue) => {
-          const category = categories.find(
+          const category = practiceAreaOptions.find(
             (item) =>
               item.slug === selectedValue
           );
@@ -450,7 +515,117 @@ export const ProfileEditor = () => {
       );
     }, [form.practiceAreas]);
 
+  const savePracticeAreas = async () => {
+    if (!membershipReadReady) {
+      setMessage(
+        "Membership could not be verified. Reload your profile before changing practice areas."
+      );
+      setMessageType("error");
+      return;
+    }
+
+    setMessage("");
+    setMessageType("");
+
+    if (!user || !firmId) {
+      setMessage("An authorized firm profile is required.");
+      setMessageType("error");
+      return;
+    }
+
+    if (
+      form.practiceAreas.length === 0 ||
+      form.practiceAreas.length > practiceAreaLimit
+    ) {
+      setMessage(
+        "Select between 1 and " +
+        practiceAreaLimit +
+        " practice areas for your current membership."
+      );
+      setMessageType("error");
+      return;
+    }
+
+    setSavingAreas(true);
+
+    try {
+      const { data, error } = await saveFirmPracticeAreas(
+        firmId,
+        form.practiceAreas
+      );
+
+      if (error || !data) {
+        setMessage(
+          error?.message || "Practice areas could not be saved."
+        );
+        setMessageType("error");
+        return;
+      }
+
+      setForm(current => ({
+        ...current,
+        practiceAreas: normalizePracticeAreas(data),
+      }));
+
+      setMessage("Practice areas saved successfully.");
+      setMessageType("success");
+    } catch {
+      setMessage("Practice areas could not be saved. Please retry.");
+      setMessageType("error");
+    } finally {
+      setSavingAreas(false);
+    }
+  };
+
+  const saveVideo = async () => {
+    setMessage("");
+    setMessageType("");
+
+    if (!user || !firmId || !hasVideoAccess) {
+      setMessage("Verified Silver or Gold membership required.");
+      setMessageType("error");
+      return;
+    }
+
+    setSavingVideo(true);
+
+    try {
+      const { data, error } = await saveFirmVideo(
+        firmId,
+        videoValue(form.video_url)
+      );
+
+      if (error) {
+        setMessage(error.message || "Video could not be saved.");
+        setMessageType("error");
+
+        setVideoEntitled(
+          await getFirmVideoAccess(firmId)
+        );
+
+        return;
+      }
+
+      setField("video_url", data ?? "");
+
+      setMessage(
+        data
+          ? "Introduction video saved successfully."
+          : "Introduction video removed successfully."
+      );
+
+      setMessageType("success");
+    } catch {
+      setMessage("Video could not be saved. Please retry.");
+      setMessageType("error");
+    } finally {
+      setSavingVideo(false);
+    }
+  };
+
   const save = async () => {
+    if (saving || uploading) return;
+
     setMessage("");
     setMessageType("");
 
@@ -470,56 +645,40 @@ export const ProfileEditor = () => {
       return;
     }
 
-    if (form.practiceAreas.length === 0) {
-      setMessage(
-        "Select at least one practice area."
-      );
-      setMessageType("error");
-      return;
-    }
-
-    if (
-      form.practiceAreas.length >
-      practiceAreaLimit
-    ) {
-      setMessage(
-        `${planRules.displayName} allows up to ${practiceAreaLimit} practice area${
-          practiceAreaLimit === 1 ? "" : "s"
-        }. Remove extra selections before saving.`
-      );
-      setMessageType("error");
-      return;
-    }
-
-    if (
-      hasVideoAccess &&
-      form.video_url.trim() &&
-      !/^(https?:\/\/)?(www\.)?(youtube\.com|youtu\.be|vimeo\.com)\//i.test(
-        form.video_url.trim()
-      )
-    ) {
-      setMessage(
-        "Enter a valid YouTube or Vimeo video URL."
-      );
-      setMessageType("error");
-      return;
-    }
-
-    // The legacy database stores detailed specialties separately from
-    // selectable practice-area categories. Do not silently discard either.
-    if (
-      originalSpecialties.current.length > 0 &&
-      JSON.stringify(form.practiceAreas) !==
-        JSON.stringify(originalPracticeAreas.current)
-    ) {
-      setMessage(
-        "Practice-area changes for an existing listing require administrator review. Your current specialties are protected."
-      );
+    if (!firmId) {
+      setMessage("An authorized firm profile is required.");
       setMessageType("error");
       return;
     }
 
     setSaving(true);
+
+    try {
+    let logoUrl = form.logo_url;
+
+    if (pendingLogo) {
+      setUploading(true);
+
+      const result =
+        await uploadLogo(pendingLogo, user.id);
+
+      setUploading(false);
+
+      if (result.error || !result.url) {
+        setMessage(
+          result.error?.message || "Logo upload failed."
+        );
+        setMessageType("error");
+        return;
+      }
+
+      logoUrl = result.url;
+
+      // Keep the uploaded reference for an ordinary
+      // save retry without uploading a duplicate file.
+      setField("logo_url", logoUrl);
+      setPendingLogo(null);
+    }
 
     const { data, error } =
       await saveFirmProfile(user.id, {
@@ -547,11 +706,8 @@ export const ProfileEditor = () => {
           form.website
         ),
 
-        // Existing descriptive specialties are not practice-area selections.
-        // Keep them intact when saving ordinary profile changes.
-        specialties: originalSpecialties.current.length
-          ? originalSpecialties.current
-          : form.practiceAreas.slice(0, practiceAreaLimit),
+        // Practice areas are saved separately through the
+        // authorized RPC. Descriptive specialties are untouched.
 
         years_experience:
           optionalNumber(
@@ -562,13 +718,9 @@ export const ProfileEditor = () => {
         ),
         consultation_free: form.consultation_free,
         logo_url:
-          form.logo_url || null,
+          logoUrl || null,
 
-        // Video is a premium benefit. The plan itself is
-        // controlled by billing/admin logic, not by this form.
-        ...(hasVideoAccess
-          ? { video_url: videoValue(form.video_url) }
-          : {}),
+        // Video is saved separately through the secure RPC.
 
         office_hours:
           form.office_hours.trim() || null,
@@ -589,8 +741,6 @@ export const ProfileEditor = () => {
             (url) => optionalUrl(url)
           ).filter(Boolean),
       });
-
-    setSaving(false);
 
     if (error) {
       setMessage(
@@ -620,6 +770,7 @@ export const ProfileEditor = () => {
     setForm((current) => ({
       ...current,
       website: text(data.website),
+      logo_url: text(data.logo_url),
       practiceAreas: current.practiceAreas,
       years_experience: text(
         data.years_experience
@@ -629,75 +780,72 @@ export const ProfileEditor = () => {
         data.consultation_fee
       ),
       consultation_free: data.consultation_free === true,
-      video_url: hasVideoAccess ? text(data.video_url) : current.video_url,
     }));
-    originalSpecialties.current = Array.isArray(data.specialties)
-      ? data.specialties
-      : originalSpecialties.current;
-    originalPracticeAreas.current = [...form.practiceAreas];
-
     setMessage(
       "Profile saved successfully."
     );
     setMessageType("success");
+    } catch (error) {
+      setMessage(
+        error instanceof Error
+          ? error.message
+          : "The profile could not be saved. Please retry."
+      );
+      setMessageType("error");
+    } finally {
+      setUploading(false);
+      setSaving(false);
+    }
   };
 
-  const upload = async (
+  const upload = (
     event: React.ChangeEvent<HTMLInputElement>
   ) => {
-    const file =
-      event.target.files?.[0];
+    const file = event.target.files?.[0];
 
-    if (!file || !user) return;
-
-    setUploading(true);
-
-    const { url, error } =
-      await uploadLogo(file, user.id);
-
-    setUploading(false);
     event.target.value = "";
 
-    if (error || !url) {
+    if (!file || !user || saving || uploading) return;
+
+    const allowedTypes = [
+      "image/jpeg",
+      "image/png",
+      "image/webp",
+    ];
+
+    if (!allowedTypes.includes(file.type)) {
+      setMessage("Upload a JPG, PNG, or WebP image.");
+      setMessageType("error");
+      return;
+    }
+
+    if (
+      file.size <= 0 ||
+      file.size > 5 * 1024 * 1024
+    ) {
       setMessage(
-        error?.message ||
-          "Logo upload failed."
+        "Logo files must be non-empty and no larger than 5 MB."
       );
       setMessageType("error");
       return;
     }
 
-    setField("logo_url", url);
+    setPendingLogo(file);
 
     setMessage(
-      "Logo uploaded. Click Save Profile to keep it."
+      "Logo selected. Click Save Profile to upload and save it."
     );
     setMessageType("success");
   };
 
-  const removeLogo = async () => {
-    if (!form.logo_url) return;
+  const removeLogo = () => {
+    if (saving || uploading) return;
 
-    setUploading(true);
-
-    const { error } =
-      await deleteLogo(form.logo_url);
-
-    setUploading(false);
-
-    if (error) {
-      setMessage(
-        error.message ||
-          "Logo deletion failed."
-      );
-      setMessageType("error");
-      return;
-    }
-
+    setPendingLogo(null);
     setField("logo_url", "");
 
     setMessage(
-      "Logo removed. Click Save Profile to keep the change."
+      "Logo removal selected. Click Save Profile to apply the change."
     );
     setMessageType("success");
   };
@@ -741,10 +889,10 @@ export const ProfileEditor = () => {
             </Label>
 
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
-              {form.logo_url ? (
+              {displayedLogo ? (
                 <div className="relative w-fit">
                   <img
-                    src={form.logo_url}
+                    src={displayedLogo}
                     alt="Firm logo"
                     className="h-28 w-28 rounded-xl border bg-white object-cover shadow-sm"
                   />
@@ -752,7 +900,7 @@ export const ProfileEditor = () => {
                   <button
                     type="button"
                     onClick={removeLogo}
-                    disabled={uploading}
+                    disabled={saving || uploading}
                     className="absolute -right-2 -top-2 rounded-full bg-red-600 p-1.5 text-white shadow"
                     aria-label="Remove logo"
                   >
@@ -773,7 +921,7 @@ export const ProfileEditor = () => {
                   type="file"
                   accept="image/png,image/jpeg,image/webp"
                   onChange={upload}
-                  disabled={uploading}
+                  disabled={saving || uploading}
                 />
 
                 <p className="mt-2 text-xs text-gray-500">
@@ -909,7 +1057,7 @@ export const ProfileEditor = () => {
                 <p className="mt-2 text-sm text-white/75">
                   Up to {planRules.practiceAreas} practice area{planRules.practiceAreas === 1 ? "" : "s"} ·
                   {" "}{planRules.attorneyLimit} attorney profile{planRules.attorneyLimit === 1 ? "" : "s"} ·
-                  {" "}{planRules.video ? "Video enabled" : "Video locked"}
+                  {" "}{hasVideoAccess ? "Video enabled" : "Video locked"}
                 </p>
               </div>
 
@@ -927,12 +1075,23 @@ export const ProfileEditor = () => {
               </h3>
 
               <p className="mt-1 text-sm text-gray-600">
-                Select up to {practiceAreaLimit} practice area{practiceAreaLimit === 1 ? "" : "s"} with your {planRules.displayName} plan.
+                Select up to {practiceAreaLimit} practice area{practiceAreaLimit === 1 ? "" : "s"} with your {planRules.displayName} plan. Save these selections separately. Existing descriptive specialties and advertising placements are protected.
               </p>
             </div>
 
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              {categories.map((category) => {
+              {[
+                ...practiceAreaOptions,
+                ...form.practiceAreas
+                  .filter(value =>
+                    !practiceAreaOptions.some(area => area.slug === value)
+                  )
+                  .map(value => ({
+                    id: "legacy-" + value,
+                    slug: value,
+                    title: "Review: " + value,
+                  })),
+              ].map((category) => {
                 const isSelected =
                   form.practiceAreas.includes(
                     category.slug
@@ -948,9 +1107,10 @@ export const ProfileEditor = () => {
                       )
                     }
                     disabled={
-                      !isSelected &&
+                      savingAreas || saving ||
+                      (!isSelected &&
                       form.practiceAreas.length >=
-                        practiceAreaLimit
+                        practiceAreaLimit)
                     }
                     aria-pressed={isSelected}
                     className={`flex items-center justify-between rounded-lg border px-4 py-3 text-left text-sm font-medium transition disabled:cursor-not-allowed disabled:opacity-50 ${
@@ -1003,6 +1163,24 @@ export const ProfileEditor = () => {
                 </div>
               </div>
             )}
+            <div className="mt-5">
+              <Button
+                type="button"
+                onClick={savePracticeAreas}
+                disabled={savingAreas || saving || savingVideo || !firmId}
+                className="bg-[#1FA8A1] hover:bg-[#178D87]"
+              >
+                {savingAreas
+                  ? "Saving Practice Areas..."
+                  : "Save Practice Areas"}
+              </Button>
+
+              <p className="mt-2 text-xs text-gray-600">
+                These selections determine your relevant consultation
+                markets, subject to verified participation and membership
+                eligibility.
+              </p>
+            </div>
           </section>
 
           {/* Premium introduction video */}
@@ -1037,7 +1215,7 @@ export const ProfileEditor = () => {
 
                   <p className="mt-2 text-xs font-medium text-gray-500">
                     Current plan: {planRules.displayName} ·
-                    {planRules.video
+                    {hasVideoAccess
                       ? " Video enabled"
                       : " Video locked"}
                   </p>
@@ -1047,7 +1225,9 @@ export const ProfileEditor = () => {
               {!hasVideoAccess && (
                 <div className="flex items-center gap-2 rounded-lg bg-amber-50 px-3 py-2 text-sm font-medium text-amber-800">
                   <LockKeyhole className="h-4 w-4" />
-                  Category Featured or Exclusive required
+                  {!videoReadReady && firmId
+                    ? "Saved video unavailable. Reload your profile before editing."
+                    : "Verified Silver or Gold membership required"}
                 </div>
               )}
             </div>
@@ -1067,12 +1247,31 @@ export const ProfileEditor = () => {
                     event.target.value
                   )
                 }
-                disabled={!hasVideoAccess}
+                disabled={!hasVideoAccess || savingVideo}
                 placeholder="https://www.youtube.com/watch?v=..."
               />
 
+              <Button
+                type="button"
+                onClick={saveVideo}
+                disabled={
+                  !hasVideoAccess ||
+                  savingVideo ||
+                  saving ||
+                  savingAreas ||
+                  !firmId
+                }
+                className="bg-[#1FA8A1] hover:bg-[#178D87]"
+              >
+                {savingVideo ? "Saving Video..." : "Save Video"}
+              </Button>
+
               <p className="text-xs leading-5 text-gray-500">
-                Category Featured and Category Exclusive firms
+                Clear the URL and save to remove your video.
+              </p>
+
+              <p className="text-xs leading-5 text-gray-500">
+                Verified Category Featured and Category Exclusive firms
                 may display one introduction video. Video files
                 remain hosted by YouTube or Vimeo so profiles stay
                 fast.
@@ -1245,7 +1444,7 @@ export const ProfileEditor = () => {
           <Button
             type="button"
             onClick={save}
-            disabled={saving || uploading}
+            disabled={saving || uploading || savingAreas || savingVideo || !firmId}
             className="h-12 w-full bg-[#1FA8A1] text-base font-semibold hover:bg-[#178D87]"
           >
             {saving ? (

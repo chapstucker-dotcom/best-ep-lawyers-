@@ -88,6 +88,28 @@ export function AttorneyForm({
   const [uploading, setUploading] =
     useState(false);
 
+  const [pendingPhoto, setPendingPhoto] =
+    useState<File | null>(null);
+
+  const [photoPreview, setPhotoPreview] =
+    useState('');
+
+  useEffect(() => {
+    if (!pendingPhoto) {
+      setPhotoPreview('');
+      return;
+    }
+
+    const preview = URL.createObjectURL(pendingPhoto);
+
+    setPhotoPreview(preview);
+
+    return () => URL.revokeObjectURL(preview);
+  }, [pendingPhoto]);
+
+  const displayedPhoto =
+    pendingPhoto ? photoPreview : formData.photo_url;
+
   const [educationInput, setEducationInput] =
     useState('');
 
@@ -96,9 +118,10 @@ export function AttorneyForm({
 
   useEffect(() => {
     setFormData(createInitialFormData(attorney));
+    setPendingPhoto(null);
     setEducationInput('');
     setBarInput('');
-  }, [attorney]);
+  }, [attorney, firmId]);
 
   const updateField = <
     Key extends keyof AttorneyProfileInput
@@ -112,12 +135,14 @@ export function AttorneyForm({
     }));
   };
 
-  const handlePhotoUpload = async (
+  const handlePhotoUpload = (
     event: ChangeEvent<HTMLInputElement>
   ) => {
     const file = event.target.files?.[0];
 
-    if (!file) return;
+    event.target.value = '';
+
+    if (!file || loading || uploading) return;
 
     const allowedTypes = [
       'image/jpeg',
@@ -128,63 +153,38 @@ export function AttorneyForm({
     if (!allowedTypes.includes(file.type)) {
       toast({
         title: 'Unsupported image type',
-        description:
-          'Upload a JPG, PNG, or WebP image.',
+        description: 'Upload a JPG, PNG, or WebP image.',
         variant: 'destructive',
       });
 
-      event.target.value = '';
       return;
     }
 
-    const maxSizeBytes = 5 * 1024 * 1024;
-
-    if (file.size > maxSizeBytes) {
+    if (
+      file.size <= 0 ||
+      file.size > 5 * 1024 * 1024
+    ) {
       toast({
-        title: 'Image is too large',
-        description:
-          'Attorney photos must be smaller than 5 MB.',
+        title: 'Invalid image size',
+        description: 'Photos must be non-empty and no larger than 5 MB.',
         variant: 'destructive',
       });
 
-      event.target.value = '';
       return;
     }
 
-    setUploading(true);
+    setPendingPhoto(file);
 
-    try {
-      const url =
-        await attorneyService.uploadPhoto(file);
-
-      updateField('photo_url', url);
-
-      toast({
-        title: 'Photo uploaded',
-        description:
-          'The attorney photo is ready to save.',
-      });
-    } catch (error) {
-      console.error(
-        'Failed to upload attorney photo:',
-        error
-      );
-
-      toast({
-        title: 'Failed to upload photo',
-        description:
-          error instanceof Error
-            ? error.message
-            : 'An unexpected upload error occurred.',
-        variant: 'destructive',
-      });
-    } finally {
-      setUploading(false);
-      event.target.value = '';
-    }
+    toast({
+      title: 'Photo selected',
+      description: 'Your photo will upload when you save the attorney profile.',
+    });
   };
 
   const removePhoto = () => {
+    if (loading || uploading) return;
+
+    setPendingPhoto(null);
     updateField('photo_url', '');
   };
 
@@ -308,7 +308,7 @@ export function AttorneyForm({
   ) => {
     event.preventDefault();
 
-    if (!validateForm()) return;
+    if (loading || uploading || !validateForm()) return;
 
     setLoading(true);
 
@@ -329,6 +329,24 @@ export function AttorneyForm({
     };
 
     try {
+      if (pendingPhoto) {
+        setUploading(true);
+
+        const photoUrl =
+          await attorneyService.uploadPhoto(
+            firmId,
+            pendingPhoto
+          );
+
+        cleanedFormData.photo_url = photoUrl;
+
+        // Retain the uploaded reference if saving the
+        // attorney record fails and the user retries.
+        updateField('photo_url', photoUrl);
+        setPendingPhoto(null);
+        setUploading(false);
+      }
+
       if (attorney) {
         await attorneyService.updateAttorney(
           attorney.id,
@@ -370,6 +388,7 @@ export function AttorneyForm({
         variant: 'destructive',
       });
     } finally {
+      setUploading(false);
       setLoading(false);
     }
   };
@@ -389,10 +408,10 @@ export function AttorneyForm({
 
         <CardContent>
           <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
-            {formData.photo_url ? (
+            {displayedPhoto ? (
               <div className="relative w-fit">
                 <img
-                  src={formData.photo_url}
+                  src={displayedPhoto}
                   alt={
                     formData.name
                       ? `${formData.name} profile`
@@ -404,6 +423,7 @@ export function AttorneyForm({
                 <button
                   type="button"
                   onClick={removePhoto}
+                  disabled={loading || uploading}
                   aria-label="Remove attorney photo"
                   className="absolute -right-2 -top-2 flex h-7 w-7 items-center justify-center rounded-full bg-red-600 text-white shadow hover:bg-red-700"
                 >
@@ -427,7 +447,7 @@ export function AttorneyForm({
                   type="file"
                   accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
                   onChange={handlePhotoUpload}
-                  disabled={uploading}
+                  disabled={loading || uploading}
                 />
 
                 {uploading && (

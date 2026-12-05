@@ -1,5 +1,5 @@
 import { useNavigate } from "react-router-dom";
-import { Check, Crown, Sparkles } from "lucide-react";
+import { Check, Crown } from "lucide-react";
 
 import { Button } from "./ui/button";
 import { Card } from "./ui/card";
@@ -11,7 +11,7 @@ interface PricingCardProps {
 
 export default function PricingCard({ plan }: PricingCardProps) {
   const navigate = useNavigate();
-  const isPopular = plan.id === "category-featured";
+  const isFeatured = plan.id === "category-featured";
   const isExclusive = plan.id === "category-exclusive";
   const isFree = plan.id === "free";
 
@@ -26,20 +26,13 @@ export default function PricingCard({ plan }: PricingCardProps) {
   return (
     <Card
       className={`relative flex h-full flex-col overflow-hidden rounded-3xl border bg-white p-7 shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-xl ${
-        isPopular
+        isFeatured
           ? "border-2 border-[#D4A62A] shadow-lg"
           : isExclusive
             ? "border-[#0F2A43]/20"
             : "border-slate-200"
       }`}
     >
-      {isPopular && (
-        <div className="absolute right-5 top-5 inline-flex items-center gap-1.5 rounded-full bg-[#D4A62A] px-3 py-1 text-xs font-extrabold uppercase tracking-wide text-[#06224A]">
-          <Sparkles className="h-3.5 w-3.5" />
-          Most Popular
-        </div>
-      )}
-
       {isExclusive && (
         <div className="absolute right-5 top-5 inline-flex items-center gap-1.5 rounded-full bg-[#06224A] px-3 py-1 text-xs font-extrabold uppercase tracking-wide text-white">
           <Crown className="h-3.5 w-3.5 text-[#D4A62A]" />
@@ -47,9 +40,9 @@ export default function PricingCard({ plan }: PricingCardProps) {
         </div>
       )}
 
-      <div className="mb-6 pr-24">
+      <div className={isExclusive ? "mb-6 pr-24" : "mb-6"}>
         <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#B88900]">
-          {isFree ? "Get listed" : "Grow your visibility"}
+          {isFree ? "Get listed" : isFeatured ? "Silver Advertising Placement" : "Grow your visibility"}
         </p>
         <h3 className="mt-2 text-2xl font-extrabold text-[#06224A]">
           {plan.name}
@@ -94,7 +87,7 @@ export default function PricingCard({ plan }: PricingCardProps) {
         type="button"
         onClick={handleSelectPlan}
         className={`h-12 w-full rounded-xl font-bold ${
-          isPopular || isExclusive
+          isFeatured || isExclusive
             ? "bg-[#06224A] text-white hover:bg-[#0B3267]"
             : "bg-[#D4A62A] text-[#06224A] hover:bg-[#E3B53A]"
         }`}
@@ -103,7 +96,7 @@ export default function PricingCard({ plan }: PricingCardProps) {
           ? "Create Free Listing"
           : isExclusive
             ? "Check Exclusive Availability"
-            : isPopular
+            : isFeatured
               ? "Request Category Featured"
               : `Choose ${plan.name}`}
       </Button>
@@ -111,7 +104,7 @@ export default function PricingCard({ plan }: PricingCardProps) {
       <p className="mt-3 text-center text-xs text-slate-400">
         {isExclusive
           ? "Our team reviews exclusive placement availability."
-          : isPopular
+          : isFeatured
             ? "Create your account online. Placement requires availability review."
             : "Create your account and complete your profile online."}
       </p>

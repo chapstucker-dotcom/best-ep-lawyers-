@@ -49,7 +49,7 @@ export const PLAN_RULES: Record<PlanKey, PlanRules> = {
     id: "expert",
     displayName: "Expert",
 
-    practiceAreas: 5,
+    practiceAreas: 3,
     attorneyLimit: 5,
 
     video: false,
@@ -69,7 +69,7 @@ export const PLAN_RULES: Record<PlanKey, PlanRules> = {
     id: "category_featured",
     displayName: "Category Featured",
 
-    practiceAreas: 10,
+    practiceAreas: 6,
     attorneyLimit: 10,
 
     video: true,
@@ -89,7 +89,7 @@ export const PLAN_RULES: Record<PlanKey, PlanRules> = {
     id: "category_exclusive",
     displayName: "Category Exclusive",
 
-    practiceAreas: 20,
+    practiceAreas: 9,
     attorneyLimit: 20,
 
     video: true,

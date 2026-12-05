@@ -1,4 +1,5 @@
 import { plans as membershipPricePlans } from "@/data/plans";
+import { getOwnEffectiveMembership } from "@/services/firmService";
 import {
   useEffect,
   useState,
@@ -171,6 +172,13 @@ export const Subscription =
     const [requestBusy, setRequestBusy] = useState(false);
     const [requestsReady, setRequestsReady] = useState(false);
     const [requestError, setRequestError] = useState("");
+
+    const [verifiedMembership, setVerifiedMembership] = useState<{
+      firmId: string;
+      ownerId: string;
+      recordedPlan: string;
+      plan: string | null;
+    } | null>(null);
 
     const [recordedPaymentStatus, setRecordedPaymentStatus] = useState<string | null>(null);
     const [billingConnection, setBillingConnection] = useState<"loading" | "connected" | "unconnected" | "unavailable">("loading");
@@ -375,6 +383,39 @@ export const Subscription =
       return () => { cancelled = true; };
     }, [user, firmId, currentPlan]);
 
+    useEffect(() => {
+      let active = true;
+
+      setVerifiedMembership(null);
+
+      if (!firmId || !user?.id) {
+        return;
+      }
+
+      const ownerId = user.id;
+
+      void getOwnEffectiveMembership(firmId).then(plan => {
+        if (active) {
+          setVerifiedMembership({
+            firmId,
+            ownerId,
+            recordedPlan: currentPlan,
+            plan,
+          });
+        }
+      });
+
+      return () => { active = false; };
+    }, [firmId, user?.id, currentPlan]);
+
+    const effectivePlan =
+      verifiedMembership &&
+      verifiedMembership.firmId === firmId &&
+      verifiedMembership.ownerId === user?.id &&
+      verifiedMembership.recordedPlan === currentPlan
+        ? verifiedMembership.plan
+        : null;
+
     const refreshPlanRequests = async () => {
       if (!supabase || !firmId) return;
 
@@ -533,7 +574,7 @@ export const Subscription =
       const label = PLAN_LABELS[planId] || planId;
 
       if (!window.confirm(
-        `Submit a request to change your membership to ${label}? Your current membership remains active until the change is completed.`
+        `Submit a request to change your membership to ${label}? Submitting a request does not change your current membership entitlement or initiate a payment.`
       )) return;
 
       setRequestBusy(true);
@@ -884,7 +925,7 @@ export const Subscription =
 
           <div className="mt-4 rounded-xl border bg-white p-4">
             <p className="text-sm text-gray-500">
-              Current Plan
+              Recorded Membership
             </p>
 
             <div className="mt-1">
@@ -900,6 +941,15 @@ export const Subscription =
                 </p>
               )}
             </div>
+
+            <p className="mt-3 text-sm text-gray-600">
+              Verified membership access:{" "}
+              <span className="font-semibold text-gray-900">
+                {effectivePlan
+                  ? PLAN_LABELS[effectivePlan] || effectivePlan
+                  : "Not currently verified"}
+              </span>
+            </p>
 
             {currentPlan !== "free" &&
               (billingConnection === "connected" || billingConnection === "unconnected") && (
@@ -947,7 +997,7 @@ export const Subscription =
                 {billingConnection === "loading"
                   ? "Checking billing connection..."
                   : billingConnection === "unconnected"
-                    ? "Your premium placement remains active. Use the plan options below to request a membership change."
+                    ? "No connected Stripe billing account was found. Review your verified membership access above or use the plan options below to request a membership change."
                     : "Billing connection status is temporarily unavailable. Please refresh to try again."}
               </div>
             )}
@@ -967,11 +1017,10 @@ export const Subscription =
                   </p>
 
                   <p className="mt-2 text-sm leading-6 text-gray-600">
-                    Your{" "}
-                    {PLAN_LABELS[currentPlan] || currentPlan} placement
-                    applies to this legal market only. Other practice areas
-                    listed on your firm profile remain profile practice areas
-                    and do not receive this premium market placement.
+                    This is the legal market recorded for your membership.
+                    Verified premium advertising placement applies to one
+                    approved legal market only. Other practice areas remain
+                    profile practice areas.
                   </p>
                 </div>
               )}

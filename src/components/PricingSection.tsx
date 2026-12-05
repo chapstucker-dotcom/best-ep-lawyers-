@@ -63,7 +63,7 @@ export default function PricingSection() {
 
                   <div>
                     <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#B88900]">
-                      Highest Visibility Tier
+                      Gold Advertising Placement
                     </p>
 
                     <h3 className="mt-2 text-3xl font-extrabold text-[#06224A]">
@@ -87,10 +87,11 @@ export default function PricingSection() {
               <div className="mt-8 grid gap-x-8 gap-y-4 sm:grid-cols-2">
                 {[
                   "Everything in Category Featured",
-                  "Up to 20 practice areas",
+                  "Up to 9 practice areas",
                   "Premium top category placement",
                   "Full homepage exposure",
                   "Up to 20 attorney profiles",
+                  "Firm video introduction via YouTube or Vimeo",
                   "Enhanced consultation inquiry tools",
                 ].map((feature) => (
                   <div key={feature} className="flex items-start gap-3">

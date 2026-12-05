@@ -1128,16 +1128,102 @@ const practiceMatches = (
   );
 };
 
+const CONSULTATION_PRACTICE_LIMITS: Record<string, number> = {
+  free: 1,
+  expert: 3,
+  featured: 6,
+  market_exclusive: 9,
+};
+
+const resolveConsultationSelection = (
+  value: string
+): { key: string; marketKey: string } | undefined => {
+  const alias = normalize(value);
+
+  if (!alias) return undefined;
+
+  // Broad market aliases take precedence when a market
+  // and an individual practice area share the same name.
+  const market = LEGAL_MARKETS.find(
+    item =>
+      normalize(item.key) === alias ||
+      normalize(item.name) === alias
+  );
+
+  if (market) {
+    return {
+      key: "market:" + market.key,
+      marketKey: market.key,
+    };
+  }
+
+  const specialty = getPracticeAreaByValue(value);
+  const specialtyMarket = specialty
+    ? getMarketForPracticeArea(specialty.slug)
+    : undefined;
+
+  if (!specialty || !specialtyMarket) {
+    return undefined;
+  }
+
+  return {
+    key: "practice:" + specialty.slug,
+    marketKey: specialtyMarket.key,
+  };
+};
+
 const matchesConsumerInquiryMarket = (
   firm: FirmRow,
   practiceArea: string
 ): boolean => {
-  const market = resolveMarketValue(practiceArea);
+  const target = resolveConsultationSelection(practiceArea);
 
-  if (!market) return false;
+  if (!target) return false;
 
-  return getFirmPracticeValues(firm).some(
-    (value) => resolveMarketValue(value)?.key === market.key
+  const product = getCommercialProductForFirm(firm);
+  const limit = CONSULTATION_PRACTICE_LIMITS[product.key] ?? 0;
+
+  if (limit === 0) return false;
+
+  const explicitSelections = firm.practice_areas ?? [];
+
+  // Only use legacy categories when no explicit
+  // practice-area selections are stored.
+  const fallback = String(
+    firm.primary_category || firm.category || ""
+  ).trim();
+
+  const selections = explicitSelections.length
+    ? explicitSelections
+    : fallback
+      ? [fallback]
+      : [];
+
+  const approvedSelections = new Map<string, string>();
+
+  for (const value of selections) {
+    const selection = resolveConsultationSelection(
+      String(value ?? "")
+    );
+
+    // Invalid selections require review, not silent removal.
+    if (!selection) return false;
+
+    approvedSelections.set(
+      selection.key,
+      selection.marketKey
+    );
+  }
+
+  if (
+    approvedSelections.size === 0 ||
+    approvedSelections.size > limit
+  ) {
+    return false;
+  }
+
+  return Array.from(approvedSelections.values()).some(
+    marketKey => marketKey === target.marketKey
   );
 };
 
@@ -1195,19 +1281,77 @@ const loadVerifiedRecipients = async (area: string, firmId?: string) => {
   const db = getSupabaseServerClient();
   if (!db) throw new Error("Firm selection unavailable");
   let query = db.from("firms")
-    .select("id,name,user_id,inquiry_email,inquiry_enabled,inquiry_verified_at,plan,plan_key,primary_category,category,practice_areas,specialties,is_active,status,consultation_free,description,logo_url,video_url")
+    .select("id,name,user_id,inquiry_email,inquiry_enabled,inquiry_verified_at,plan,plan_key,primary_category,category,practice_areas,specialties,is_active,status,consultation_free,description,logo_url")
     .eq("is_active", true)
+    .eq("approved", true)
     .eq("status", "active");
   if (firmId) query = query.eq("id", firmId);
   const { data, error } = await query;
   if (error) throw error;
-  const rows = (data ?? []).filter((firm) =>
+  const participatingRows = (data ?? []).filter((firm) =>
     firm.inquiry_enabled === true &&
     typeof firm.user_id === "string" && Boolean(firm.user_id.trim()) &&
     Boolean(firm.inquiry_verified_at) &&
     typeof firm.inquiry_email === "string" &&
     /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(firm.inquiry_email.trim())
   ).map((firm) => ({ ...firm, email: firm.inquiry_email.trim().toLowerCase() }));
+  // Resolve actual commercial entitlement for each verified
+  // participant before applying consultation routing rules.
+  const verifiedMembershipRows = await Promise.all(
+    participatingRows.map(async firm => {
+      const { data: membership, error: membershipError } =
+        await db.rpc("epbl_effective_membership", {
+          p_firm_id: String(firm.id),
+        });
+
+      if (
+        membershipError ||
+        typeof membership !== "string" ||
+        ![
+          "free",
+          "expert",
+          "category-featured",
+          "category-exclusive",
+        ].includes(membership)
+      ) {
+        throw new Error("Firm membership verification unavailable.");
+      }
+
+      return {
+        ...firm,
+        plan: membership,
+        plan_key: membership,
+      };
+    })
+  );
+
+  const rows = verifiedMembershipRows.filter(
+    firm => firm.plan_key !== "free"
+  );
+
+  // Video eligibility is independent of consultation routing.
+  // A failed video lookup must not prevent consultation delivery.
+  const eligibleVideoIds = new Set<string>();
+
+  try {
+    const { data: videoRows, error: videoError } =
+      await db.rpc("epbl_get_public_premium_videos");
+
+    if (!videoError && Array.isArray(videoRows)) {
+      for (const row of videoRows) {
+        if (
+          typeof row.firm_id === "string" &&
+          typeof row.video_url === "string" &&
+          row.video_url.trim()
+        ) {
+          eligibleVideoIds.add(row.firm_id);
+        }
+      }
+    }
+  } catch {
+    // Fail closed for video indicators, not consultation requests.
+  }
+
   const consultations = new Map(rows.map(firm => [String(firm.id), firm.consultation_free === true]));
   const profiles = new Map(rows.map(firm => [String(firm.id), firm] as const));
   return getEligibleInquiryFirms(rows, area, firmId ? () => true : matchesConsumerInquiryMarket)
@@ -1220,7 +1364,7 @@ const loadVerifiedRecipients = async (area: string, firmId?: string) => {
         profileDescription: String(profile?.description ?? "").trim().slice(0, 280),
         profileSpecialty: String(profile?.primary_category ?? profile?.category ?? "").trim().slice(0, 120),
         logoUrl: String(profile?.logo_url ?? "").trim(),
-        hasVideo: Boolean(String(profile?.video_url ?? "").trim()),
+        hasVideo: eligibleVideoIds.has(String(firm.id)),
         recipientUserId: String(profile?.user_id ?? ""),
       };
     });

@@ -78,10 +78,9 @@ export default function AttorneyDetails() {
 
       const { data: attorneyData, error: attorneyError } =
         await supabase
-          .from('attorney_profiles')
-          .select('*')
-          .eq('id', id)
-          .eq('is_active', true)
+          .rpc('epbl_get_public_attorney', {
+            p_attorney_id: id,
+          })
           .maybeSingle();
 
       if (attorneyError) {

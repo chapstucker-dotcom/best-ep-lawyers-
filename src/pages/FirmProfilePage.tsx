@@ -50,6 +50,7 @@ import { trackEvent } from "@/services/analyticsService";
 
 import { getLocalExclusiveShowcase, getLocalShowcasePracticeAreaLink } from "../data/exclusiveShowcases";
 import { useSeo } from "../hooks/use-seo";
+import { usePublicPremiumVideo } from "@/hooks/use-public-premium-video";
 
 type PaidProfilePlacement = {
   firm_id: string;
@@ -70,6 +71,7 @@ interface Review {
 
 
 type PublicFirm = Firm & {
+  practice_areas?: string[] | null;
   description?: string | null;
   blurb?: string | null;
   logo?: string | null;
@@ -223,6 +225,10 @@ export default function FirmProfilePage() {
   const relatedPracticeAreaLink = getLocalShowcasePracticeAreaLink(id);
   const isLocalExclusiveShowcase = Boolean(localExclusiveShowcase);
 
+  const entitledVideoUrl = usePublicPremiumVideo(
+    localExclusiveShowcase?.liveFirmId ?? id
+  );
+
   const [reviews, setReviews] = useState<Review[]>([]);
   const [attorneys, setAttorneys] = useState<AttorneyProfile[]>([]);
   const [showReviewForm, setShowReviewForm] = useState(false);
@@ -331,14 +337,16 @@ export default function FirmProfilePage() {
   };
 
   const loadAttorneys = async (firmId: string) => {
+    setAttorneys([]);
     setLoadingAttorneys(true);
 
     const { data, error } = await supabase
-      .from("attorney_profiles")
-      .select("*")
-      .eq("firm_id", firmId)
-      .eq("is_active", true)
-      .order("display_order", { ascending: true });
+      .rpc("epbl_get_public_attorneys", {
+        p_firm_id: firmId,
+      })
+      .order("display_order", { ascending: true, nullsFirst: false })
+      .order("created_at", { ascending: true, nullsFirst: false })
+      .order("id", { ascending: true });
 
     if (error) {
       console.error("Failed to load attorneys:", error);
@@ -533,22 +541,40 @@ export default function FirmProfilePage() {
       !isCategoryExclusive &&
       (isCategoryFeatured || isFeatured);
 
+  // Promotional videos come exclusively from trusted local
+  // showcase data, never from an unentitled database row.
+  const staticShowcaseVideo =
+    localExclusiveShowcase?.firm?.video_url;
+
+  const promotionalVideoUrl =
+    isLocalExclusiveShowcase &&
+    allowPromotionalBadge &&
+    !purchasedPlacement &&
+    typeof staticShowcaseVideo === "string"
+      ? staticShowcaseVideo.trim() || null
+      : null;
+
+  const displayVideoUrl =
+    entitledVideoUrl ?? promotionalVideoUrl;
+
   const videoEmbedUrl =
-    (isCategoryFeatured || isCategoryExclusive) &&
-    publicFirm.video_url
-      ? getVideoEmbedUrl(publicFirm.video_url)
+    displayVideoUrl
+      ? getVideoEmbedUrl(displayVideoUrl)
       : null;
 
+  // Direct MP4 playback is reserved for existing static
+  // promotional demonstrations.
   const directVideoUrl =
-    (isCategoryFeatured || isCategoryExclusive) &&
-    publicFirm.video_url
-      ? getDirectVideoUrl(publicFirm.video_url)
+    !entitledVideoUrl && promotionalVideoUrl
+      ? getDirectVideoUrl(promotionalVideoUrl)
       : null;
 
-  const rawPracticeAreas =
-    publicFirm.specialties?.length
+  const rawPracticeAreas = [
+    ...(publicFirm.practice_areas ?? []),
+    ...(publicFirm.specialties?.length
       ? publicFirm.specialties
-      : publicFirm.categories ?? [];
+      : publicFirm.categories ?? []),
+  ];
 
   const normalizedPracticeAreas = rawPracticeAreas
     .map((value) => String(value).trim())
@@ -701,7 +727,7 @@ export default function FirmProfilePage() {
       : [];
 
   const premiumHighlights = [
-    videoEmbedUrl
+    (videoEmbedUrl || directVideoUrl)
       ? "Video introduction"
       : null,
     attorneys.length > 0

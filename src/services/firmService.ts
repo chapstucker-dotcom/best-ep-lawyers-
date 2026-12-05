@@ -312,6 +312,132 @@ export const getFirmByUserId = async (
     .maybeSingle();
 };
 
+export const getOwnEffectiveMembership = async (
+  firmId: string
+): Promise<string | null> => {
+  if (!isSupabaseConfigured || !supabase) return null;
+
+  try {
+    const { data, error } = await supabase.rpc(
+      "epbl_get_my_effective_membership",
+      { p_firm_id: firmId }
+    );
+
+    if (
+      error ||
+      typeof data !== "string" ||
+      ![
+        "free",
+        "expert",
+        "category-featured",
+        "category-exclusive",
+      ].includes(data)
+    ) {
+      return null;
+    }
+
+    return data;
+  } catch {
+    return null;
+  }
+};
+
+export const getOwnFirmVideo = async (
+  firmId: string
+): Promise<{ data: string | null; error: any }> => {
+  if (!isSupabaseConfigured || !supabase) {
+    return { data: null, error: notConfigured };
+  }
+
+  try {
+    const { data, error } = await supabase.rpc(
+      "epbl_get_my_video",
+      { p_firm_id: firmId }
+    );
+
+    if (error) return { data: null, error };
+
+    if (data !== null && typeof data !== "string") {
+      return {
+        data: null,
+        error: { message: "Unexpected saved video response." },
+      };
+    }
+
+    return { data, error: null };
+  } catch (error) {
+    return { data: null, error };
+  }
+};
+
+export const getFirmVideoAccess = async (
+  firmId: string
+): Promise<boolean> => {
+  if (!isSupabaseConfigured || !supabase) return false;
+
+  try {
+    const { data, error } = await supabase.rpc(
+      "get_public_paid_premium_placements"
+    );
+
+    if (error || !Array.isArray(data)) return false;
+
+    return data.some(row =>
+      String(row.firm_id) === firmId &&
+      (
+        row.plan_key === "category-featured" ||
+        row.plan_key === "category-exclusive"
+      )
+    );
+  } catch {
+    return false;
+  }
+};
+
+export const saveFirmVideo = async (
+  firmId: string,
+  videoUrl: string | null
+): Promise<{ data: string | null; error: any }> => {
+  if (!isSupabaseConfigured || !supabase) {
+    return { data: null, error: notConfigured };
+  }
+
+  const { data, error } = await supabase.rpc(
+    "epbl_update_my_video",
+    {
+      p_firm_id: firmId,
+      p_video_url: videoUrl,
+    }
+  );
+
+  return {
+    data: typeof data === "string" ? data : null,
+    error,
+  };
+};
+
+export const saveFirmPracticeAreas = async (
+  firmId: string,
+  practiceAreas: string[]
+): Promise<{ data: string[] | null; error: any }> => {
+  if (!isSupabaseConfigured || !supabase) {
+    return { data: null, error: notConfigured };
+  }
+
+  const { data, error } = await supabase.rpc(
+    "epbl_update_my_practice_areas",
+    {
+      p_firm_id: firmId,
+      p_practice_areas: practiceAreas,
+    }
+  );
+
+  return {
+    data: Array.isArray(data) ? data : null,
+    error,
+  };
+};
+
 export const saveFirmProfile = async (
   userId: string,
   profile: FirmInput

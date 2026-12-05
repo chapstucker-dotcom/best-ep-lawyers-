@@ -20,7 +20,7 @@ import {
 import type { AttorneyProfile } from "@/data/attorneyTypes";
 import { getPlanRules } from "@/config/planRules";
 import { toast } from "@/hooks/use-toast";
-import { supabase } from "@/lib/supabase";
+import { getOwnEffectiveMembership } from "@/services/firmService";
 import { attorneyService } from "@/services/attorneyService";
 
 import { AttorneyForm } from "./AttorneyForm";
@@ -44,10 +44,6 @@ interface AttorneyManagementProps {
   onCountChange?: (count: number) => void;
 }
 
-type FirmPlanRow = {
-  plan?: string | null;
-  plan_key?: string | null;
-};
 
 export function AttorneyManagement({
   firmId,
@@ -57,6 +53,7 @@ export function AttorneyManagement({
     AttorneyProfile[]
   >([]);
   const [loading, setLoading] = useState(true);
+  const [attorneysLoaded, setAttorneysLoaded] = useState(false);
   const [planLoading, setPlanLoading] =
     useState(true);
   const [dialogOpen, setDialogOpen] =
@@ -86,24 +83,10 @@ export function AttorneyManagement({
     setPlanLoading(true);
 
     try {
-      const { data, error } = await supabase
-        .from("firms")
-        .select("plan, plan_key")
-        .eq("id", firmId)
-        .maybeSingle();
+      const verifiedPlan =
+        await getOwnEffectiveMembership(firmId);
 
-      if (error) {
-        throw error;
-      }
-
-      const row =
-        (data ?? {}) as FirmPlanRow;
-
-      setFirmPlan(
-        row.plan_key ??
-          row.plan ??
-          "free"
-      );
+      setFirmPlan(verifiedPlan);
     } catch (error) {
       console.error(
         "Failed to load firm plan:",
@@ -125,6 +108,7 @@ export function AttorneyManagement({
 
   const loadAttorneys = async () => {
     setLoading(true);
+    setAttorneysLoaded(false);
 
     try {
       const data =
@@ -133,6 +117,7 @@ export function AttorneyManagement({
         );
 
       setAttorneys(data);
+      setAttorneysLoaded(true);
       onCountChange?.(data.length);
     } catch (error) {
       console.error(
@@ -159,6 +144,15 @@ export function AttorneyManagement({
   }, [firmId]);
 
   const handleAdd = () => {
+    if (loading || !attorneysLoaded) {
+      toast({
+        title: "Attorney capacity unavailable",
+        description: "Attorney additions are locked until profile usage can be verified.",
+        variant: "destructive",
+      });
+      return;
+    }
+
     if (planLoading) {
       toast({
         title: "Checking subscription",
@@ -240,6 +234,8 @@ export function AttorneyManagement({
   };
 
   const addButtonDisabled =
+    loading ||
+    !attorneysLoaded ||
     planLoading ||
     attorneyLimit === 0 ||
     isAtLimit;
@@ -480,7 +476,9 @@ export function AttorneyManagement({
           </DialogHeader>
 
           {editingAttorney ||
-          (!planLoading &&
+          (!loading &&
+            attorneysLoaded &&
+            !planLoading &&
             attorneyLimit > 0 &&
             !isAtLimit) ? (
             <AttorneyForm
