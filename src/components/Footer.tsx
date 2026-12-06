@@ -1,5 +1,6 @@
 import { Globe, Mail, Phone, Scale } from "lucide-react";
 import { Link } from "react-router-dom";
+import SocialLinks from "./SocialLinks";
 
 export default function Footer() {
   const scrollToSection = (id: string) => {
@@ -53,6 +54,10 @@ export default function Footer() {
                 <Phone className="h-4 w-4 text-[#D4A62A]" />
                 (915) 539-2283
               </a>
+            </div>
+
+            <div className="mt-7">
+              <SocialLinks />
             </div>
           </div>
 

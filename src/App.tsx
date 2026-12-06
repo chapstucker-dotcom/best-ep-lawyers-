@@ -1,4 +1,5 @@
-import { Route, Routes } from "react-router-dom";
+import { Route, Routes, useLocation } from "react-router-dom";
+import SocialLinks from "./components/SocialLinks";
 
 import Index from "./pages/Index";
 import Login from "./pages/Login";
@@ -125,6 +126,20 @@ const customPracticeAreaPaths = [
 ];
 
 export default function App() {
+  const { pathname } = useLocation();
+  const publicPath = pathname.replace(/\/+$/, "") || "/";
+
+  const showSocialStrip =
+    customPracticeAreaPaths.includes(publicPath) ||
+    practiceAreaPages.some((page) => page.path === publicPath) ||
+    [
+      "/pricing",
+      "/for-law-firms",
+      "/es/abogados-de-inmigracion-el-paso",
+      "/es/abogados-de-accidentes-de-auto-el-paso",
+    ].includes(publicPath) ||
+    /^\/(firm|attorney)\/[^/]+$/.test(publicPath);
+
   return (
     <AuthProvider>
       <Routes>
@@ -342,6 +357,13 @@ export default function App() {
 
         <Route path="*" element={<NotFound />} />
       </Routes>
+      {showSocialStrip && (
+        <footer className="bg-[#0F2A43] text-white">
+          <div className="mx-auto max-w-7xl px-6 py-6">
+            <SocialLinks spanish={publicPath.startsWith("/es/")} />
+          </div>
+        </footer>
+      )}
     </AuthProvider>
   );
 }
