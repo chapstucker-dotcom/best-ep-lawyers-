@@ -48,11 +48,11 @@ export default function Footer() {
               </a>
 
               <a
-                href="tel:+19155392283"
+                href="tel:+19152659680"
                 className="flex items-center gap-2 transition hover:text-[#D4A62A]"
               >
                 <Phone className="h-4 w-4 text-[#D4A62A]" />
-                (915) 539-2283
+                (915) 265-9680
               </a>
             </div>
 

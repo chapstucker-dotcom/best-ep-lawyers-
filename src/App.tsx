@@ -361,6 +361,17 @@ export default function App() {
         <footer className="bg-[#0F2A43] text-white">
           <div className="mx-auto max-w-7xl px-6 py-6">
             <SocialLinks spanish={publicPath.startsWith("/es/")} />
+            <div className="mt-4 flex flex-wrap items-center gap-2 text-sm text-gray-300">
+              <span>
+                {publicPath.startsWith("/es/") ? "Soporte de EPBL:" : "EPBL Support:"}
+              </span>
+              <a
+                href="tel:+19152659680"
+                className="font-medium text-[#D4A62A] hover:underline"
+              >
+                (915) 265-9680
+              </a>
+            </div>
           </div>
         </footer>
       )}
