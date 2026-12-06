@@ -21,6 +21,391 @@
   ],
   "redirects": [
     {
+      "source": "/community-legal-resources",
+      "destination": "/community-legal-resources/",
+      "permanent": true
+    },
+    {
+      "source": "/el-paso-adoption-lawyers",
+      "destination": "/el-paso-adoption-lawyers/",
+      "permanent": true
+    },
+    {
+      "source": "/el-paso-age-discrimination-lawyers",
+      "destination": "/el-paso-age-discrimination-lawyers/",
+      "permanent": true
+    },
+    {
+      "source": "/el-paso-appeals-lawyers",
+      "destination": "/el-paso-appeals-lawyers/",
+      "permanent": true
+    },
+    {
+      "source": "/el-paso-assault-lawyers",
+      "destination": "/el-paso-assault-lawyers/",
+      "permanent": true
+    },
+    {
+      "source": "/el-paso-bankruptcy-lawyers",
+      "destination": "/el-paso-bankruptcy-lawyers/",
+      "permanent": true
+    },
+    {
+      "source": "/el-paso-bicycle-accident-lawyers",
+      "destination": "/el-paso-bicycle-accident-lawyers/",
+      "permanent": true
+    },
+    {
+      "source": "/el-paso-business-immigration-lawyers",
+      "destination": "/el-paso-business-immigration-lawyers/",
+      "permanent": true
+    },
+    {
+      "source": "/el-paso-business-lawyers",
+      "destination": "/el-paso-business-lawyers/",
+      "permanent": true
+    },
+    {
+      "source": "/el-paso-child-support-lawyers",
+      "destination": "/el-paso-child-support-lawyers/",
+      "permanent": true
+    },
+    {
+      "source": "/el-paso-civil-litigation-lawyers",
+      "destination": "/el-paso-civil-litigation-lawyers/",
+      "permanent": true
+    },
+    {
+      "source": "/el-paso-civil-rights-lawyers",
+      "destination": "/el-paso-civil-rights-lawyers/",
+      "permanent": true
+    },
+    {
+      "source": "/el-paso-deportation-defense-lawyers",
+      "destination": "/el-paso-deportation-defense-lawyers/",
+      "permanent": true
+    },
+    {
+      "source": "/el-paso-distracted-driving-accident-lawyers",
+      "destination": "/el-paso-distracted-driving-accident-lawyers/",
+      "permanent": true
+    },
+    {
+      "source": "/el-paso-divorce-lawyers",
+      "destination": "/el-paso-divorce-lawyers/",
+      "permanent": true
+    },
+    {
+      "source": "/el-paso-dog-bite-lawyers",
+      "destination": "/el-paso-dog-bite-lawyers/",
+      "permanent": true
+    },
+    {
+      "source": "/el-paso-domestic-violence-lawyers",
+      "destination": "/el-paso-domestic-violence-lawyers/",
+      "permanent": true
+    },
+    {
+      "source": "/el-paso-drug-crimes-lawyers",
+      "destination": "/el-paso-drug-crimes-lawyers/",
+      "permanent": true
+    },
+    {
+      "source": "/el-paso-drunk-driving-accident-lawyers",
+      "destination": "/el-paso-drunk-driving-accident-lawyers/",
+      "permanent": true
+    },
+    {
+      "source": "/el-paso-elder-law-lawyers",
+      "destination": "/el-paso-elder-law-lawyers/",
+      "permanent": true
+    },
+    {
+      "source": "/el-paso-employment-contract-lawyers",
+      "destination": "/el-paso-employment-contract-lawyers/",
+      "permanent": true
+    },
+    {
+      "source": "/el-paso-expunction-lawyers",
+      "destination": "/el-paso-expunction-lawyers/",
+      "permanent": true
+    },
+    {
+      "source": "/el-paso-failure-to-yield-accident-lawyers",
+      "destination": "/el-paso-failure-to-yield-accident-lawyers/",
+      "permanent": true
+    },
+    {
+      "source": "/el-paso-felony-lawyers",
+      "destination": "/el-paso-felony-lawyers/",
+      "permanent": true
+    },
+    {
+      "source": "/el-paso-green-card-lawyers",
+      "destination": "/el-paso-green-card-lawyers/",
+      "permanent": true
+    },
+    {
+      "source": "/el-paso-guardianship-lawyers",
+      "destination": "/el-paso-guardianship-lawyers/",
+      "permanent": true
+    },
+    {
+      "source": "/el-paso-head-on-collision-lawyers",
+      "destination": "/el-paso-head-on-collision-lawyers/",
+      "permanent": true
+    },
+    {
+      "source": "/el-paso-highway-accident-lawyers",
+      "destination": "/el-paso-highway-accident-lawyers/",
+      "permanent": true
+    },
+    {
+      "source": "/el-paso-hit-and-run-accident-lawyers",
+      "destination": "/el-paso-hit-and-run-accident-lawyers/",
+      "permanent": true
+    },
+    {
+      "source": "/el-paso-intersection-accident-lawyers",
+      "destination": "/el-paso-intersection-accident-lawyers/",
+      "permanent": true
+    },
+    {
+      "source": "/el-paso-juvenile-defense-lawyers",
+      "destination": "/el-paso-juvenile-defense-lawyers/",
+      "permanent": true
+    },
+    {
+      "source": "/el-paso-lane-change-accident-lawyers",
+      "destination": "/el-paso-lane-change-accident-lawyers/",
+      "permanent": true
+    },
+    {
+      "source": "/el-paso-merging-accident-lawyers",
+      "destination": "/el-paso-merging-accident-lawyers/",
+      "permanent": true
+    },
+    {
+      "source": "/el-paso-military-law-lawyers",
+      "destination": "/el-paso-military-law-lawyers/",
+      "permanent": true
+    },
+    {
+      "source": "/el-paso-multi-vehicle-accident-lawyers",
+      "destination": "/el-paso-multi-vehicle-accident-lawyers/",
+      "permanent": true
+    },
+    {
+      "source": "/el-paso-nursing-home-abuse-lawyers",
+      "destination": "/el-paso-nursing-home-abuse-lawyers/",
+      "permanent": true
+    },
+    {
+      "source": "/el-paso-pedestrian-accident-lawyers",
+      "destination": "/el-paso-pedestrian-accident-lawyers/",
+      "permanent": true
+    },
+    {
+      "source": "/el-paso-premises-liability-lawyers",
+      "destination": "/el-paso-premises-liability-lawyers/",
+      "permanent": true
+    },
+    {
+      "source": "/el-paso-probate-lawyers",
+      "destination": "/el-paso-probate-lawyers/",
+      "permanent": true
+    },
+    {
+      "source": "/el-paso-probation-violation-lawyers",
+      "destination": "/el-paso-probation-violation-lawyers/",
+      "permanent": true
+    },
+    {
+      "source": "/el-paso-product-liability-lawyers",
+      "destination": "/el-paso-product-liability-lawyers/",
+      "permanent": true
+    },
+    {
+      "source": "/el-paso-real-estate-lawyers",
+      "destination": "/el-paso-real-estate-lawyers/",
+      "permanent": true
+    },
+    {
+      "source": "/el-paso-rear-end-accident-lawyers",
+      "destination": "/el-paso-rear-end-accident-lawyers/",
+      "permanent": true
+    },
+    {
+      "source": "/el-paso-red-light-accident-lawyers",
+      "destination": "/el-paso-red-light-accident-lawyers/",
+      "permanent": true
+    },
+    {
+      "source": "/el-paso-rideshare-accident-lawyers",
+      "destination": "/el-paso-rideshare-accident-lawyers/",
+      "permanent": true
+    },
+    {
+      "source": "/el-paso-rollover-accident-lawyers",
+      "destination": "/el-paso-rollover-accident-lawyers/",
+      "permanent": true
+    },
+    {
+      "source": "/el-paso-severance-agreement-lawyers",
+      "destination": "/el-paso-severance-agreement-lawyers/",
+      "permanent": true
+    },
+    {
+      "source": "/el-paso-social-security-disability-lawyers",
+      "destination": "/el-paso-social-security-disability-lawyers/",
+      "permanent": true
+    },
+    {
+      "source": "/el-paso-spousal-support-lawyers",
+      "destination": "/el-paso-spousal-support-lawyers/",
+      "permanent": true
+    },
+    {
+      "source": "/el-paso-tax-irs-lawyers",
+      "destination": "/el-paso-tax-irs-lawyers/",
+      "permanent": true
+    },
+    {
+      "source": "/el-paso-theft-lawyers",
+      "destination": "/el-paso-theft-lawyers/",
+      "permanent": true
+    },
+    {
+      "source": "/el-paso-traumatic-brain-injury-lawyers",
+      "destination": "/el-paso-traumatic-brain-injury-lawyers/",
+      "permanent": true
+    },
+    {
+      "source": "/el-paso-uber-lyft-accident-lawyers",
+      "destination": "/el-paso-uber-lyft-accident-lawyers/",
+      "permanent": true
+    },
+    {
+      "source": "/el-paso-uncontested-divorce-lawyers",
+      "destination": "/el-paso-uncontested-divorce-lawyers/",
+      "permanent": true
+    },
+    {
+      "source": "/el-paso-visa-lawyers",
+      "destination": "/el-paso-visa-lawyers/",
+      "permanent": true
+    },
+    {
+      "source": "/el-paso-weapons-charges-lawyers",
+      "destination": "/el-paso-weapons-charges-lawyers/",
+      "permanent": true
+    },
+    {
+      "source": "/el-paso-white-collar-crime-lawyers",
+      "destination": "/el-paso-white-collar-crime-lawyers/",
+      "permanent": true
+    },
+    {
+      "source": "/el-paso-workplace-discrimination-lawyers",
+      "destination": "/el-paso-workplace-discrimination-lawyers/",
+      "permanent": true
+    },
+    {
+      "source": "/featured-on-el-pasos-best-lawyers",
+      "destination": "/featured-on-el-pasos-best-lawyers/",
+      "permanent": true
+    },
+    {
+      "source": "/for-law-firms",
+      "destination": "/for-law-firms/",
+      "permanent": true
+    },
+    {
+      "source": "/guides",
+      "destination": "/guides/",
+      "permanent": true
+    },
+    {
+      "source": "/guides/how-does-probate-work-texas-el-paso",
+      "destination": "/guides/how-does-probate-work-texas-el-paso/",
+      "permanent": true
+    },
+    {
+      "source": "/guides/how-to-file-for-divorce-texas-el-paso",
+      "destination": "/guides/how-to-file-for-divorce-texas-el-paso/",
+      "permanent": true
+    },
+    {
+      "source": "/guides/how-to-get-protective-order-texas-el-paso",
+      "destination": "/guides/how-to-get-protective-order-texas-el-paso/",
+      "permanent": true
+    },
+    {
+      "source": "/guides/how-to-get-texas-crash-report-el-paso",
+      "destination": "/guides/how-to-get-texas-crash-report-el-paso/",
+      "permanent": true
+    },
+    {
+      "source": "/guides/how-to-modify-child-custody-child-support-texas-el-paso",
+      "destination": "/guides/how-to-modify-child-custody-child-support-texas-el-paso/",
+      "permanent": true
+    },
+    {
+      "source": "/guides/texas-car-accident-statute-of-limitations",
+      "destination": "/guides/texas-car-accident-statute-of-limitations/",
+      "permanent": true
+    },
+    {
+      "source": "/guides/texas-child-custody-conservatorship-basics",
+      "destination": "/guides/texas-child-custody-conservatorship-basics/",
+      "permanent": true
+    },
+    {
+      "source": "/guides/texas-dwi-basics-el-paso",
+      "destination": "/guides/texas-dwi-basics-el-paso/",
+      "permanent": true
+    },
+    {
+      "source": "/guides/texas-dwi-license-suspension-alr-hearing-el-paso",
+      "destination": "/guides/texas-dwi-license-suspension-alr-hearing-el-paso/",
+      "permanent": true
+    },
+    {
+      "source": "/guides/texas-wrongful-death-deadline",
+      "destination": "/guides/texas-wrongful-death-deadline/",
+      "permanent": true
+    },
+    {
+      "source": "/guides/truck-accident-evidence-texas",
+      "destination": "/guides/truck-accident-evidence-texas/",
+      "permanent": true
+    },
+    {
+      "source": "/guides/uninsured-driver-accident-texas",
+      "destination": "/guides/uninsured-driver-accident-texas/",
+      "permanent": true
+    },
+    {
+      "source": "/guides/what-to-do-after-arrest-el-paso",
+      "destination": "/guides/what-to-do-after-arrest-el-paso/",
+      "permanent": true
+    },
+    {
+      "source": "/guides/what-to-do-after-car-accident-el-paso",
+      "destination": "/guides/what-to-do-after-car-accident-el-paso/",
+      "permanent": true
+    },
+    {
+      "source": "/guides/what-to-do-after-uber-lyft-accident-el-paso",
+      "destination": "/guides/what-to-do-after-uber-lyft-accident-el-paso/",
+      "permanent": true
+    },
+    {
+      "source": "/pricing",
+      "destination": "/pricing/",
+      "permanent": true
+    },
+    {
       "source": "/es/abogados-de-inmigracion-el-paso",
       "destination": "/es/abogados-de-inmigracion-el-paso/",
       "permanent": true
