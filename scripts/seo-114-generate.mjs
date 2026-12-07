@@ -31,7 +31,7 @@ function metadata(route){
    if(blocks.length!==1)throw Error(`${route.path}: article slug not unique`);
    const block=src.slice(blocks[0].index,src.indexOf("\n  },",blocks[0].index));
    title=val(block,"title");description=val(block,"metaDescription");
-   if(title)title+=` | El Paso's Best Lawyers`;
+   title=val(block,"seoTitle") ?? (title ? title + ` | El Paso's Best Lawyers` : title);
  }else if(route.source_type==="component"){
   title=val(src,"title") ?? src.match(/\bconst\s+pageTitle\s*=\s*["']([^"']+)["']/)?.[1];
   description=val(src,"description") ?? val(src,"metaDescription") ?? src.match(/\bconst\s+description\s*=\s*["']([^"']+)["']/)?.[1];

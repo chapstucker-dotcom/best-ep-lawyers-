@@ -8,6 +8,7 @@ type SeoOptions = {
   path: string;
   robots?: string;
   canonical?: boolean;
+  appendBrand?: boolean;
 };
 
 function upsertMeta(name: string, content: string) {
@@ -42,9 +43,10 @@ export function useSeo({
   path,
   robots = "index, follow",
   canonical = true,
+  appendBrand = true,
 }: SeoOptions) {
   useEffect(() => {
-    const fullTitle = title.includes(" | ")
+    const fullTitle = !appendBrand || title.includes(" | ")
       ? title
       : `${title} | El Paso's Best Lawyers`;
 
@@ -84,5 +86,5 @@ export function useSeo({
 
       ogUrl?.remove();
     }
-  }, [title, description, path, robots, canonical]);
+  }, [title, description, path, robots, canonical, appendBrand]);
 }

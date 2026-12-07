@@ -37,8 +37,9 @@ export default function GuideArticle() {
     : [];
 
   useSeo({
+    appendBrand: !article?.seoTitle,
     title: article
-      ? `${article.title} | El Paso's Best Lawyers`
+      ? (article.seoTitle ?? `${article.title} | El Paso's Best Lawyers`)
       : "Guide Not Found | El Paso's Best Lawyers",
     description: article
       ? article.metaDescription

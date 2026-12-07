@@ -18,6 +18,7 @@ export type Article = {
   id: string;
   slug: string;
   title: string;
+  seoTitle?: string;
   metaDescription: string;
   summary: string;
   topic: string;
@@ -223,6 +224,7 @@ export const articles: Article[] = [
     id: 'uber-lyft-accident-el-paso',
     slug: 'what-to-do-after-uber-lyft-accident-el-paso',
     title: 'What to Do After an Uber or Lyft Accident in El Paso, Texas',
+    seoTitle: 'What to Do if Your Uber or Lyft Crashes in El Paso',
     metaDescription:
       'What should you do if your Uber or Lyft crashes in El Paso? Learn what information to save, how rideshare insurance may matter, crash-report basics, and when to consider legal help.',
     summary:
