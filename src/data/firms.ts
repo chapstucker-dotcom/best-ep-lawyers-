@@ -260,6 +260,37 @@ export const firms = [
   // ============================================================
 
   {
+    id: "julie-aaron-law",
+    name: "Julie Aaron Law",
+    category: "Criminal Defense",
+    categories: ["Criminal Defense"],
+    specialties: [
+      "Criminal Defense",
+      "Federal Criminal Defense",
+      "Felony Defense",
+      "Homicide Defense",
+      "Capital Murder Defense",
+      "Manslaughter Defense",
+      "Drug Charges",
+      "Criminal Trial Defense",
+    ],
+    phone: "(915) 209-2940",
+    email: "julie@julieaaronlaw.com",
+    website: "https://julieaaronlaw.com/",
+    logo_url: "/julie-aaron-logo.png",
+    address: "El Paso, TX - By appointment only",
+    city: "El Paso",
+    state: "TX",
+    office_hours: "Monday-Friday: 9 AM-6 PM\nWeekends: By appointment\nAfter-hours emergencies: Call the firm",
+    featured: false,
+    exclusive: false,
+    verified: false,
+    plan: "free",
+    plan_key: "free",
+    bio: "Julie Aaron Law is an El Paso criminal defense practice focused on serious felony charges and trial representation in state and federal courts. Led by founding attorney Julie Aaron, the firm emphasizes individualized defense strategies, constitutional protections, thorough trial preparation, and clear client communication.",
+  },
+
+  {
     id: "setra-law-firm",
     name: "Setra Law Firm",
     category: "Criminal Defense",

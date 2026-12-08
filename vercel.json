@@ -1214,6 +1214,10 @@
       "destination": "/firm/scherr-legate-pllc/index.html"
     },
     {
+      "source": "/firm/julie-aaron-law",
+      "destination": "/firm/julie-aaron-law/index.html"
+    },
+    {
       "source": "/firm/:id",
       "destination": "/index.html"
     }

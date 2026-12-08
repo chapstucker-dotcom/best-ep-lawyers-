@@ -260,7 +260,7 @@ export default function Login() {
       const normalizedFirmName = firmName.toLowerCase().replace(/[^a-z0-9]/g, "");
       const existingListingNames = new Set([
         "davidesaucedo", "davidesaucedoii", "jmmunozlawfirm",
-        "jmmunozlawfirmpllc", "josemanuelmunoz",
+        "jmmunozlawfirmpllc", "josemanuelmunoz", "julieaaron", "julieaaronlaw", "julieaaronlawpllc", "julieaaronlawllc",
       ]);
       if (existingListingNames.has(normalizedFirmName)) {
         setFormError("This firm already has a listing. Please contact support to claim or manage the existing profile.");

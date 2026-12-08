@@ -5,7 +5,10 @@ import { build } from 'esbuild';
 
 const cwd = process.cwd();
 const dist = join(cwd, 'dist');
-const ids = ['bill-d-hicks','carter-law-firm','cesar-ornelas-injury-law','labinoti-law-firm','lozano-meza-law-firm','scherr-legate-pllc'];
+const exclusiveIds = ['bill-d-hicks','carter-law-firm','cesar-ornelas-injury-law','labinoti-law-firm','lozano-meza-law-firm','scherr-legate-pllc'];
+const professionalIds = ['julie-aaron-law'];
+const ids = [...exclusiveIds, ...professionalIds];
+const professionalFirms = JSON.parse(readFileSync(join(cwd,'src/data/seoFirmSnapshot.json'),'utf8'));
 const bundle = join(cwd, '.seo-firm-pages-temp.mjs');
 const base = 'https://www.elpasosbestlawyers.com';
 const escapeHtml = value => String(value ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
@@ -19,18 +22,47 @@ try {
   const { getLocalExclusiveShowcase, getLocalShowcasePracticeAreaLink } = await import(pathToFileURL(bundle).href + `?v=${Date.now()}`);
   const template = readFileSync(join(dist,'index.html'),'utf8');
   for (const id of ids) {
-    const showcase = getLocalExclusiveShowcase(id);
-    if (!showcase || showcase.id !== id) throw new Error(`Showcase missing or mismatched: ${id}`);
-    const firm = showcase.firm;
-    const related = getLocalShowcasePracticeAreaLink(id);
+    let firm;
+    let related;
+
+    if (professionalIds.includes(id)) {
+      const matches = professionalFirms.filter(item => item.id === id);
+      if (matches.length !== 1) throw new Error(`Professional profile missing or duplicated: ${id}`);
+      const record = matches[0];
+
+      if (record.plan_key !== 'free' || record.featured || record.exclusive) {
+        throw new Error(`Unexpected professional profile placement: ${id}`);
+      }
+
+      firm = {
+        ...record,
+        description: record.bio
+      };
+
+      related = {
+        path: '/el-paso-criminal-defense-lawyers/',
+        label: 'El Paso Criminal Defense Lawyers'
+      };
+    } else {
+      const showcase = getLocalExclusiveShowcase(id);
+      if (!showcase || showcase.id !== id) throw new Error(`Showcase missing or mismatched: ${id}`);
+      firm = showcase.firm;
+      related = getLocalShowcasePracticeAreaLink(id);
+    }
     if (typeof firm.name !== 'string' || !firm.name.trim() || typeof firm.description !== 'string' || !firm.description.trim()) throw new Error(`Missing firm name/description: ${id}`);
     const name = firm.name.trim();
-    const description = firm.description.trim().replace(/\s+/g,' ').slice(0,300);
-    const title = `${name} | El Paso's Best Lawyers`;
+    const description = id === 'julie-aaron-law'
+      ? 'Connect with Julie Aaron, an El Paso criminal defense attorney handling felony charges, homicide cases and state and federal criminal defense.'
+      : firm.description.trim().replace(/\s+/g,' ').slice(0,300);
+    const title = id === 'julie-aaron-law'
+      ? "Julie Aaron Law - El Paso Criminal Defense Attorney | El Paso's Best Lawyers"
+      : `${name} | El Paso's Best Lawyers`;
     const canonical = `${base}/firm/${id}`;
     const categories = Array.isArray(firm.categories) ? firm.categories.filter(v=>typeof v==='string') : [];
     const specialties = Array.isArray(firm.specialties) ? firm.specialties.filter(v=>typeof v==='string') : [];
-    const address = [firm.address,firm.city,firm.state,firm.zip_code].filter(v=>typeof v==='string' && v.trim()).join(', ');
+    const address = id === 'julie-aaron-law'
+      ? 'El Paso, Texas - Office visits by appointment only'
+      : [firm.address,firm.city,firm.state,firm.zip_code].filter(v=>typeof v==='string' && v.trim()).join(', ');
     let html = template;
     html = meta(html, /<title>[\s\S]*?<\/title>/gi, `<title>${escapeHtml(title)}</title>`, 'title');
     html = meta(html, /<meta\s+name="description"\s+content="[\s\S]*?"\s*\/>/gi, `<meta name="description" content="${escapeHtml(description)}" />`, 'description');

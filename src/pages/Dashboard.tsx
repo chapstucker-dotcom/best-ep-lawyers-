@@ -313,7 +313,7 @@ export default function Dashboard() {
             "davidesaucedoii",
             "jmmunozlawfirm",
             "jmmunozlawfirmpllc",
-            "josemanuelmunoz",
+            "josemanuelmunoz", "julieaaron", "julieaaronlaw", "julieaaronlawpllc", "julieaaronlawllc",
           ]);
 
           if (existingListingNames.has(normalizedFirmName)) {

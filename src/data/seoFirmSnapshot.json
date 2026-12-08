@@ -109,6 +109,10 @@
     "id": "lozano-meza-law-firm",
     "name": "Lozano Meza Law Firm",
     "category": "Criminal Defense",
+    "categories": [
+      "Criminal Defense",
+      "Personal Injury"
+    ],
     "bio": "El Paso law firm representing clients in personal injury matters, including motor vehicle accidents, as well as criminal defense, real estate, and corporate law.",
     "phone": "(915) 706-2111",
     "website": "https://www.lozanomeza.com/",
@@ -236,6 +240,37 @@
     "featured": false,
     "exclusive": false,
     "verified": true
+  },
+  {
+    "id": "julie-aaron-law",
+    "name": "Julie Aaron Law",
+    "category": "Criminal Defense",
+    "categories": [
+      "Criminal Defense"
+    ],
+    "specialties": [
+      "Criminal Defense",
+      "Federal Criminal Defense",
+      "Felony Defense",
+      "Homicide Defense",
+      "Capital Murder Defense",
+      "Manslaughter Defense",
+      "Drug Charges",
+      "Criminal Trial Defense"
+    ],
+    "bio": "Julie Aaron Law is an El Paso criminal defense practice focused on serious felony charges and trial representation in state and federal courts. Led by founding attorney Julie Aaron, the firm emphasizes individualized defense strategies, constitutional protections, thorough trial preparation, and clear client communication.",
+    "phone": "(915) 209-2940",
+    "email": "julie@julieaaronlaw.com",
+    "website": "https://julieaaronlaw.com/",
+    "address": "El Paso, TX - By appointment only",
+    "city": "El Paso",
+    "state": "TX",
+    "logo_url": "/julie-aaron-logo.png",
+    "plan": "free",
+    "plan_key": "free",
+    "featured": false,
+    "exclusive": false,
+    "verified": false
   },
   {
     "id": "setra-law-firm",

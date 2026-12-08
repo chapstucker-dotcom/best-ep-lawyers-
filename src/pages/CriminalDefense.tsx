@@ -338,21 +338,23 @@ export default function CriminalDefense() {
             }}
           >
             {[
-              "DWI / DUI",
-              "Drug Possession & Distribution",
-              "Assault Charges",
-              "Domestic Violence",
-              "Theft & Property Crimes",
-              "Felony Charges",
-              "Misdemeanor Charges",
-              "Probation Violations",
-              "Weapons Charges",
-              "Expunctions",
-              "Orders of Nondisclosure",
-              "Federal Criminal Cases",
+              { label: "DWI / DUI", href: "/el-paso-dwi-lawyers/" },
+              { label: "Drug Possession & Distribution", href: "/el-paso-drug-crimes-lawyers/" },
+              { label: "Assault Charges", href: "/el-paso-assault-lawyers/" },
+              { label: "Domestic Violence", href: "/el-paso-domestic-violence-lawyers/" },
+              { label: "Theft & Property Crimes", href: "/el-paso-theft-lawyers/" },
+              { label: "Felony Charges", href: "/el-paso-felony-lawyers/" },
+              { label: "Misdemeanor Charges", href: "/guides/what-to-do-after-arrest-el-paso/" },
+              { label: "Probation Violations", href: "/el-paso-probation-violation-lawyers/" },
+              { label: "Weapons Charges", href: "/el-paso-weapons-charges-lawyers/" },
+              { label: "Expunctions", href: "/el-paso-expunction-lawyers/" },
+              { label: "Orders of Nondisclosure", href: "/el-paso-expunction-lawyers/" },
+              { label: "Federal Criminal Cases", href: "/el-paso-federal-criminal-defense-lawyers/" },
             ].map((item) => (
-              <div
-                key={item}
+              <a
+                key={item.label}
+                href={item.href}
+                className="block transition hover:ring-1 hover:ring-[#D4A62A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D4A62A]"
                 style={{
                   background: "#111827",
                   border: "1px solid #1e293b",
@@ -360,10 +362,22 @@ export default function CriminalDefense() {
                   padding: "18px",
                   color: "#f8fafc",
                   fontWeight: 700,
+                  textDecoration: "none",
+                  cursor: "pointer",
                 }}
               >
-                {item}
-              </div>
+                {item.label}
+                {item.label === "Misdemeanor Charges" && (
+                  <span className="mt-1 block text-xs font-normal text-slate-400">
+                    General arrest guidance
+                  </span>
+                )}
+                {item.label === "Orders of Nondisclosure" && (
+                  <span className="mt-1 block text-xs font-normal text-slate-400">
+                    Record-clearing information
+                  </span>
+                )}
+              </a>
             ))}
           </div>
         </section>

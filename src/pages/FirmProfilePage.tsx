@@ -211,6 +211,40 @@ const DAVID_SAUCEDO_ATTORNEY: AttorneyProfile = {
   created_at: "",
   updated_at: "",
 };
+const JULIE_AARON_ATTORNEY: AttorneyProfile = {
+  id: "julie-aaron",
+  firm_id: "julie-aaron-law",
+  name: "Julie Aaron",
+  title: "Founding Attorney | Criminal Defense",
+  photo_url: "/julie-aaron.jpg",
+  bar_number: "24146388",
+  bio: "Julie Aaron is an El Paso criminal defense and trial attorney whose practice focuses on serious felony allegations, including homicide, capital murder, manslaughter, and state and federal drug charges. Her approach emphasizes individualized defense strategies, careful examination of evidence, constitutional protections, trial preparation, and keeping clients informed throughout the legal process.",
+  specialties: [
+    "State Criminal Defense",
+    "Federal Criminal Defense",
+    "Felony Defense",
+    "Homicide and Capital Cases",
+    "Manslaughter",
+    "Drug Charges",
+    "Criminal Trial Advocacy",
+  ],
+  education: [
+    "Northeastern University, 2023",
+  ],
+  bar_admissions: [
+    "Texas",
+    "Massachusetts (State Bar record)",
+    "U.S. District Court, Northern District of Texas",
+    "U.S. District Court, Western District of Texas",
+  ],
+  email: "julie@julieaaronlaw.com",
+  phone: "(915) 209-2940",
+  display_order: 0,
+  is_active: true,
+  created_at: "",
+  updated_at: "",
+};
+
 export default function FirmProfilePage() {
   const navigate = useNavigate();
   const location = useLocation();
@@ -285,10 +319,16 @@ export default function FirmProfilePage() {
       : "Law firm profile information on El Paso's Best Lawyers.");
 
   useSeo({
-    title: liveFirm
-      ? `${liveFirm.name} | El Paso's Best Lawyers`
-      : "Law Firm Profile | El Paso's Best Lawyers",
-    description: seoDescription,
+    title:
+      id === "julie-aaron-law" && liveFirm
+        ? "Julie Aaron Law - El Paso Criminal Defense Attorney"
+        : liveFirm
+          ? `${liveFirm.name} | El Paso's Best Lawyers`
+          : "Law Firm Profile | El Paso's Best Lawyers",
+    description:
+      id === "julie-aaron-law" && liveFirm
+        ? "Connect with Julie Aaron, an El Paso criminal defense attorney handling felony charges, homicide cases and state and federal criminal defense."
+        : seoDescription,
     path: id ? `/firm/${id}` : "/firm",
     robots:
       !loadingFirm && liveFirm
@@ -397,7 +437,10 @@ export default function FirmProfilePage() {
 
       if (data) {
         void loadReviews(id);
-        if (id === "jm-munoz-law-firm" || id === "david-saucedo") {
+        if (id === "julie-aaron-law") {
+          setAttorneys([JULIE_AARON_ATTORNEY]);
+          setLoadingAttorneys(false);
+        } else if (id === "jm-munoz-law-firm" || id === "david-saucedo") {
           setAttorneys([id === "jm-munoz-law-firm" ? JM_MUNOZ_ATTORNEY : DAVID_SAUCEDO_ATTORNEY]);
           setLoadingAttorneys(false);
         } else {
@@ -620,7 +663,7 @@ export default function FirmProfilePage() {
     zipCode,
   ].filter(Boolean);
 
-  const fullAddress = addressParts.join(", ");
+  const fullAddress = id === "julie-aaron-law" ? "El Paso, Texas | By appointment only" : addressParts.join(", ");
 
   const recordContactClick = (
     eventType: "click_phone" | "click_email" | "click_website"
@@ -683,7 +726,7 @@ export default function FirmProfilePage() {
   };
 
   const openDirections = () => {
-    if (!fullAddress) return;
+    if (!fullAddress || id === "julie-aaron-law") return;
 
     const directionsUrl =
       `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
@@ -921,7 +964,7 @@ export default function FirmProfilePage() {
               </Button>
             )}
 
-            {fullAddress && (
+            {fullAddress && id !== "julie-aaron-law" && (
               <Button
                 type="button"
                 variant="outline"
@@ -1073,7 +1116,16 @@ export default function FirmProfilePage() {
                   </button>
                 )}
 
-                {fullAddress && (
+                {id === "julie-aaron-law" ? (
+                  <div className="flex items-start gap-3 text-gray-700">
+                    <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-[#1FA8A1]" />
+                    <span>
+                      El Paso, Texas
+                      <br />
+                      Office visits by appointment only.
+                    </span>
+                  </div>
+                ) : fullAddress && (
                   <button
                     type="button"
                     onClick={openDirections}
@@ -1147,7 +1199,7 @@ export default function FirmProfilePage() {
                         <img
                           src={attorney.photo_url}
                           alt={attorney.name}
-                          className="h-36 w-28 shrink-0 rounded-2xl object-cover object-top"
+                          className={id === "julie-aaron-law" ? "h-72 w-48 max-w-full shrink-0 self-center rounded-2xl object-cover object-top shadow-md sm:self-start" : "h-36 w-28 shrink-0 rounded-2xl object-cover object-top"}
                         />
                       ) : (
                         <div className="flex h-28 w-28 shrink-0 items-center justify-center rounded-2xl bg-gray-100 text-4xl font-bold text-gray-400">
@@ -1176,6 +1228,38 @@ export default function FirmProfilePage() {
                           <p className="mt-3 leading-6 text-gray-600">
                             {attorney.bio}
                           </p>
+                        )}
+
+                        {id === "julie-aaron-law" && attorney.id === "julie-aaron" && (
+                          <div className="mt-5 rounded-xl border border-[#1FA8A1]/20 bg-slate-50 p-4">
+                            <h5 className="mb-3 text-lg font-bold text-[#0F2A43]">
+                              Professional Credentials
+                            </h5>
+                            <dl className="grid gap-4 text-sm text-gray-700">
+                              <div>
+                                <dt className="font-semibold text-[#0F2A43]">Legal Education</dt>
+                                <dd>Northeastern University, May 2023</dd>
+                              </div>
+                              <div>
+                                <dt className="font-semibold text-[#0F2A43]">State Bar Admissions</dt>
+                                <dd>Texas, April 2025</dd>
+                                <dd>Massachusetts, as listed in her Texas State Bar record</dd>
+                              </div>
+                              <div>
+                                <dt className="font-semibold text-[#0F2A43]">Federal Court Admissions</dt>
+                                <dd>U.S. District Court, Northern District of Texas</dd>
+                                <dd>U.S. District Court, Western District of Texas</dd>
+                              </div>
+                            </dl>
+                            <a
+                              href="https://www.texasbar.com/AM/Template.cfm?ContactID=389502&Section=Find_A_Lawyer&template=%2FCustomsource%2FMemberDirectory%2FMemberDirectoryDetail.cfm"
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="mt-4 inline-flex text-sm font-semibold text-[#0F766E] hover:underline"
+                            >
+                              View State Bar of Texas Record
+                            </a>
+                          </div>
                         )}
 
                         {attorney.specialties?.length > 0 && (
@@ -1244,7 +1328,7 @@ export default function FirmProfilePage() {
                             </Button>
                           )}
 
-                          {!isLocalExclusiveShowcase && attorney.id !== "jm-munoz" && attorney.id !== "david-saucedo" && (
+                          {!isLocalExclusiveShowcase && attorney.id !== "jm-munoz" && attorney.id !== "david-saucedo" && attorney.id !== "julie-aaron" && (
                             <Button
                               type="button"
                               size="sm"
@@ -1470,10 +1554,85 @@ export default function FirmProfilePage() {
             </section>
           ) : isLocalExclusiveShowcase ? null : (
             <section className="rounded-2xl border bg-white p-6 shadow-sm">
+              {id === "julie-aaron-law" && (
+                <div className="mb-8 border-b pb-8">
+                  <h3 className="text-2xl font-bold text-[#0F2A43]">
+                    Case Results &amp; Client Testimonials
+                  </h3>
+                  <p className="mt-3 leading-7 text-gray-600">
+                    Learn more about Julie Aaron Law through case results and
+                    client testimonials published on the firm's official website.
+                  </p>
+
+                  <div className="mt-5 grid gap-4 sm:grid-cols-2">
+                    <a
+                      href="https://julieaaronlaw.com/#reviews"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="rounded-xl border border-[#1FA8A1]/30 bg-slate-50 p-5 transition hover:border-[#1FA8A1] hover:shadow-md"
+                    >
+                      <h4 className="font-bold text-[#0F2A43]">
+                        Published Case Results
+                      </h4>
+                      <p className="mt-2 text-sm text-gray-600">
+                        The firm reports that Julie Aaron and her co-counsel secured an acquittal on all four federal felony counts in a case carrying a potential sentence of ten years to life.
+                      </p>
+                      <span className="mt-3 inline-block font-semibold text-[#0F766E]">
+                        Visit Website and Select See More Results
+                      </span>
+                    </a>
+
+                    <a
+                      href="https://julieaaronlaw.com/#reviews"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="rounded-xl border border-[#1FA8A1]/30 bg-slate-50 p-5 transition hover:border-[#1FA8A1] hover:shadow-md"
+                    >
+                      <h4 className="font-bold text-[#0F2A43]">
+                        Client Testimonials
+                      </h4>
+                      <p className="mt-2 text-sm text-gray-600">
+                        Read testimonials on the firm's website.
+                      </p>
+                      <span className="mt-3 inline-block font-semibold text-[#0F766E]">
+                        Read Testimonials
+                      </span>
+                    </a>
+                  </div>
+
+                  <p className="mt-4 text-xs leading-6 text-gray-500">
+                    External results and testimonials are provided by the firm
+                    and have not been independently verified by EPBL.
+                    Past results do not guarantee a similar outcome.
+                    Every legal matter is different.
+                  </p>
+
+                  <div className="mt-6 rounded-xl bg-slate-50 p-5">
+                    <h4 className="font-bold text-[#0F2A43]">
+                      Criminal Defense Legal Resources
+                    </h4>
+                    <div className="mt-3 grid gap-3 text-sm font-medium text-[#0F766E]">
+                      <a href="/el-paso-criminal-defense-lawyers/" className="hover:underline">
+                        El Paso Criminal Defense Lawyers
+                      </a>
+                      <a href="/el-paso-federal-criminal-defense-lawyers/" className="hover:underline">
+                        Federal Criminal Defense in El Paso
+                      </a>
+                      <a href="/el-paso-felony-lawyers/" className="hover:underline">
+                        Felony Defense in El Paso
+                      </a>
+                      <a href="/guides/what-to-do-after-arrest-el-paso/" className="hover:underline">
+                        What to Do After an Arrest in El Paso
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              )}
+
               <div className="mb-5 flex flex-wrap items-center justify-between gap-4">
                 <h3 className="flex items-center gap-2 text-2xl font-bold text-[#0F2A43]">
                   <MessageSquare className="h-6 w-6" />
-                  Client Reviews ({reviews.length})
+                  {id === "julie-aaron-law" ? "EPBL Client Reviews" : "Client Reviews"} ({reviews.length})
                 </h3>
 
                 <Button
@@ -1501,7 +1660,7 @@ export default function FirmProfilePage() {
 
               {reviews.length === 0 ? (
                 <div className="rounded-xl border border-dashed p-8 text-center text-gray-500">
-                  No published reviews yet.
+                  {id === "julie-aaron-law" ? "No reviews submitted directly to EPBL yet. See the external testimonials above." : "No published reviews yet."}
                 </div>
               ) : (
                 <div className="grid gap-4 md:grid-cols-2">
@@ -1579,7 +1738,9 @@ export default function FirmProfilePage() {
                 </p>
 
                 <p className="text-sm text-gray-600">
-                  {canRequestConsultation
+                  {id === "julie-aaron-law"
+                    ? "Call or email the firm to arrange an appointment, or visit the firm's website."
+                    : canRequestConsultation
                     ? "Call, email, visit the firm's website, get directions, or request a consultation."
                     : "Call, email, visit the firm's website, or get directions."}
                 </p>
@@ -1624,7 +1785,7 @@ export default function FirmProfilePage() {
                   </Button>
                 )}
 
-                {fullAddress && (
+                {fullAddress && id !== "julie-aaron-law" && (
                   <Button
                     type="button"
                     variant="outline"
