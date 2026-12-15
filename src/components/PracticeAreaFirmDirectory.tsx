@@ -312,6 +312,73 @@ function rotateFirmsDaily(
   ];
 }
 
+
+const GOLD_PROMOTIONAL_FIRM_IDS = new Set([
+  "bill-d-hicks",
+  "cesar-ornelas-injury-law",
+  "labinoti-law-firm",
+  "lozano-meza-law-firm",
+  "scherr-legate-pllc",
+  "carter-law-firm",
+]);
+
+const SILVER_PROMOTIONAL_FIRM_IDS = new Set([
+  "julie-aaron-law",
+  "amy-a-moore-law-office",
+  "villar-garcia-immigration-attorneys",
+  "jm-munoz-law-firm",
+  "tawney-acosta-chaparro",
+  "laine-law-firm",
+  "david-saucedo",
+]);
+
+function getPracticeAreaCardPresentation(
+  firmId: string,
+  market: string | undefined,
+  placements: PaidPlacement[] | null
+): "gold" | "silver" | undefined {
+
+  if (!market || placements === null) {
+    return undefined;
+  }
+
+  const purchased = placements.find(
+    placement => placement.firm_id === firmId
+  );
+
+  if (purchased) {
+    if (purchased.legal_market !== market) {
+      return undefined;
+    }
+
+    return purchased.plan_key === "category-exclusive"
+      ? "gold"
+      : purchased.plan_key === "category-featured"
+        ? "silver"
+        : undefined;
+  }
+
+  const marketExclusive = placements.some(
+    placement =>
+      placement.legal_market === market &&
+      placement.plan_key === "category-exclusive"
+  );
+
+  if (marketExclusive) {
+    return undefined;
+  }
+
+  if (GOLD_PROMOTIONAL_FIRM_IDS.has(firmId)) {
+    return "gold";
+  }
+
+  if (SILVER_PROMOTIONAL_FIRM_IDS.has(firmId)) {
+    return "silver";
+  }
+
+  return undefined;
+}
+
 export default function PracticeAreaFirmDirectory({
   page,
 }: Props) {
@@ -533,7 +600,30 @@ export default function PracticeAreaFirmDirectory({
       (firm) => !firm.paidPlacement
     );
 
-    return [
+    const premiumDirectoryRank = (firm: PublicFirm): number => {
+      const presentation = getPracticeAreaCardPresentation(
+        String(firm.id ?? ""),
+        market,
+        paidPlacements
+      );
+
+      if (presentation === "gold") {
+        return firm.paidPlacement ? 60 : 50;
+      }
+
+      if (presentation === "silver") {
+        return firm.paidPlacement ? 40 : 30;
+      }
+
+      const product = getCommercialProductForFirm(firm);
+
+      if (product.key === "premier") return 20;
+      if (product.key === "expert") return 10;
+
+      return 0;
+    };
+
+    const orderedFirms = [
       ...exclusiveFirms,
       ...paidFeatured,
       ...premierFirms,
@@ -541,7 +631,13 @@ export default function PracticeAreaFirmDirectory({
       ...expertFirms,
       ...ordinaryExclusiveFirms,
       ...freeFirms,
-    ].slice(0, 12);
+    ];
+
+    orderedFirms.sort(
+      (a, b) => premiumDirectoryRank(b) - premiumDirectoryRank(a)
+    );
+
+    return orderedFirms.slice(0, 12);
   }, [firms, page, pageResolution, paidPlacements]);
   useEffect(() => {
     if (loading || matchingFirms.length === 0) {
@@ -644,7 +740,7 @@ export default function PracticeAreaFirmDirectory({
               <strong className="font-semibold text-slate-300">
                 Advertising disclosure:
               </strong>{" "}
-              Gold, Silver, and Premier identify paid promotional placements.
+              Highlighted firms may include promotional showcases and paid placements. Promotional recognition does not establish paid category exclusivity.
               Expert identifies an enhanced-profile subscription.
               These designations are not rankings of legal ability or endorsements.
               Compare each firm's qualifications and suitability independently.
@@ -747,27 +843,54 @@ export default function PracticeAreaFirmDirectory({
                         .filter(Boolean)
                         .join(", ");
 
+
+const presentation = getPracticeAreaCardPresentation(
+                  String(firm.id ?? ""),
+                  pageResolution.market?.key,
+                  paidPlacements
+                );
+
+                const isGoldPresentation =
+                  presentation === "gold";
+
+                const isSilverPresentation =
+                  presentation === "silver";
+
+                const hasVerifiedMarketPlacement =
+                  Boolean(firm.paidPlacement);
+
+                const isPromotionalPresentation =
+                  Boolean(presentation) &&
+                  !hasVerifiedMarketPlacement;
+
+                const isPremierPresentation =
+                  isPremier &&
+                  !isGoldPresentation &&
+                  !isSilverPresentation;
+
                 const cardClass =
-                  isExclusive
+                  isGoldPresentation
                     ? "relative flex h-full flex-col overflow-hidden rounded-2xl border-2 border-[#d6a928] bg-[#0b2348] p-6 text-white shadow-2xl ring-1 ring-[#d6a928]/40"
-                    : isPremier || isFeatured
+                    : isSilverPresentation
+                    ? "relative flex h-full flex-col overflow-hidden rounded-2xl border-2 border-slate-300 bg-white p-6 text-slate-900 shadow-xl ring-1 ring-slate-300/40"
+                    : isPremierPresentation
                     ? "relative flex h-full flex-col overflow-hidden rounded-2xl border-2 border-[#d6a928] bg-white p-6 text-slate-900 shadow-2xl"
                     : isExpert
                     ? "relative flex h-full flex-col rounded-2xl border-2 border-[#d6a928]/55 bg-white p-6 text-slate-900 shadow-xl"
                     : "relative flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-6 text-slate-900 shadow-md";
 
                 const headingClass =
-                  isExclusive
+                  isGoldPresentation
                     ? "text-white"
                     : "text-[#07162f]";
 
                 const bodyClass =
-                  isExclusive
+                  isGoldPresentation
                     ? "text-slate-200"
                     : "text-slate-600";
 
                 const detailClass =
-                  isExclusive
+                  isGoldPresentation
                     ? "text-slate-200"
                     : "text-slate-700";
 
@@ -779,22 +902,22 @@ export default function PracticeAreaFirmDirectory({
                     )}
                     className={cardClass}
                   >
-                    {isExclusive && (
+                    {isGoldPresentation && (
                       <div className="-mx-6 -mt-6 mb-6 flex items-center justify-center gap-2 bg-[#d6a928] px-4 py-3 text-sm font-extrabold uppercase tracking-wider text-[#07162f]">
-                        <Crown className="h-5 w-5 fill-current" aria-label="Gold advertising placement" />
+                        <Crown className="h-5 w-5 fill-current" aria-label="Gold showcase placement" />
                       </div>
                     )}
 
-                    {isPremier && (
+                    {isPremierPresentation && (
                       <div className="-mx-6 -mt-6 mb-6 flex items-center justify-center gap-2 bg-[#d6a928] px-4 py-3 text-sm font-extrabold uppercase tracking-wider text-[#07162f]">
                         <Sparkles className="h-4 w-4" />
                         Premier
                       </div>
                     )}
 
-                    {isFeatured && (
+                    {isSilverPresentation && (
                       <div className="-mx-6 -mt-6 mb-6 flex items-center justify-center gap-2 bg-gradient-to-r from-slate-300 via-slate-100 to-slate-300 px-4 py-3 text-sm font-extrabold uppercase tracking-wider text-slate-900">
-                        <Award className="h-5 w-5 fill-current" aria-label="Silver advertising placement" />
+                        <Award className="h-5 w-5 fill-current" aria-label="Silver showcase placement" />
                       </div>
                     )}
 
@@ -803,9 +926,9 @@ export default function PracticeAreaFirmDirectory({
                         className={
                           firm.logo_url
                             ? "flex h-16 w-28 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-white/20 bg-white p-2 shadow-sm"
-                            : isExclusive
+                            : isGoldPresentation
                             ? "flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-[#d6a928] text-[#07162f]"
-                            : isPremier || isFeatured
+                            : isPremierPresentation || isSilverPresentation
                             ? "flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-[#07162f] text-[#d6a928] ring-2 ring-[#d6a928]/30"
                             : isExpert
                             ? "flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-[#07162f] text-[#d6a928]"
@@ -814,10 +937,10 @@ export default function PracticeAreaFirmDirectory({
                       >
                         {firm.logo_url ? (
                           <img src={firm.logo_url} alt={`${firm.name} logo`} className="h-full w-full object-contain" />
-                        ) : isExclusive ? (
+                        ) : isGoldPresentation ? (
                           <Crown className="h-7 w-7" />
-                        ) : isPremier ||
-                          isFeatured ||
+                        ) : isPremierPresentation ||
+                          isSilverPresentation ||
                           isExpert ? (
                           <Sparkles className="h-7 w-7" />
                         ) : (
@@ -827,9 +950,9 @@ export default function PracticeAreaFirmDirectory({
 
                       <div className="flex flex-wrap justify-end gap-2">
                         {tier &&
-                          !isExclusive &&
-                          !isPremier &&
-                          !isFeatured && (
+                          !isGoldPresentation &&
+                          !isPremierPresentation &&
+                          !isSilverPresentation && (
                             <span
                               className={
                                 isExpert
@@ -873,7 +996,7 @@ export default function PracticeAreaFirmDirectory({
                     {piPublishedAreas && (
                       <details
                         className={`mt-4 rounded-xl border p-3 text-sm ${
-                          isExclusive
+                          isGoldPresentation
                             ? "border-white/20 bg-white/5 text-slate-100"
                             : "border-slate-200 bg-slate-50 text-slate-800"
                         }`}
@@ -886,7 +1009,7 @@ export default function PracticeAreaFirmDirectory({
                             <li
                               key={area}
                               className={`rounded-md border px-2 py-1 text-xs ${
-                                isExclusive
+                                isGoldPresentation
                                   ? "border-white/20 bg-white/10"
                                   : "border-slate-200 bg-white"
                               }`}
@@ -896,7 +1019,7 @@ export default function PracticeAreaFirmDirectory({
                           ))}
                         </ul>
                         <p className={`mt-3 text-xs leading-5 ${
-                          isExclusive ? "text-slate-200" : "text-slate-600"
+                          isGoldPresentation ? "text-slate-200" : "text-slate-600"
                         }`}>
                           Firm-published examples, not independently
                           verified specialties, rankings, or endorsements.
@@ -906,24 +1029,24 @@ export default function PracticeAreaFirmDirectory({
                           target="_blank"
                           rel="noopener noreferrer"
                           className={`mt-2 inline-block text-xs font-semibold underline ${
-                            isExclusive ? "text-amber-300" : "text-blue-900"
+                            isGoldPresentation ? "text-amber-300" : "text-blue-900"
                           }`}
                         >
                           Review source on firm website
                         </a>
                       </details>
                     )}
-                    {rank >= 2 && (
+                    {rank >= 2 && !isPromotionalPresentation && (
                       <div
                         className={
-                          isExclusive
+                          isGoldPresentation
                             ? "mt-5 rounded-xl border border-white/15 bg-white/5 px-4 py-3"
                             : "mt-5 rounded-xl border border-[#d6a928]/20 bg-[#f8f4e8] px-4 py-3"
                         }
                       >
                         <p
                           className={
-                            isExclusive
+                            isGoldPresentation
                               ? "text-sm font-bold text-[#d6a928]"
                               : "text-sm font-bold text-[#7a5800]"
                           }
@@ -937,30 +1060,30 @@ export default function PracticeAreaFirmDirectory({
                           Expanded firm
                           presentation and
                           enhanced visibility
-                          for consumers comparing
+                          for El Pasoans comparing
                           El Paso lawyers.
                         </p>
                       </div>
                     )}
 
-                    {isPremier && (
+                    {isPremierPresentation && (
                       <div className="mt-4 flex items-center gap-2 text-sm font-bold text-[#7a5800]">
                         <Sparkles className="h-4 w-4" />
                         Premier market placement
                       </div>
                     )}
 
-                    {isFeatured && (
+                    {isSilverPresentation && (
                       <div className="mt-4 flex items-center gap-2 text-sm font-bold text-[#7a5800]">
                         <Star className="h-4 w-4 fill-current" />
-                        Premium category placement
+                        {hasVerifiedMarketPlacement ? "Premium category placement" : "Promotional firm showcase"}
                       </div>
                     )}
 
-                    {isExclusive && (
+                    {isGoldPresentation && (
                       <div className="mt-4 flex items-center gap-2 text-sm font-bold text-[#d6a928]">
                         <Crown className="h-4 w-4" />
-                        Sponsored category placement
+                        {hasVerifiedMarketPlacement ? "Sponsored category placement" : "Promotional firm showcase"}
                       </div>
                     )}
 
@@ -1009,7 +1132,7 @@ export default function PracticeAreaFirmDirectory({
                           target="_blank"
                           rel="noreferrer"
                           className={
-                            isExclusive
+                            isGoldPresentation
                               ? "inline-flex items-center gap-2 rounded-lg bg-[#d6a928] px-4 py-2.5 font-bold text-[#07162f] transition hover:bg-[#e3b53a]"
                               : "inline-flex items-center gap-2 rounded-lg bg-[#07162f] px-4 py-2.5 font-bold text-white transition hover:bg-[#123665]"
                           }
@@ -1029,7 +1152,7 @@ export default function PracticeAreaFirmDirectory({
                             )
                           }
                           className={
-                            isExclusive
+                            isGoldPresentation
                               ? "inline-flex items-center gap-2 rounded-lg border border-white/30 px-4 py-2.5 font-bold text-white transition hover:bg-white hover:text-[#07162f]"
                               : "inline-flex items-center gap-2 rounded-lg border border-slate-300 px-4 py-2.5 font-bold text-[#07162f] transition hover:border-[#d6a928]"
                           }
@@ -1049,7 +1172,7 @@ export default function PracticeAreaFirmDirectory({
                             )
                           }
                           className={
-                            isExclusive
+                            isGoldPresentation
                               ? "inline-flex items-center gap-2 rounded-lg border border-white/30 px-4 py-2.5 font-bold text-white transition hover:bg-white hover:text-[#07162f]"
                               : "inline-flex items-center gap-2 rounded-lg border border-slate-300 px-4 py-2.5 font-bold text-[#07162f] transition hover:border-[#d6a928]"
                           }
@@ -1068,7 +1191,7 @@ export default function PracticeAreaFirmDirectory({
                           },
                         }}
                         className={
-                          isExclusive
+                          isGoldPresentation
                             ? "inline-flex items-center gap-2 rounded-lg border border-white/30 px-4 py-2.5 font-bold text-white transition hover:bg-white hover:text-[#07162f]"
                             : "inline-flex items-center gap-2 rounded-lg border border-slate-300 px-4 py-2.5 font-bold text-[#07162f] transition hover:border-[#d6a928]"
                         }

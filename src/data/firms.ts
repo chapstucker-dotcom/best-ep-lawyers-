@@ -121,7 +121,8 @@ export const firms = [
     id: "lozano-meza-law-firm",
     name: "Lozano Meza Law Firm",
     category: "Criminal Defense",
-    categories: ["Criminal Defense", "Personal Injury"],
+    categories: ["Criminal Defense", "Personal Injury", "Estate Planning & Probate"],
+    specialties: ["Criminal Defense", "Personal Injury", "Probate"],
     phone: "(915) 706-2111",
     website: "https://www.lozanomeza.com/",
     address: "221 N Kansas St, Suite 1200, El Paso, TX 79901",
@@ -131,7 +132,7 @@ export const firms = [
     plan_key: "category_exclusive",
     logo_url: "/attorneys/lozano-meza-logo.png",
     verified: true,
-    bio: "El Paso law firm representing clients in personal injury matters, including motor vehicle accidents, as well as criminal defense, real estate, and corporate law.",
+    bio: "El Paso law firm representing clients in personal injury matters, including motor vehicle accidents, as well as criminal defense, real estate, corporate law, probate and estate planning.",
   },
 
   {
@@ -459,5 +460,91 @@ export const firms = [
     exclusive: false,
     verified: false,
     bio: "El Paso law firm providing family law and divorce representation.",
+  },
+
+  // ESTATE PLANNING & PROBATE
+
+  {
+    "id": "karen-colon-law",
+    "name": "Karen Colon Law PLLC",
+    "category": "Estate Planning & Probate",
+    "specialties": [
+      "Probate"
+    ],
+    "phone": "(915) 444-5003",
+    "website": "https://www.elpasoprobate.com/",
+    "address": "1531 E Missouri Avenue, El Paso, TX 79902",
+    "bio": "El Paso law firm providing probate, estate planning and guardianship legal services.",
+    "categories": [
+      "Estate Planning & Probate"
+    ],
+    "featured": false,
+    "exclusive": false,
+    "verified": false,
+    "plan": "free",
+    "plan_key": "free"
+  },
+
+  {
+    "id": "winton-law-el-paso",
+    "name": "Winton Law El Paso PC",
+    "category": "Estate Planning & Probate",
+    "specialties": [
+      "Probate"
+    ],
+    "phone": "(915) 201-2633",
+    "website": "https://wintonlawelpaso.com/",
+    "address": "1533 Lee Trevino Dr, Suite 201, El Paso, TX 79936",
+    "bio": "El Paso law firm handling probate, wills, trusts and estate planning matters.",
+    "categories": [
+      "Estate Planning & Probate"
+    ],
+    "featured": false,
+    "exclusive": false,
+    "verified": false,
+    "plan": "free",
+    "plan_key": "free"
+  },
+
+  {
+    "id": "steve-ortega-law-office",
+    "name": "The Law Office of Steve Ortega, PLLC",
+    "category": "Estate Planning & Probate",
+    "specialties": [
+      "Probate"
+    ],
+    "phone": "(915) 304-5050",
+    "website": "https://www.steveortegalaw.com/",
+    "address": "521 Texas Ave, El Paso, TX 79901",
+    "bio": "El Paso law office providing probate, estate administration and estate planning legal services.",
+    "categories": [
+      "Estate Planning & Probate"
+    ],
+    "featured": false,
+    "exclusive": false,
+    "verified": false,
+    "plan": "free",
+    "plan_key": "free"
+  },
+
+  {
+    "id": "townsend-allala-coulter-kludt",
+    "name": "Townsend Allala, Coulter & Kludt, PLLC",
+    "category": "Estate Planning & Probate",
+    "specialties": [
+      "Probate"
+    ],
+    "phone": "(915) 533-0007",
+    "website": "https://www.elpasoelderlaw.com/",
+    "address": "4131 Trowbridge Dr, El Paso, TX 79903",
+    "bio": "El Paso law firm providing elder law, probate and estate planning legal services.",
+    "categories": [
+      "Estate Planning & Probate"
+    ],
+    "featured": false,
+    "exclusive": false,
+    "verified": false,
+    "plan": "free",
+    "plan_key": "free"
   },
 ];

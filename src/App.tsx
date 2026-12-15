@@ -5,66 +5,66 @@ import SocialLinks from "./components/SocialLinks";
 import Index from "./pages/Index";
 import Login from "./pages/Login";
 import Signup from "./pages/Signup";
-import Dashboard from "./pages/Dashboard";
+
 import Pricing from "./pages/Pricing";
 import ForLawFirms from "./pages/ForLawFirms";
 import AuthCallback from "./pages/AuthCallback";
 import ResetPassword from "./pages/ResetPassword";
 import NotFound from "./pages/NotFound";
-import AdminDashboard from "./pages/AdminDashboard";
+
 import { AdminRoute } from "./components/AdminRoute";
 import AttorneyDetails from "./pages/AttorneyDetails";
 import FirmProfilePage from "./pages/FirmProfilePage";
 
-import PersonalInjury from "./pages/PersonalInjury";
+
 import InjuryHelp from "./pages/InjuryHelp";
-import WageHour from "./pages/WageHour";
-import WorkplaceDiscrimination from "./pages/WorkplaceDiscrimination";
-import CriminalDefense from "./pages/CriminalDefense";
-import Immigration from "./pages/Immigration";
+
+
+
+
 import SpanishLegalPage from "./pages/SpanishLegalPage";
-import CarAccidentLawyers from "./pages/CarAccidentLawyers";
-import DogBite from "./pages/DogBite";
-import SlipAndFall from "./pages/SlipAndFall";
-import TruckAccidentLawyers from "./pages/TruckAccidentLawyers";
-import MotorcycleAccident from "./pages/MotorcycleAccident";
-import BicycleAccident from "./pages/BicycleAccident";
-import WrongfulTermination from "./pages/WrongfulTermination";
-import EmploymentLaw from "./pages/EmploymentLaw";
-import AgeDiscrimination from "./pages/AgeDiscrimination";
-import SexDiscrimination from "./pages/SexDiscrimination";
-import WrongfulDeath from "./pages/WrongfulDeath";
-import OvertimePayDisputes from "./pages/OvertimePayDisputes";
-import PracticeAreaPage from "./pages/PracticeAreaPage";
-import WorkersCompensation from "./pages/WorkersCompensation";
-import BrainInjury from "./pages/BrainInjury";
-import CatastrophicInjury from "./pages/CatastrophicInjury";
-import ConstructionAccident from "./pages/ConstructionAccident";
-import MedicalMalpractice from "./pages/MedicalMalpractice";
-import PremisesLiability from "./pages/PremisesLiability";
-import ProductLiability from "./pages/ProductLiability";
-import PedestrianAccident from "./pages/PedestrianAccident";
-import RideshareAccident from "./pages/RideshareAccident";
-import UninsuredMotorist from "./pages/UninsuredMotorist";
-import DrunkDrivingAccident from "./pages/DrunkDrivingAccident";
-import DistractedDrivingAccident from "./pages/DistractedDrivingAccident";
-import RearEndAccident from "./pages/RearEndAccident";
-import HitAndRunAccident from "./pages/HitAndRunAccident";
-import IntersectionAccident from "./pages/IntersectionAccident";
-import HighwayAccident from "./pages/HighwayAccident";
-import MultiVehicleAccident from "./pages/MultiVehicleAccident";
-import HeadOnCollision from "./pages/HeadOnCollision";
-import WrongWayAccident from "./pages/WrongWayAccident";
-import TBoneAccident from "./pages/TBoneAccident";
-import RolloverAccident from "./pages/RolloverAccident";
-import SideswipeAccident from "./pages/SideswipeAccident";
-import LaneChangeAccident from "./pages/LaneChangeAccident";
-import MergingAccident from "./pages/MergingAccident";
-import FailureToYieldAccident from "./pages/FailureToYieldAccident";
-import RedLightAccident from "./pages/RedLightAccident";
-import DWI from "./pages/DWI";
-import FamilyLaw from "./pages/FamilyLaw";
-import EstatePlanning from "./pages/EstatePlanning";
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 import Guides from "./pages/Guides";
 import LegalMedia from "./pages/LegalMedia";
@@ -75,8 +75,35 @@ import FeaturedBadge from "./pages/FeaturedBadge";
 import Privacy from "./pages/Privacy";
 import Terms from "./pages/Terms";
 
-import { practiceAreaPages } from "./data/practiceAreaPages";
+import { practiceAreaPaths } from "./data/practiceAreaPaths";
+import { deferPracticeAreaPage } from "./routes/deferredPracticeAreaPages";
+const practiceAreaPages = practiceAreaPaths.map(path => ({ path }));
 import { AuthProvider } from "./contexts/AuthContext";
+import {
+  lazy as lazyPrivatePage,
+  Suspense as PrivatePageSuspense,
+} from "react";
+
+const Dashboard = lazyPrivatePage(
+  () => import("./pages/Dashboard")
+);
+
+const AdminDashboard = lazyPrivatePage(
+  () => import("./pages/AdminDashboard")
+);
+
+function PrivatePageLoading() {
+  return (
+    <main className="flex min-h-screen items-center justify-center bg-slate-50">
+      <div role="status" className="text-center">
+        <div className="mx-auto h-9 w-9 animate-spin rounded-full border-4 border-teal-100 border-t-[#1FA8A1]" />
+        <p className="mt-4 text-sm text-slate-600">
+          Loading your dashboard...
+        </p>
+      </div>
+    </main>
+  );
+}
 
 const customPracticeAreaPaths = [
   "/el-paso-personal-injury-lawyers",
@@ -126,6 +153,107 @@ const customPracticeAreaPaths = [
   "/el-paso-family-lawyers",
   "/el-paso-estate-planning-lawyers",
 ];
+
+const PersonalInjury = deferPracticeAreaPage(["/el-paso-personal-injury-lawyers"], () => import("./pages/PersonalInjury"));
+
+const WageHour = deferPracticeAreaPage(["/el-paso-wage-hour-lawyers"], () => import("./pages/WageHour"));
+
+const WorkplaceDiscrimination = deferPracticeAreaPage(["/el-paso-workplace-discrimination-lawyers"], () => import("./pages/WorkplaceDiscrimination"));
+
+const CriminalDefense = deferPracticeAreaPage(["/el-paso-criminal-defense-lawyers"], () => import("./pages/CriminalDefense"));
+
+const Immigration = deferPracticeAreaPage(["/el-paso-immigration-lawyers"], () => import("./pages/Immigration"));
+
+const CarAccidentLawyers = deferPracticeAreaPage(["/el-paso-car-accident-lawyers"], () => import("./pages/CarAccidentLawyers"));
+
+const DogBite = deferPracticeAreaPage(["/el-paso-dog-bite-lawyers"], () => import("./pages/DogBite"));
+
+const SlipAndFall = deferPracticeAreaPage(["/el-paso-slip-and-fall-lawyers"], () => import("./pages/SlipAndFall"));
+
+const TruckAccidentLawyers = deferPracticeAreaPage(["/el-paso-truck-accident-lawyers"], () => import("./pages/TruckAccidentLawyers"));
+
+const MotorcycleAccident = deferPracticeAreaPage(["/el-paso-motorcycle-accident-lawyers"], () => import("./pages/MotorcycleAccident"));
+
+const BicycleAccident = deferPracticeAreaPage(["/el-paso-bicycle-accident-lawyers"], () => import("./pages/BicycleAccident"));
+
+const WrongfulTermination = deferPracticeAreaPage(["/el-paso-wrongful-termination-lawyers"], () => import("./pages/WrongfulTermination"));
+
+const EmploymentLaw = deferPracticeAreaPage(["/el-paso-employment-lawyers"], () => import("./pages/EmploymentLaw"));
+
+const AgeDiscrimination = deferPracticeAreaPage(["/el-paso-age-discrimination-lawyers"], () => import("./pages/AgeDiscrimination"));
+
+const SexDiscrimination = deferPracticeAreaPage(["/el-paso-sex-discrimination-lawyers"], () => import("./pages/SexDiscrimination"));
+
+const WrongfulDeath = deferPracticeAreaPage(["/el-paso-wrongful-death-lawyers"], () => import("./pages/WrongfulDeath"));
+
+const OvertimePayDisputes = deferPracticeAreaPage(["/el-paso-overtime-pay-disputes-lawyers"], () => import("./pages/OvertimePayDisputes"));
+
+const WorkersCompensation = deferPracticeAreaPage(["/el-paso-workers-compensation-lawyers"], () => import("./pages/WorkersCompensation"));
+
+const BrainInjury = deferPracticeAreaPage(["/el-paso-brain-injury-lawyers"], () => import("./pages/BrainInjury"));
+
+const CatastrophicInjury = deferPracticeAreaPage(["/el-paso-catastrophic-injury-lawyers"], () => import("./pages/CatastrophicInjury"));
+
+const ConstructionAccident = deferPracticeAreaPage(["/el-paso-construction-accident-lawyers"], () => import("./pages/ConstructionAccident"));
+
+const MedicalMalpractice = deferPracticeAreaPage(["/el-paso-medical-malpractice-lawyers"], () => import("./pages/MedicalMalpractice"));
+
+const PremisesLiability = deferPracticeAreaPage(["/el-paso-premises-liability-lawyers"], () => import("./pages/PremisesLiability"));
+
+const ProductLiability = deferPracticeAreaPage(["/el-paso-product-liability-lawyers"], () => import("./pages/ProductLiability"));
+
+const PedestrianAccident = deferPracticeAreaPage(["/el-paso-pedestrian-accident-lawyers"], () => import("./pages/PedestrianAccident"));
+
+const RideshareAccident = deferPracticeAreaPage(["/el-paso-rideshare-accident-lawyers"], () => import("./pages/RideshareAccident"));
+
+const UninsuredMotorist = deferPracticeAreaPage(["/el-paso-uninsured-motorist-lawyers"], () => import("./pages/UninsuredMotorist"));
+
+const DrunkDrivingAccident = deferPracticeAreaPage(["/el-paso-drunk-driving-accident-lawyers"], () => import("./pages/DrunkDrivingAccident"));
+
+const DistractedDrivingAccident = deferPracticeAreaPage(["/el-paso-distracted-driving-accident-lawyers"], () => import("./pages/DistractedDrivingAccident"));
+
+const RearEndAccident = deferPracticeAreaPage(["/el-paso-rear-end-accident-lawyers"], () => import("./pages/RearEndAccident"));
+
+const HitAndRunAccident = deferPracticeAreaPage(["/el-paso-hit-and-run-accident-lawyers"], () => import("./pages/HitAndRunAccident"));
+
+const IntersectionAccident = deferPracticeAreaPage(["/el-paso-intersection-accident-lawyers"], () => import("./pages/IntersectionAccident"));
+
+const HighwayAccident = deferPracticeAreaPage(["/el-paso-highway-accident-lawyers"], () => import("./pages/HighwayAccident"));
+
+const MultiVehicleAccident = deferPracticeAreaPage(["/el-paso-multi-vehicle-accident-lawyers"], () => import("./pages/MultiVehicleAccident"));
+
+const HeadOnCollision = deferPracticeAreaPage(["/el-paso-head-on-collision-lawyers"], () => import("./pages/HeadOnCollision"));
+
+const WrongWayAccident = deferPracticeAreaPage(["/el-paso-wrong-way-accident-lawyers"], () => import("./pages/WrongWayAccident"));
+
+const TBoneAccident = deferPracticeAreaPage(["/el-paso-t-bone-accident-lawyers"], () => import("./pages/TBoneAccident"));
+
+const RolloverAccident = deferPracticeAreaPage(["/el-paso-rollover-accident-lawyers"], () => import("./pages/RolloverAccident"));
+
+const SideswipeAccident = deferPracticeAreaPage(["/el-paso-sideswipe-accident-lawyers"], () => import("./pages/SideswipeAccident"));
+
+const LaneChangeAccident = deferPracticeAreaPage(["/el-paso-lane-change-accident-lawyers"], () => import("./pages/LaneChangeAccident"));
+
+const MergingAccident = deferPracticeAreaPage(["/el-paso-merging-accident-lawyers"], () => import("./pages/MergingAccident"));
+
+const FailureToYieldAccident = deferPracticeAreaPage(["/el-paso-failure-to-yield-accident-lawyers"], () => import("./pages/FailureToYieldAccident"));
+
+const RedLightAccident = deferPracticeAreaPage(["/el-paso-red-light-accident-lawyers"], () => import("./pages/RedLightAccident"));
+
+const DWI = deferPracticeAreaPage(["/el-paso-dwi-lawyers"], () => import("./pages/DWI"));
+
+const FamilyLaw = deferPracticeAreaPage(["/el-paso-family-lawyers"], () => import("./pages/FamilyLaw"));
+
+const EstatePlanning = deferPracticeAreaPage(["/el-paso-estate-planning-lawyers"], () => import("./pages/EstatePlanning"));
+
+
+const PracticeAreaPage = deferPracticeAreaPage(
+  practiceAreaPaths.filter(
+    route => !customPracticeAreaPaths.includes(route)
+  ),
+  () => import("./pages/PracticeAreaPage")
+);
+
 
 export default function App() {
   const { pathname } = useLocation();
@@ -352,8 +480,24 @@ export default function App() {
 <Route path="/for-law-firms" element={<ForLawFirms />} />
         <Route path="/login" element={<Login />} />
         <Route path="/signup" element={<Signup />} />
-        <Route path="/dashboard" element={<Dashboard />} />
-        <Route path="/admin" element={<AdminRoute><AdminDashboard /></AdminRoute>} />
+        <Route
+          path="/dashboard"
+          element={
+            <PrivatePageSuspense fallback={<PrivatePageLoading />}>
+              <Dashboard />
+            </PrivatePageSuspense>
+          }
+        />
+        <Route
+          path="/admin"
+          element={
+            <AdminRoute>
+              <PrivatePageSuspense fallback={<PrivatePageLoading />}>
+                <AdminDashboard />
+              </PrivatePageSuspense>
+            </AdminRoute>
+          }
+        />
         <Route path="/auth/callback" element={<AuthCallback />} />
         <Route path="/reset-password" element={<ResetPassword />} />
         <Route path="/attorney/:id" element={<AttorneyDetails />} />

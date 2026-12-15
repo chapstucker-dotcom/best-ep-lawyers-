@@ -1,7 +1,7 @@
 import { ArrowRight, MapPin, Scale, Search, ShieldCheck, Phone, Users, Menu, X } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
-import heroImage from "../assets/hero-franklin-star.png";
+import heroImage from "../assets/hero-franklin-star.webp";
 import { directorySuggestions } from "../data/directorySearch";
 
 interface HeroProps {

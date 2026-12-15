@@ -60,7 +60,7 @@ for (const path of ["/", ...routes]) {
   const source = readFileSync(file, "utf8");
   const rootRx = /<div id="root"><\/div>/g;
   if ([...source.matchAll(rootRx)].length !== 1) throw new Error(`${path}: expected one empty root`);
-  const rendered = renderRoute(path);
+  const rendered = await renderRoute(path);
   let output = source.replace(rootRx, `<div id="root">${rendered}</div>`);
   if ((output.match(/<h1\b/gi) ?? []).length !== 1) throw new Error(`${path}: invalid final H1`);
 

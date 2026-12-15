@@ -2,10 +2,12 @@ import React from "react";
 import { renderToString } from "react-dom/server";
 import { StaticRouter } from "react-router-dom/server";
 import App from "../../src/App.tsx";
+import { preparePracticeAreaPage } from "../../src/routes/deferredPracticeAreaPages";
 import MetaPixelTracker from "../../src/components/MetaPixelTracker";
 
 // Called by inject.mjs for each sitemap route. No client-only effects execute during SSR.
-export function renderRoute(path: string): string {
+export async function renderRoute(path: string): Promise<string> {
+  await preparePracticeAreaPage(path);
   const html = renderToString(
     <StaticRouter location={path}>
       <MetaPixelTracker />

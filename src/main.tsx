@@ -2,6 +2,7 @@ import { createRoot, hydrateRoot } from "react-dom/client";
 import { BrowserRouter, useLocation, useNavigationType } from "react-router-dom";
 import { useEffect, useRef } from "react";
 import App from "./App.tsx";
+import { preparePracticeAreaPage } from "./routes/deferredPracticeAreaPages";
 import { initializeLeadAttribution } from "./services/leadAttribution";
 import MetaPixelTracker from "./components/MetaPixelTracker";
 import { Analytics } from "@vercel/analytics/react";
@@ -75,8 +76,25 @@ const ssrRoutes: Record<string, string> = {
 
 const pathname = window.location.pathname.replace(/\/+$/, "") || "/";
 
-if (ssrRoutes[pathname] && root.dataset.ssr === ssrRoutes[pathname]) {
-  hydrateRoot(root, app);
-} else {
-  createRoot(root).render(app);
+
+async function mountApplication() {
+  await preparePracticeAreaPage(pathname);
+
+  if (
+    ssrRoutes[pathname] &&
+    root.dataset.ssr === ssrRoutes[pathname]
+  ) {
+    hydrateRoot(root, app);
+  } else {
+    createRoot(root).render(app);
+  }
 }
+
+void mountApplication().catch(error => {
+  console.error("Unable to load application:", error);
+
+  if (!root.hasChildNodes()) {
+    root.textContent =
+      "Unable to load this page. Please refresh and try again.";
+  }
+});
