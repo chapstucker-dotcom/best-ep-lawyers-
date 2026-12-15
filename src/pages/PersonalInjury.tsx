@@ -716,7 +716,7 @@ export default function PersonalInjury() {
       {/* LEAD FORM */}
       <section id="personal-injury-consultation" className="scroll-mt-8 border-t border-slate-800 bg-slate-900/50">
         <div className="mx-auto max-w-6xl px-6 py-16">
-          <div className="grid gap-10 lg:grid-cols-[.8fr_1.2fr]">
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-[.8fr_1.2fr]">
             <div>
               <p className="font-semibold uppercase tracking-[0.16em] text-amber-400">
                 Connect With a Lawyer
@@ -731,7 +731,7 @@ export default function PersonalInjury() {
               </p>
             </div>
 
-            <div className="rounded-2xl border border-slate-800 bg-slate-950 p-5 md:p-7">
+            <div className="min-w-0 rounded-2xl border border-slate-800 bg-slate-950 p-3 sm:p-5 md:p-7">
               <LeadCaptureForm phoneOptional />
             </div>
           </div>

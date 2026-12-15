@@ -598,7 +598,7 @@ export default function LeadCaptureForm({
               onSubmit={handleSubmit}
               className="space-y-5"
             >
-              <div className="space-y-2">
+              <div className="min-w-0 space-y-2">
                 <Label
                   htmlFor="homepage-legal-issue"
                   className="text-base font-bold text-[#0F2A43]"
@@ -813,7 +813,7 @@ export default function LeadCaptureForm({
         </p>
       </div>
 
-      <div className="p-6 sm:p-8">
+      <div className="min-w-0 p-4 sm:p-8">
         {successMessage && (
           <Alert className="mb-6 border-green-300 bg-green-50 text-green-800">
             <CheckCircle2 className="h-4 w-4" />
@@ -841,8 +841,8 @@ export default function LeadCaptureForm({
           onSubmit={handleSubmit}
           className="space-y-5"
         >
-          <div className="grid gap-5 md:grid-cols-2">
-            <div className="space-y-2">
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+            <div className="min-w-0 space-y-2">
               <Label htmlFor="lead-full-name">
                 {es ? "Nombre completo *" : "Full Name *"}
               </Label>
@@ -868,7 +868,7 @@ export default function LeadCaptureForm({
               </div>
             </div>
 
-            <div className="space-y-2">
+            <div className="min-w-0 space-y-2">
               <Label htmlFor="lead-email">
                 {es ? "Correo electrónico *" : "Email Address *"}
               </Label>
@@ -923,8 +923,8 @@ export default function LeadCaptureForm({
             </div>
           </div>
 
-          <div className="grid gap-5 md:grid-cols-2">
-            <div className="space-y-2">
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+            <div className="min-w-0 space-y-2">
               <Label htmlFor="lead-matter-location">
                 {es ? "¿Dónde ocurrió?" : "Where did this happen?"}{' '}
                 <span className="font-normal text-gray-500">
@@ -946,7 +946,7 @@ export default function LeadCaptureForm({
                 disabled={loading}
               />
             </div>
-            <div className="space-y-2">
+            <div className="min-w-0 space-y-2">
               <Label htmlFor="lead-matter-timing">
                 {es ? "¿Cuándo ocurrió?" : "When did this happen?"}{' '}
                 <span className="font-normal text-gray-500">
@@ -970,7 +970,7 @@ export default function LeadCaptureForm({
             </div>
           </div>
 
-          <div className="space-y-2">
+          <div className="min-w-0 space-y-2">
             <Label htmlFor="lead-legal-issue">
               {es ? "¿Cómo puede ayudarle un abogado? *" : "How can a lawyer help? *"}
             </Label>

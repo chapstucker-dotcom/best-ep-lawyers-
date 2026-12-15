@@ -58,7 +58,7 @@ export default function LegalMedia() {
   useSeo(legalMediaSeo);
   return (
     <div className="min-h-screen bg-[#F5F7FA]">
-      <header className="bg-[#071D2F] text-white">
+      <header className="max-sm:[overflow-wrap:anywhere] bg-[#071D2F] text-white">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-5 px-6 py-5">
           <Link to="/" className="flex items-center gap-3">
             <img
@@ -89,13 +89,13 @@ export default function LegalMedia() {
         </div>
       </header>
 
-      <main>
+      <main className="min-w-0 max-sm:[overflow-wrap:anywhere]">
         <section className="bg-gradient-to-br from-[#071D2F] via-[#0F2A43] to-[#176B78] px-6 py-20 text-white sm:py-28">
           <div className="mx-auto max-w-7xl">
             <p className="mb-5 text-sm font-semibold uppercase tracking-[0.25em] text-[#F3D68C]">
               EPBL Legal Media
             </p>
-            <h1 className="max-w-4xl font-serif text-5xl font-semibold leading-tight sm:text-7xl">
+            <h1 className="max-w-4xl break-words font-serif text-4xl font-semibold leading-tight min-[375px]:text-5xl sm:text-7xl">
               The Legal Conversation Starts Here.
             </h1>
             <p className="mt-6 max-w-3xl text-lg leading-8 text-slate-200">
@@ -129,7 +129,7 @@ export default function LegalMedia() {
             </p>
           </div>
 
-          <div data-epbl-media-grid="true" className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div data-epbl-media-grid="true" className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
             {mediaSections.map(({ icon: Icon, title, description }) => (
               <article key={title} className="flex min-h-[260px] flex-col rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
                 <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#F8F0DD] text-[#0F2A43]">

@@ -262,8 +262,8 @@ export default function BusinessLeadForm() {
       id="business-inquiry"
       className="bg-white px-4 py-20 sm:px-6 lg:px-8"
     >
-      <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-start">
-        <div className="rounded-3xl bg-[#06224A] p-8 text-white shadow-xl sm:p-10">
+      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-start">
+        <div className="min-w-0 break-words rounded-3xl bg-[#06224A] p-5 text-white shadow-xl sm:p-10">
           <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#D4A62A]">
             Memberships & Partnerships
           </p>
@@ -312,7 +312,7 @@ export default function BusinessLeadForm() {
           </div>
         </div>
 
-        <div className="rounded-3xl border border-slate-200 bg-slate-50 p-7 shadow-sm sm:p-9">
+        <div className="min-w-0 break-words rounded-3xl border border-slate-200 bg-slate-50 p-4 shadow-sm sm:p-9">
           <h3 className="text-2xl font-extrabold text-[#06224A]">
             Request Membership Information
           </h3>
@@ -370,8 +370,8 @@ export default function BusinessLeadForm() {
             onSubmit={handleSubmit}
             className="mt-7 space-y-5"
           >
-            <div className="grid gap-5 md:grid-cols-2">
-              <div className="space-y-2">
+            <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+              <div className="min-w-0 space-y-2">
                 <Label htmlFor="business-firm-name">
                   Firm Name *
                 </Label>
@@ -395,7 +395,7 @@ export default function BusinessLeadForm() {
                 </div>
               </div>
 
-              <div className="space-y-2">
+              <div className="min-w-0 space-y-2">
                 <Label htmlFor="business-contact-name">
                   Contact Name *
                 </Label>
@@ -420,7 +420,7 @@ export default function BusinessLeadForm() {
                 </div>
               </div>
 
-              <div className="space-y-2">
+              <div className="min-w-0 space-y-2">
                 <Label htmlFor="business-email">
                   Email *
                 </Label>
@@ -446,7 +446,7 @@ export default function BusinessLeadForm() {
                 </div>
               </div>
 
-              <div className="space-y-2">
+              <div className="min-w-0 space-y-2">
                 <Label htmlFor="business-phone">
                   Phone *
                 </Label>
@@ -473,7 +473,7 @@ export default function BusinessLeadForm() {
               </div>
             </div>
 
-            <div className="space-y-2">
+            <div className="min-w-0 space-y-2">
               <Label htmlFor="business-website">
                 Website
               </Label>
@@ -492,7 +492,7 @@ export default function BusinessLeadForm() {
               />
             </div>
 
-            <div className="space-y-2">
+            <div className="min-w-0 space-y-2">
               <Label htmlFor="business-interest">
                 I&apos;m Interested In *
               </Label>
@@ -506,7 +506,7 @@ export default function BusinessLeadForm() {
                     event.target.value
                   )
                 }
-                className="w-full rounded-lg border border-input bg-background px-3 py-2 text-sm"
+                className="w-full min-w-0 max-w-full rounded-lg border border-input bg-background px-3 py-2 text-sm"
                 disabled={submitting}
                 required
               >
@@ -527,7 +527,7 @@ export default function BusinessLeadForm() {
               </select>
             </div>
 
-            <div className="space-y-2">
+            <div className="min-w-0 space-y-2">
               <Label htmlFor="business-heard-about">
                 How did you hear about El Paso&apos;s Best Lawyers? *
               </Label>
@@ -551,7 +551,7 @@ export default function BusinessLeadForm() {
                         : "",
                   }));
                 }}
-                className="w-full rounded-lg border border-input bg-background px-3 py-2 text-sm"
+                className="w-full min-w-0 max-w-full rounded-lg border border-input bg-background px-3 py-2 text-sm"
                 disabled={submitting}
                 required
               >
@@ -577,7 +577,7 @@ export default function BusinessLeadForm() {
               "Referred by Someone",
               "Other",
             ].includes(form.heardAbout) && (
-              <div className="space-y-2">
+              <div className="min-w-0 space-y-2">
                 <Label htmlFor="business-referring-organization">
                   {form.heardAbout === "Community Partner / Organization"
                     ? "Which organization referred you? *"
@@ -609,7 +609,7 @@ export default function BusinessLeadForm() {
               </div>
             )}
 
-            <div className="space-y-2">
+            <div className="min-w-0 space-y-2">
               <Label htmlFor="business-message">
                 Tell Us More
               </Label>
