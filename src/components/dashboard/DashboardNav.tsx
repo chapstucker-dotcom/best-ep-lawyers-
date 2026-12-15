@@ -5,6 +5,7 @@ import {
   LogOut,
   MessageSquare,
   Inbox,
+  Mic,
   Scale,
   UserRound,
   Users,
@@ -48,6 +49,11 @@ const navigationItems = [
     id: 'inquiries',
     label: 'Inquiries',
     icon: Inbox,
+  },
+  {
+    id: 'media-community',
+    label: 'Media & Community',
+    icon: Mic,
   },
   {
     id: 'subscription',

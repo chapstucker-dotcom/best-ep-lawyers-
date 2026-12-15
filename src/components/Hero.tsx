@@ -11,10 +11,10 @@ interface HeroProps {
 }
 
 const highlights = [
-  { icon: Users, title: "Local Law Firms", detail: "Compare El Paso attorneys" },
-  { icon: ShieldCheck, title: "Legal Services", detail: "Explore practice areas" },
-  { icon: Phone, title: "Direct Connections", detail: "Contact firms directly" },
-  { icon: MapPin, title: "El Paso Focused", detail: "Local legal resources" },
+  { icon: Users, title: "Attorney Discovery", detail: "Find the right professional fit" },
+  { icon: ShieldCheck, title: "Legal Education", detail: "Understand your rights" },
+  { icon: Phone, title: "Attorney Participation", detail: "Connect with local legal professionals" },
+  { icon: MapPin, title: "Community Resources", detail: "Discover local support" },
 ];
 
 export default function Hero({ onSearch, searchValue, onSearchValueChange }: HeroProps) {
@@ -50,7 +50,7 @@ export default function Hero({ onSearch, searchValue, onSearchValueChange }: Her
         className="absolute inset-0 -z-20 bg-cover bg-center"
         style={{ backgroundImage: `url(${heroImage})`, backgroundPosition: "center 46%" }}
       />
-      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-b from-[#06172b]/80 via-[#06172b]/40 to-[#06172b]/90" />
+      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-b from-[#06172b]/90 via-[#06172b]/50 to-[#06172b]/95" />
 
       <div className="mx-auto max-w-[1500px] px-4 pb-10 pt-5 sm:px-6 sm:pb-14 lg:px-8">
         <header className="flex items-center justify-between gap-5">
@@ -62,40 +62,54 @@ export default function Hero({ onSearch, searchValue, onSearchValueChange }: Her
             <img src="/logo.png" alt="El Paso's Best Lawyers emblem" width={56} height={56} className="h-12 w-12 shrink-0 rounded-full object-contain sm:h-14 sm:w-14" />
             <span className="min-w-0">
               <span className="block font-serif text-lg font-black leading-tight sm:text-[26px]">El Paso&apos;s Best Lawyers</span>
-              <span className="block text-xs text-white/85 sm:text-sm">Connecting People. Strengthening Community.</span>
+              <span className="block text-xs text-white/85 sm:text-sm">One Community. One Legal Platform.</span>
             </span>
           </button>
 
-          <nav aria-label="Main navigation" className="hidden items-center gap-7 text-sm font-bold lg:flex">
+          <nav aria-label="Main navigation" className="hidden shrink-0 items-center gap-4 whitespace-nowrap text-sm font-semibold xl:flex 2xl:gap-5">
             <button type="button" onClick={() => scrollToSection("search")} className="hover:text-[#F5C147]">Find Lawyers</button>
             <button type="button" onClick={() => scrollToSection("categories")} className="hover:text-[#F5C147]">Practice Areas</button>
-            <Link to="/guides" className="hover:text-[#F5C147]">Legal Guides</Link>
-            <Link to="/for-law-firms" className="hover:text-[#F5C147]">For Law Firms</Link>
+            <Link to="/guides" className="hover:text-[#F5C147]">Legal Education</Link>
+            <Link to="/legal-media" className="hover:text-[#F5C147]">Legal Media</Link>
+            <Link to="/community-legal-resources" className="hover:text-[#F5C147]">Community</Link>
+            <Link to="/for-law-firms" className="rounded-lg border border-[#D4A62A]/70 px-4 py-2 text-[#F6CB66] transition hover:bg-white/10">For Law Firms</Link>
             <Link to="/login" className="hover:text-[#F5C147]">Login</Link>
           </nav>
-          <button type="button" aria-label={mobileMenuOpen ? "Close menu" : "Open menu"} aria-expanded={mobileMenuOpen} onClick={() => setMobileMenuOpen((open) => !open)} className="rounded-lg border border-white/30 p-2 lg:hidden">
+          <button type="button" aria-label={mobileMenuOpen ? "Close menu" : "Open menu"} aria-expanded={mobileMenuOpen} onClick={() => setMobileMenuOpen((open) => !open)} className="rounded-lg border border-white/30 p-2 xl:hidden">
             {mobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
           </button>
         </header>
 
         {mobileMenuOpen && (
-          <nav aria-label="Mobile navigation" className="mt-4 flex flex-col gap-1 rounded-xl border border-white/20 bg-[#071b30]/95 p-3 text-sm font-semibold lg:hidden">
+          <nav aria-label="Mobile navigation" className="mt-4 flex flex-col gap-1 rounded-xl border border-white/20 bg-[#071b30]/95 p-3 text-sm font-semibold xl:hidden">
             <button type="button" onClick={() => scrollToSection("search")} className="rounded-lg px-3 py-3 text-left hover:bg-white/10">Find Lawyers</button>
             <button type="button" onClick={() => scrollToSection("categories")} className="rounded-lg px-3 py-3 text-left hover:bg-white/10">Practice Areas</button>
-            <Link to="/guides" className="rounded-lg px-3 py-3 hover:bg-white/10">Legal Guides</Link>
-            <Link to="/for-law-firms" className="rounded-lg px-3 py-3 hover:bg-white/10">For Law Firms</Link>
+            <Link to="/guides" className="rounded-lg px-3 py-3 hover:bg-white/10">Legal Education</Link>
+            <Link to="/legal-media" className="rounded-lg px-3 py-3 hover:bg-white/10">Legal Media</Link>
+            <Link to="/community-legal-resources" className="rounded-lg px-3 py-3 hover:bg-white/10">Community</Link>
+            <Link to="/for-law-firms" className="rounded-lg px-3 py-3 text-[#F6CB66] hover:bg-white/10">For Law Firms</Link>
             <Link to="/login" className="rounded-lg px-3 py-3 hover:bg-white/10">Login</Link>
           </nav>
         )}
 
-        <div className="mx-auto max-w-[1050px] pb-6 pt-16 text-center sm:pt-20 lg:pb-10 lg:pt-24">
-          <p className="mb-5 text-xs font-bold uppercase tracking-[0.28em] text-[#F6CB66] sm:text-sm">Your connection to local legal help</p>
-          <h1 className="mx-auto max-w-[1040px] font-serif text-[39px] font-black leading-[1.08] tracking-[-0.025em] drop-shadow-[0_3px_18px_rgba(0,0,0,0.4)] sm:text-[55px] lg:text-[68px]">
+        <div className="mx-auto max-w-[1050px] pb-10 pt-20 text-center sm:pt-24 lg:pb-12 lg:pt-28">
+          <p className="mb-5 text-xs font-bold uppercase tracking-[0.28em] text-[#F6CB66] sm:text-sm">Built for El Paso. Built for You.</p>
+          <h1 className="mx-auto max-w-[1040px] font-serif text-[39px] font-black leading-[1.08] tracking-[-0.025em] drop-shadow-[0_3px_18px_rgba(0,0,0,0.4)] sm:text-[60px] lg:text-[80px]">
             Find the Right Lawyer for Your Legal Needs in El Paso
           </h1>
           <p className="mx-auto mt-6 max-w-[710px] text-sm leading-7 text-white/95 sm:text-lg">
-            Search local lawyers, compare firms, and explore legal resources to find the help you need.
+            Discover local attorneys, understand your rights, explore legal education and connect with the resources that empower El Pasoans.
           </p>
+        </div>
+
+        <div className="mb-10 flex justify-center">
+          <button
+            type="button"
+            onClick={() => scrollToSection("categories")}
+            className="inline-flex items-center gap-3 rounded-lg bg-gradient-to-r from-[#D4A62A] to-[#F6CB66] px-9 py-4 text-base font-bold text-[#071D2F] shadow-xl transition hover:brightness-110 focus-visible:ring-2 focus-visible:ring-white"
+          >
+            Explore <ArrowRight className="h-5 w-5" />
+          </button>
         </div>
 
         <form onSubmit={handleSubmit} role="search" className="relative z-30 mx-auto max-w-[1150px]">

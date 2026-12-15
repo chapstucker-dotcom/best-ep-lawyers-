@@ -66,6 +66,7 @@ import FamilyLaw from "./pages/FamilyLaw";
 import EstatePlanning from "./pages/EstatePlanning";
 
 import Guides from "./pages/Guides";
+import LegalMedia from "./pages/LegalMedia";
 import CommunityLegalResources from "./pages/CommunityLegalResources";
 import SupportRecovery from "./pages/SupportRecovery";
 import GuideArticle from "./pages/GuideArticle";
@@ -337,6 +338,7 @@ export default function App() {
         <Route path="/community-legal-resources" element={<CommunityLegalResources />} />
         <Route path="/support-and-recovery" element={<SupportRecovery />} />
         <Route path="/guides" element={<Guides />} />
+        <Route path="/legal-media" element={<LegalMedia />} />
         <Route path="/guides/:slug" element={<GuideArticle />} />
 
         <Route

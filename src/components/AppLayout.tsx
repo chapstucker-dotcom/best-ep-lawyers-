@@ -1,3 +1,4 @@
+import { Crown as PremiumCrown, Award as PremiumAward } from "lucide-react";
 import SeoPracticeAreaLinks from "./SeoPracticeAreaLinks";
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
@@ -50,7 +51,6 @@ import {
   ChevronDown,
   ChevronLeft,
   ChevronRight,
-  Crown,
   MapPin,
   Phone,
   ChevronUp,
@@ -243,6 +243,25 @@ export default function AppLayout() {
   const [loading, setLoading] = useState(true);
   const [featuredStartIndex, setFeaturedStartIndex] = useState(0);
   const [featuredPaused, setFeaturedPaused] = useState(false);
+  const [featuredAutoRotate, setFeaturedAutoRotate] = useState(() =>
+    typeof window === "undefined" ||
+    !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  );
+
+  useEffect(() => {
+    const preference = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    );
+
+    const handleChange = () => {
+      if (preference.matches) setFeaturedAutoRotate(false);
+    };
+
+    preference.addEventListener("change", handleChange);
+
+    return () =>
+      preference.removeEventListener("change", handleChange);
+  }, []);
   // Rotate the five visible Gold positions on each homepage visit.
   const [exclusiveVisitOffset] = useState(() => {
     try {
@@ -679,57 +698,108 @@ export default function AppLayout() {
   const homepageFeaturedFirms = useMemo(() => {
     if (paidPlacements === null) return [];
 
-    const eligible = firms.flatMap(
-      (firm): CommercialHomepageFirm[] => {
-        const placement = paidPlacementsByFirm.get(firm.id);
+    const SILVER_CAPACITY = 10;
 
-        if (placement) {
-          return placement.plan_key === "category-featured"
-            ? [{
-                ...firm,
-                paidPlacementMarket: placement.legal_market,
-              }]
-            : [];
-        }
+    // Approved complimentary homepage promotions.
+    // These do not grant paid membership or billing privileges.
+    const promotionalIds = new Set([
+      "julie-aaron-law",
+      "amy-a-moore-law-office",
+      "villar-garcia-immigration-attorneys",
+      "jm-munoz-law-firm",
+      "tawney-acosta-chaparro",
+      "laine-law-firm",
+      "david-saucedo",
+    ]);
 
-        const rules = getPlanRules(getFirmPlanKey(firm));
+    const goldIds = new Set(
+      homepageExclusiveFirms.map((firm) => firm.id)
+    );
 
-        if (!rules.featuredPlacement || rules.categoryOwner) {
-          return [];
-        }
+    const purchased: CommercialHomepageFirm[] = [];
+    const promotional: CommercialHomepageFirm[] = [];
+    const seen = new Set<string>();
 
-        const category = getFeaturedCategory(firm);
-
-        const market =
-          getMarketByName(category) ??
-          getMarketForPracticeArea(category) ??
-          getMarketForPracticeArea(
-            getLocalExclusiveShowcase(firm.id)?.exclusivePracticeArea
-          ) ??
-          getMarketByName(firm.primary_category ?? firm.category) ??
-          getMarketForPracticeArea(firm.primary_category ?? firm.category);
-
-        if (
-          market &&
-          purchasedExclusiveMarkets.has(market.key)
-        ) {
-          return [];
-        }
-
-        return [firm];
+    for (const firm of firms) {
+      if (seen.has(firm.id) || goldIds.has(firm.id)) {
+        continue;
       }
+
+      seen.add(firm.id);
+
+      const placement = paidPlacementsByFirm.get(firm.id);
+
+      if (placement) {
+        if (placement.plan_key === "category-featured") {
+          purchased.push({
+            ...firm,
+            paidPlacementMarket: placement.legal_market,
+          });
+        }
+
+        continue;
+      }
+
+      if (!promotionalIds.has(firm.id)) {
+        continue;
+      }
+
+      const rules = getPlanRules(getFirmPlanKey(firm));
+
+      if (rules.categoryOwner) {
+        continue;
+      }
+
+      const category = getFeaturedCategory(firm);
+
+      const market =
+        getMarketByName(category) ??
+        getMarketForPracticeArea(category) ??
+        getMarketForPracticeArea(
+          getLocalExclusiveShowcase(firm.id)?.exclusivePracticeArea
+        ) ??
+        getMarketByName(firm.primary_category ?? firm.category) ??
+        getMarketForPracticeArea(firm.primary_category ?? firm.category);
+
+      // Promotional placements must not compete against
+      // a verified purchased exclusive placement.
+      if (!market || purchasedExclusiveMarkets.has(market.key)) {
+        continue;
+      }
+
+      promotional.push(firm);
+    }
+
+    const byName = (a: Firm, b: Firm) =>
+      String(a.name ?? "").localeCompare(
+        String(b.name ?? "")
+      );
+
+    purchased.sort(byName);
+    promotional.sort(byName);
+
+    const remainingCapacity = Math.max(
+      0,
+      SILVER_CAPACITY - purchased.length
     );
 
-    return rotateFeaturedFirms(
-      eligible.sort((a, b) =>
-        String(a.name ?? "").localeCompare(String(b.name ?? ""))
-      )
-    );
+    const admittedPromotions = rotateFeaturedFirms(
+      promotional
+    ).slice(0, remainingCapacity);
+
+    // Never silently discard a verified purchased placement.
+    // Commercial inventory limits must also be enforced
+    // by the server-side reservation and checkout system.
+    return [
+      ...purchased,
+      ...admittedPromotions,
+    ];
   }, [
     firms,
     paidPlacements,
     paidPlacementsByFirm,
     purchasedExclusiveMarkets,
+    homepageExclusiveFirms,
   ]);
 
 
@@ -737,23 +807,23 @@ export default function AppLayout() {
   const visibleFeaturedFirms = useMemo(() => {
     const count = homepageFeaturedFirms.length;
     if (count <= 3) return homepageFeaturedFirms;
-    const start = featuredStartIndex % count;
+    const start = (featuredStartIndex + exclusiveVisitOffset) % count;
     return Array.from({ length: 3 }, (_, index) =>
       homepageFeaturedFirms[(start + index) % count]
     );
-  }, [homepageFeaturedFirms, featuredStartIndex]);
+  }, [homepageFeaturedFirms, featuredStartIndex, exclusiveVisitOffset]);
 
   useEffect(() => {
-    if (!canRotateFeatured || featuredPaused) return;
+    if (!canRotateFeatured || featuredPaused || !featuredAutoRotate) return;
     const timer = window.setInterval(() => {
       if (!document.hidden) {
         setFeaturedStartIndex((index) =>
           (index + 1) % homepageFeaturedFirms.length
         );
       }
-    }, 5000);
+    }, 7000);
     return () => window.clearInterval(timer);
-  }, [canRotateFeatured, featuredPaused, homepageFeaturedFirms.length]);
+  }, [canRotateFeatured, featuredPaused, featuredAutoRotate, homepageFeaturedFirms.length]);
 
   const stepFeaturedFirms = (direction: number) => {
     if (!canRotateFeatured) return;
@@ -791,20 +861,20 @@ export default function AppLayout() {
             </div>
           ) : (
             <>
-              <div className="rounded-2xl border-2 border-[#F5B800] bg-[#071D2F]/75 px-3 pb-3 pt-1 shadow-[0_0_20px_rgba(245,184,0,0.28)] sm:px-4">
+              <div className="rounded-3xl border border-white/10 bg-[#071D2F]/75 px-5 pb-8 pt-6 sm:px-8">
                 <div className="mb-2 flex items-center justify-center gap-4">
                   <div className="hidden h-px max-w-28 flex-1 bg-gradient-to-r from-transparent to-[#D4A62A] sm:block" />
                   <div className="flex items-center gap-2">
-                    <Crown className="h-7 w-7 fill-[#F5B800] text-[#F5B800]" />
-                    <h2 className="font-serif text-xl font-black uppercase tracking-wide text-[#F5B800] sm:text-2xl">
-                      Gold Law Firms
+
+                    <h2 className="font-serif text-2xl font-semibold tracking-tight text-white sm:text-3xl">
+                      Meet Our Law Firms
                     </h2>
                   </div>
                   <div className="hidden h-px max-w-28 flex-1 bg-gradient-to-l from-transparent to-[#D4A62A] sm:block" />
                 </div>
 
-                <p className="mb-7 text-center text-xs text-slate-300">Gold and Silver designations reflect advertising placements, not legal ability or professional rankings.</p>
-                <div className="grid gap-x-2.5 gap-y-7 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+                <p className="mb-7 text-center text-xs text-slate-300">This showcase includes promotional and paid advertising placements. Placement does not indicate legal ability or professional ranking.</p>
+                <div className="flex flex-wrap justify-center gap-4">
                   {homepageExclusiveFirms.map((firm) => {
                     const category = getFeaturedCategory(firm);
                     const logo = getHomepageFirmLogo(firm);
@@ -813,18 +883,22 @@ export default function AppLayout() {
                     return (
                       <article
                         key={firm.id}
-                        className="group relative flex min-h-[285px] flex-col overflow-visible rounded-xl border-[3px] border-[#FFD21F] bg-[#FFFDF8] px-4 pb-4 pt-8 text-[#071D2F] shadow-[0_0_14px_rgba(255,210,31,0.55),0_10px_28px_rgba(0,0,0,0.24)] transition hover:-translate-y-1 hover:shadow-[0_0_20px_rgba(255,210,31,0.72),0_14px_34px_rgba(0,0,0,0.28)]"
+                        className="group relative flex min-h-[300px] flex-col overflow-hidden rounded-2xl border border-[#D4A62A]/30 bg-[#FFFDF8] px-4 pb-4 pt-6 text-[#071D2F] shadow-xl transition hover:-translate-y-1 hover:shadow-2xl min-w-0 w-full sm:w-[calc(50%_-_0.5rem)] lg:w-[calc(33.3333%_-_0.6667rem)] 2xl:w-[calc(20%_-_0.8rem)]"
                       >
-                        <span className="absolute left-1/2 top-0 -translate-x-1/2 -translate-y-1/2 rounded-md border border-[#FFD45A] bg-gradient-to-r from-[#E0AB26] via-[#F5B800] to-[#FFD45A] px-4 py-1.5 text-[10px] font-black uppercase tracking-wider text-[#061A2C] shadow-[0_0_12px_rgba(245,184,0,0.55)]">
-                          <Crown className="h-5 w-5 fill-current" aria-label="Gold advertising placement" />
+                        <span
+                          role="img"
+                          aria-label="Premium advertising or promotional placement"
+                          className="absolute right-3 top-3 z-10 flex h-9 w-10 items-center justify-center rounded-lg border border-[#B88A2D] bg-gradient-to-br from-[#FFF0B3] via-[#D4A62A] to-[#B88720] text-[#654710] shadow-md"
+                        >
+                          <PremiumCrown className="h-6 w-6 fill-current" aria-hidden="true" />
                         </span>
 
-                        <div className="flex h-20 items-center justify-center">
+                        <div className="flex h-28 items-center justify-center">
                           {logo ? (
                             <img
                               src={logo}
                               alt={`${firm.name} logo`}
-                              className="max-h-16 max-w-[90%] object-contain"
+                              className="max-h-24 max-w-[90%] object-contain"
                             />
                           ) : (
                             <div className="flex h-20 w-20 items-center justify-center rounded-xl border-2 border-[#D4A62A] bg-[#071D2F] text-2xl font-black text-white">
@@ -834,7 +908,7 @@ export default function AppLayout() {
                         </div>
 
                         <div className="mt-2 flex flex-1 flex-col text-center">
-                          <h3 className="line-clamp-2 min-h-[48px] font-serif text-[17px] font-black uppercase leading-6 text-[#071D2F]">
+                          <h3 className="line-clamp-2 min-h-[48px] font-serif text-2xl font-semibold leading-7 text-[#071D2F]">
                             {firm.name}
                           </h3>
 
@@ -863,8 +937,9 @@ export default function AppLayout() {
                 </div>
               </div>
 
-              <div
-                className="mt-1.5 rounded-2xl border border-[#1FA8A1]/35 bg-[#071D2F]/60 px-3 pb-3 pt-1 sm:px-4"
+              {homepageFeaturedFirms.length > 0 && (
+<div
+                className="mt-6 rounded-2xl border border-white/10 bg-[#071D2F]/60 px-4 pb-5 pt-4 sm:px-6"
                 onMouseEnter={() => setFeaturedPaused(true)}
                 onMouseLeave={() => setFeaturedPaused(false)}
                 onFocusCapture={() => setFeaturedPaused(true)}
@@ -876,9 +951,9 @@ export default function AppLayout() {
               >
                 <div className="relative mb-2 flex min-h-10 items-center justify-center">
                   <div className="flex items-center gap-2">
-                    <Award className="h-6 w-6 fill-[#CBD5E1] text-[#CBD5E1]" />
-                    <h2 className="text-lg font-black uppercase tracking-wide text-[#CBD5E1] sm:text-xl">
-                      Silver Law Firms
+
+                    <h2 className="font-serif text-lg font-semibold text-slate-200 sm:text-xl">
+                      More Local Law Firms
                     </h2>
                   </div>
 
@@ -894,7 +969,7 @@ export default function AppLayout() {
                     }}
                     className="hidden rounded-lg border border-[#42C6BE]/45 px-3 py-1.5 text-[11px] font-bold text-[#5DE0D7] transition hover:bg-[#1FA8A1]/10 sm:absolute sm:right-0 sm:block"
                   >
-                    View All Silver Firms →
+                    Browse Featured Firms →
                   </button>
                 </div>
 
@@ -922,27 +997,35 @@ export default function AppLayout() {
                           className="group relative grid min-h-[108px] w-full grid-cols-[84px_1fr] overflow-hidden rounded-xl border border-[#1FA8A1]/45 bg-white text-[#071D2F] shadow-md transition hover:-translate-y-0.5"
                         >
                           <div className="relative flex items-center justify-center bg-gradient-to-br from-[#176B78] to-[#1FA8A1] p-3">
-                            <span className="absolute left-2 top-2 rounded bg-gradient-to-r from-slate-300 via-slate-100 to-slate-300 px-2 py-0.5 text-[9px] font-black uppercase tracking-wide text-slate-900">
-                              <Award className="h-4 w-4 fill-current" aria-label="Silver advertising placement" />
-                            </span>
+
 
                             {logo ? (
                               <img
                                 src={logo}
                                 alt={`${firm.name} logo`}
-                                className="mt-3 max-h-16 max-w-full object-contain"
+                                className="max-h-16 max-w-full object-contain"
                               />
                             ) : (
-                              <div className="mt-3 flex h-14 w-14 items-center justify-center rounded-lg border border-white/40 bg-white/10 text-lg font-black text-white">
+                              <div className="flex h-14 w-14 items-center justify-center rounded-lg border border-white/40 bg-white/10 text-lg font-black text-white">
                                 {getHomepageFirmInitials(firm)}
                               </div>
                             )}
                           </div>
 
                           <div className="flex min-w-0 flex-col p-3">
-                            <h3 className="line-clamp-1 text-base font-black">
-                              {firm.name}
-                            </h3>
+                            <div className="flex items-start justify-between gap-2">
+                              <h3 className="min-w-0 flex-1 text-sm font-bold leading-5">
+                                {firm.name}
+                              </h3>
+
+                              <span
+                                role="img"
+                                aria-label="Featured advertising or promotional placement"
+                                className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-slate-400 bg-gradient-to-br from-white via-slate-200 to-slate-400 text-slate-700 shadow-sm"
+                              >
+                                <PremiumAward className="h-5 w-5" aria-hidden="true" />
+                              </span>
+                            </div>
 
                             <p className="mt-1 flex items-center gap-1.5 text-[10px] font-black uppercase tracking-wide text-[#168C8B]">
                               <Scale className="h-3.5 w-3.5 shrink-0" />
@@ -985,7 +1068,21 @@ export default function AppLayout() {
                     <ChevronRight className="h-5 w-5" />
                   </button>
                 </div>
+                {canRotateFeatured && (
+                  <div className="mt-3 flex justify-center">
+                    <button
+                      type="button"
+                      onClick={() => setFeaturedAutoRotate((value) => !value)}
+                      className="rounded-md px-3 py-1.5 text-xs font-medium text-slate-300 transition hover:bg-white/10 hover:text-white"
+                    >
+                      {featuredAutoRotate
+                        ? "Pause rotation"
+                        : "Resume rotation"}
+                    </button>
+                  </div>
+                )}
               </div>
+              )}
             </>
           )}
         </div>
@@ -1012,7 +1109,7 @@ export default function AppLayout() {
       {/* Practice areas */}
       <section
         id="categories"
-        className="bg-gray-50 py-16"
+        className="bg-[#F5F7FA] py-16 sm:py-20"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto mb-10 max-w-3xl text-center">
@@ -1021,7 +1118,7 @@ export default function AppLayout() {
             </p>
 
             <h2 className="text-3xl font-bold text-[#0F2A43]">
-              Explore Legal Services in El Paso
+              Explore Your Legal Options
             </h2>
 
             <p className="mt-3 text-gray-600">
@@ -1033,7 +1130,7 @@ export default function AppLayout() {
 
           <div
             id="legal-services-grid"
-            className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4"
+            className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4"
           >
             {displayedCategories.map(
               (category) => {
@@ -1051,13 +1148,13 @@ export default function AppLayout() {
                         category.slug
                       )
                     }
-                    className="group flex min-h-36 flex-col items-center justify-center rounded-2xl border bg-white p-6 text-center shadow-sm transition hover:-translate-y-1 hover:border-[#D4A62A] hover:shadow-lg"
+                    className="group relative flex min-h-[180px] flex-col items-start justify-center overflow-hidden rounded-2xl border border-slate-200 bg-white p-6 text-left shadow-sm transition duration-300 hover:-translate-y-1 hover:border-[#D4A62A] hover:shadow-xl"
                   >
-                    <span className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#0F2A43] text-[#F5B800] shadow-sm transition group-hover:scale-105">
+                    <span className="mb-5 flex h-16 w-16 items-center justify-center rounded-2xl border border-[#D4A62A]/20 bg-gradient-to-br from-[#F8F0DD] to-white text-[#0F2A43] transition duration-300 group-hover:scale-110 group-hover:border-[#D4A62A]">
                       <Icon className="h-7 w-7" />
                     </span>
 
-                    <span className="font-bold text-[#0F2A43]">
+                    <span className="text-lg font-semibold text-[#0F2A43]">
                       {category.slug === 'landlord-tenant' ? 'Landlord-Tenant' : category.title}
                     </span>
                   </button>
@@ -1067,29 +1164,19 @@ export default function AppLayout() {
             {showAllCategories && (
               <Link
                 to="/el-paso-sex-discrimination-lawyers"
-                className="group flex min-h-36 flex-col items-center justify-center rounded-2xl border bg-white p-6 text-center shadow-sm transition hover:-translate-y-1 hover:border-[#D4A62A] hover:shadow-lg"
+                className="group relative flex min-h-[180px] flex-col items-start justify-center overflow-hidden rounded-2xl border border-slate-200 bg-white p-6 text-left shadow-sm transition duration-300 hover:-translate-y-1 hover:border-[#D4A62A] hover:shadow-xl"
               >
-                <span className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#0F2A43] text-[#F5B800] shadow-sm transition group-hover:scale-105">
+                <span className="mb-5 flex h-16 w-16 items-center justify-center rounded-2xl border border-[#D4A62A]/20 bg-gradient-to-br from-[#F8F0DD] to-white text-[#0F2A43] transition duration-300 group-hover:scale-110 group-hover:border-[#D4A62A]">
                   <Scale className="h-7 w-7" />
                 </span>
-                <span className="font-bold text-[#0F2A43]">
+                <span className="text-lg font-semibold text-[#0F2A43]">
                   Sex Discrimination
                 </span>
               </Link>
             )}
           </div>
 
-          {!showAllCategories && (
-            <p className="mt-5 text-center text-sm text-gray-600">
-              Looking for a specific legal issue?{' '}
-              <Link
-                to="/el-paso-sex-discrimination-lawyers"
-                className="font-semibold text-[#0F2A43] underline underline-offset-4 hover:text-[#B88900]"
-              >
-                Sex Discrimination
-              </Link>
-            </p>
-          )}
+
           <div className="mt-10 flex justify-center">
             <button
               type="button"
@@ -1275,64 +1362,222 @@ export default function AppLayout() {
         </div>
       </section>
 
+      <section
+        id="legal-media-feature"
+        className="relative overflow-hidden bg-gradient-to-br from-[#071D2F] via-[#0F2A43] to-[#176B78] py-16 text-white sm:py-24"
+      >
+        <div className="mx-auto max-w-7xl px-6 lg:px-8">
+          <div className="grid items-center gap-12 lg:grid-cols-2">
+            <div>
+              <p className="mb-4 text-sm font-semibold uppercase tracking-[0.25em] text-[#F3D68C]">
+                EPBL Legal Media
+              </p>
+              <h2 className="font-serif text-4xl font-semibold leading-tight sm:text-5xl">
+                The Legal Conversation Starts Here.
+              </h2>
+              <p className="mt-6 max-w-xl text-lg leading-8 text-slate-200">
+                Bringing El Pasoans closer to the people,
+                perspectives and legal information that
+                shape our community.
+              </p>
+              <p className="mt-4 text-sm text-slate-300">
+                Discover our developing editorial and
+                multimedia platform.
+              </p>
+              <Link
+                to="/legal-media"
+                className="mt-8 inline-flex rounded-xl bg-[#D4A62A] px-7 py-4 font-bold text-[#071D2F] transition hover:bg-[#F3D68C]"
+              >
+                Explore Legal Media
+              </Link>
+            </div>
+
+            <div className="grid gap-4 sm:grid-cols-2">
+              {[
+                {
+                  title: "Attorney Insights",
+                  description: "Professional perspectives and legal education.",
+                  number: "01",
+                },
+                {
+                  title: "Meet the Attorney",
+                  description: "The people and values behind local law firms.",
+                  number: "02",
+                },
+                {
+                  title: "Borderland Legal Brief",
+                  description: "Local legal developments and community issues.",
+                  number: "03",
+                },
+                {
+                  title: "Video & Interviews",
+                  description: "Meaningful conversations with legal professionals.",
+                  number: "04",
+                },
+              ].map((item) => (
+                <Link
+                  key={item.title}
+                  to="/legal-media"
+                  className="group rounded-2xl border border-white/15 bg-white/5 p-6 transition hover:-translate-y-1 hover:border-[#D4A62A] hover:bg-white/10"
+                >
+                  <span className="text-xs font-semibold tracking-widest text-[#F3D68C]">
+                    {item.number}
+                  </span>
+                  <h3 className="mt-4 font-serif text-2xl font-semibold">
+                    {item.title}
+                  </h3>
+                  <p className="mt-3 text-sm leading-6 text-slate-300">
+                    {item.description}
+                  </p>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Resources */}
       <section
         id="resources"
-        className="bg-white py-16"
+        className="border-y border-slate-200 bg-[#F5F7FA] py-16 sm:py-24"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <h2 className="mb-4 text-center text-3xl font-bold text-[#0F2A43]">
-            Texas Law Resources
+          <h2 className="mb-4 text-center font-serif text-4xl font-semibold text-[#0F2A43] sm:text-5xl">
+            Know Your Rights
           </h2>
 
-          <p className="mx-auto mb-8 max-w-2xl text-center text-gray-600">
-            Plain-English guides to Texas
-            law, written for El Paso
-            residents.
+          <p className="mx-auto mb-12 max-w-3xl text-center text-lg leading-relaxed text-slate-600">
+            Knowledge empowers our community. Explore accessible legal guides designed to help El Pasoans understand their rights, navigate legal challenges and make informed decisions.
           </p>
 
-          <div className="grid gap-6 md:grid-cols-2">
+          <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
             {articles.slice(0, 6).map((article) => (
               <ArticleCard key={article.id} article={article} />
             ))}
           </div>
           <div className="mt-8 text-center">
-            <a href="/guides" className="inline-flex items-center rounded-lg bg-[#0F2A43] px-6 py-3 font-bold text-white transition hover:bg-[#163b5d]">Browse All Texas Law Guides</a>
+            <a href="/guides" className="inline-flex items-center rounded-xl bg-[#0F2A43] px-8 py-4 font-bold text-white shadow-md transition hover:bg-[#176B78]">Explore Legal Education</a>
             <a href="/community-legal-resources" className="mt-3 inline-flex items-center rounded-lg border-2 border-[#0F2A43] px-6 py-3 font-bold text-[#0F2A43] transition hover:bg-slate-100 sm:ml-3 sm:mt-0">Community Legal Resources</a>
           </div>
         </div>
       </section>
 
+            {/* Legal Media */}
+
+
       {/* Community Legal Resources feature */}
-      <section id="community-resources-feature" className="border-y border-slate-200 bg-slate-50 py-14 sm:py-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="rounded-2xl border border-slate-200 bg-white px-6 py-9 shadow-sm sm:px-10 sm:py-12">
-            <div className="flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
-              <div className="max-w-2xl">
-                <div className="mb-4 flex items-center gap-3 text-sm font-bold uppercase tracking-wider text-teal-700">
-                  <HeartHandshake className="h-6 w-6" aria-hidden="true" />
-                  Free Community Resource
+      <section
+        id="community-resources-feature"
+        className="border-y border-slate-200 bg-[#F5F7FA] py-16 sm:py-24"
+      >
+        <div className="mx-auto max-w-7xl px-6 lg:px-8">
+          <div className="mx-auto mb-12 max-w-3xl text-center">
+            <p className="mb-4 text-sm font-semibold uppercase tracking-[0.25em] text-teal-700">
+              Stronger Together
+            </p>
+            <h2 className="font-serif text-4xl font-semibold leading-tight text-[#0F2A43] sm:text-5xl">
+              Our Community. Our Commitment.
+            </h2>
+            <p className="mt-5 text-lg leading-8 text-slate-600">
+              Connecting El Pasoans with the organizations,
+              resources and opportunities that strengthen
+              our community.
+            </p>
+          </div>
+
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              {
+                icon: HeartHandshake,
+                title: "Nonprofits & Organizations",
+                description: "Discover community organizations and resources supporting El Pasoans.",
+                href: "/community-legal-resources",
+              },
+              {
+                icon: Scale,
+                title: "Legal & Public Resources",
+                description: "Explore legal aid, court resources, immigration assistance and mediation services.",
+                href: "/community-legal-resources",
+              },
+              {
+                icon: Users,
+                title: "Community Events",
+                description: "Explore community programs, events and local initiatives.",
+                href: "/community-legal-resources",
+              },
+              {
+                icon: Shield,
+                title: "Support & Recovery",
+                description: "Find resources for individuals and families navigating difficult circumstances.",
+                href: "/support-and-recovery",
+              },
+            ].map(({ icon: Icon, title, description, href }) => (
+              <Link
+                key={title}
+                to={href}
+                className="group flex min-h-[270px] flex-col rounded-2xl border border-slate-200 bg-white p-7 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-teal-500 hover:shadow-xl"
+              >
+                <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-teal-50 text-teal-700">
+                  <Icon className="h-8 w-8" aria-hidden="true" />
                 </div>
-                <h2 className="text-3xl font-bold tracking-tight text-[#0F2A43] sm:text-4xl">
-                  Need Legal Help Beyond Hiring an Attorney?
-                </h2>
-                <p className="mt-4 text-base leading-7 text-slate-600">
-                  Explore El Paso legal aid organizations, immigration assistance, court resources, mediation services, and community support. Browse free public information and find official service providers in one place.
+                <h3 className="font-serif text-xl font-semibold text-[#0F2A43]">
+                  {title}
+                </h3>
+                <p className="mt-3 flex-1 text-sm leading-7 text-slate-600">
+                  {description}
                 </p>
-                <p className="mt-3 text-sm text-slate-500">
-                  Independent informational directory. Listings do not imply partnerships or endorsements.
-                </p>
-              </div>
-              <div className="shrink-0">
-                <Link to="/community-legal-resources" className="inline-flex items-center justify-center rounded-lg bg-[#0F2A43] px-7 py-4 text-center font-bold text-white transition hover:bg-[#163b5d]">
-                  Explore Community Legal Resources
-                </Link>
-                <Link to="/support-and-recovery" className="mt-3 inline-flex w-full items-center justify-center rounded-lg border-2 border-[#0F2A43] px-7 py-3 text-center font-bold text-[#0F2A43] hover:bg-slate-100">Support &amp; Recovery Network</Link>
-              </div>
+                <span className="mt-5 text-sm font-semibold text-teal-700">
+                  Explore Resources
+                </span>
+              </Link>
+            ))}
+          </div>
+
+          <div className="mt-10 grid items-center gap-8 rounded-3xl bg-[#0F2A43] p-8 text-white sm:p-12 lg:grid-cols-[1.5fr_1fr]">
+            <div>
+              <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-[#F3D68C]">
+                Giving Back to El Paso
+              </p>
+              <h3 className="font-serif text-3xl font-semibold sm:text-4xl">
+                A Community Built on Participation
+              </h3>
+              <p className="mt-4 max-w-2xl leading-7 text-slate-200">
+                We welcome nonprofit organizations, community leaders
+                and legal professionals to share their resources,
+                initiatives and opportunities to make a difference.
+              </p>
+              <p className="mt-4 text-sm leading-6 text-slate-300">
+                Community resource participation is free.
+                Charitable contributions should be made directly
+                to the organization you choose to support.
+              </p>
+            </div>
+
+            <div className="flex flex-col gap-4">
+              <Link
+                to="/community-legal-resources"
+                className="rounded-xl bg-[#D4A62A] px-6 py-4 text-center font-bold text-[#071D2F] transition hover:bg-[#F3D68C]"
+              >
+                Explore Our Community
+              </Link>
+              <Link
+                to="/community-legal-resources"
+                className="rounded-xl border border-white/30 px-6 py-4 text-center font-semibold text-white transition hover:bg-white/10"
+              >
+                Share a Community Resource
+              </Link>
             </div>
           </div>
+
+          <p className="mx-auto mt-8 max-w-3xl text-center text-xs leading-6 text-slate-600">
+            Community resources are provided for informational purposes.
+            Listings do not imply partnerships or endorsements.
+            Confirm eligibility, availability and donation details
+            directly with each organization.
+          </p>
         </div>
       </section>
+
       {/* Disclaimers */}
       <section
         id="disclaimers"
@@ -1361,10 +1606,7 @@ export default function AppLayout() {
                 Advertising Disclosure
               </h3>
               <p>
-                Some listings are paid
-                advertisements. Gold and Silver
-                badges indicate paid placement, not
-                an assessment of legal ability.
+                Some listings include paid advertising or promotional placements. Premium placement indicators do not represent professional rankings, endorsements or assessments of legal ability.
               </p>
             </div>
 

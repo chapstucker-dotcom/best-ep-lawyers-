@@ -1,3 +1,5 @@
+import FirmApproachAdmin from "../components/FirmApproachAdmin";
+import FirmMediaSubmissionsAdmin from "../components/FirmMediaSubmissionsAdmin";
 import PlanChangeRequestsAdmin from "../components/PlanChangeRequestsAdmin";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { supabase } from "../lib/supabase";
@@ -410,7 +412,9 @@ export default function AdminDashboard() {
     <main className="min-h-screen bg-slate-950 px-4 py-10 text-white sm:px-6 lg:px-8">
       <div className="mx-auto max-w-7xl">
         <PlanChangeRequestsAdmin />
-        <CommunitySubmissionsAdmin />
+        <FirmMediaSubmissionsAdmin />
+          <FirmApproachAdmin />
+          <CommunitySubmissionsAdmin />
         <section aria-labelledby="conversion-overview-title" className="mb-10 rounded-2xl border border-amber-400/30 bg-slate-900 p-6">
           <h2 id="conversion-overview-title" className="text-2xl font-bold text-amber-400">Inquiry Conversion Overview</h2>
           <p className="mt-2 text-sm text-slate-300">Operational snapshot of the latest 100 saved inquiries, not an all-time count or website conversion rate. Notification counts use a limited recent-record window and may be incomplete. Notification acceptance is not proof of delivery or representation.</p>

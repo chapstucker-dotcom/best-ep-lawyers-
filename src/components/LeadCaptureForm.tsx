@@ -284,7 +284,7 @@ export default function LeadCaptureForm({
   const showFirmOptions = loadedKey === recipientKey && recipients.length > 0;
   const recipientSelection = (
     <div className={variant === "homepage" && !showFirmOptions
-      ? "space-y-2 rounded-xl border border-white/15 bg-white/5 p-4 text-slate-200"
+      ? "space-y-2 rounded-xl border border-slate-200 bg-slate-50 p-4 text-slate-700"
       : "space-y-3 rounded-xl border border-slate-300 bg-white p-4 text-slate-900"}>
       <h3 className="font-semibold">{showFirmOptions
         ? (es ? "Elija los despachos que desea contactar" : "Choose which law firms to contact")
@@ -526,15 +526,15 @@ export default function LeadCaptureForm({
     return (
       <section
         id="lead-form"
-        className="overflow-hidden rounded-[28px] border border-[#1FA8A1]/35 bg-[#071D2F] shadow-2xl"
+        className="overflow-hidden rounded-[28px] border border-slate-200 bg-white shadow-2xl"
       >
-        <div className="grid lg:grid-cols-[0.78fr_1.22fr]">
-          <div className="border-b border-white/10 p-7 text-white sm:p-9 lg:border-b-0 lg:border-r">
+        <div className="grid lg:grid-cols-[0.85fr_1.15fr]">
+          <div className="border-b border-white/10 bg-gradient-to-br from-[#071D2F] via-[#0F2A43] to-[#176B78] p-8 text-white sm:p-12 lg:border-b-0 lg:border-r">
             <p className="text-sm font-black uppercase tracking-widest text-[#F5B800]">
-              Tell Us About Your Legal Issue
+              YOUR NEXT STEP STARTS HERE
             </p>
 
-            <h2 className="mt-4 text-3xl font-black leading-tight sm:text-4xl">
+            <h2 className="mt-5 font-serif text-4xl font-semibold leading-tight sm:text-5xl">
               {formTitle}
             </h2>
 
@@ -545,7 +545,7 @@ export default function LeadCaptureForm({
             <div className="mt-8 space-y-5 text-sm">
               <div>
                 <p className="font-bold text-white">
-                  Local legal options
+                  Discover Your Legal Options
                 </p>
                 <p className="mt-1 text-slate-400">
                   Your inquiry helps us understand the type of legal help you are looking for.
@@ -554,7 +554,7 @@ export default function LeadCaptureForm({
 
               <div>
                 <p className="font-bold text-white">
-                  Share only what is necessary
+                  Your Privacy Matters
                 </p>
                 <p className="mt-1 text-slate-400">
                   Do not include confidential or highly sensitive information.
@@ -563,16 +563,16 @@ export default function LeadCaptureForm({
 
               <div>
                 <p className="font-bold text-white">
-                  Simple and direct
+                  You Decide Who to Contact
                 </p>
                 <p className="mt-1 text-slate-400">
-                  Share the basics so the right legal category can be identified.
+                  Explore relevant practice areas and choose which participating firms you wish to contact.
                 </p>
               </div>
             </div>
           </div>
 
-          <div className="p-7 sm:p-9">
+          <div className="bg-white p-6 text-[#0F2A43] sm:p-10">
             {successMessage && (
               <Alert className="mb-6 border-green-300 bg-green-50 text-green-800">
                 <CheckCircle2 className="h-4 w-4" />
@@ -601,7 +601,7 @@ export default function LeadCaptureForm({
               <div className="space-y-2">
                 <Label
                   htmlFor="homepage-legal-issue"
-                  className="text-base font-bold text-white"
+                  className="text-base font-bold text-[#0F2A43]"
                 >
                   What&apos;s your legal issue? *
                 </Label>
@@ -618,7 +618,7 @@ export default function LeadCaptureForm({
                   placeholder="e.g. car accident, divorce, DWI, immigration, business dispute..."
                   rows={5}
                   maxLength={1000}
-                  className="border-white/15 bg-white/10 text-white placeholder:text-slate-400 focus-visible:ring-[#D4A62A]"
+                  className="rounded-xl border-slate-300 bg-slate-50 text-slate-900 placeholder:text-slate-500 focus-visible:ring-[#D4A62A]"
                   disabled={loading}
                   required
                 />
@@ -628,9 +628,9 @@ export default function LeadCaptureForm({
                 </p>
               </div>
 
-              <div className="space-y-3 rounded-xl border border-[#D4A62A]/40 bg-white/5 p-4 text-white">
+              <div className="space-y-3 rounded-xl border border-teal-200 bg-teal-50 p-5 text-[#0F2A43]">
                 <h3 className="font-bold">Explore your legal options</h3>
-                <p className="text-sm text-slate-300">Choose the type of help you need. Suggestions are a starting point for exploration, not legal advice. You can change the practice area or leave it unspecified.</p>
+                <p className="text-sm text-slate-700">Choose the type of help you need. Suggestions are a starting point for exploration, not legal advice. You can change the practice area or leave it unspecified.</p>
                 {suggestedAreas.length > 0 && (
                   <div className="flex flex-wrap gap-2">
                     {suggestedAreas.map(slug => {
@@ -640,17 +640,17 @@ export default function LeadCaptureForm({
                           onClick={() => setChosenArea(slug)}
                           className={chosenArea === slug
                             ? "rounded-full border border-[#D4A62A] bg-[#D4A62A] px-3 py-2 text-sm font-semibold text-[#061A2C]"
-                            : "rounded-full border border-white/30 px-3 py-2 text-sm font-semibold text-white hover:bg-white/10"}>
+                            : "rounded-full border border-teal-300 bg-white px-3 py-2 text-sm font-semibold text-[#0F2A43] hover:bg-teal-100"}>
                           {area.title}
                         </button>
                       ) : null;
                     })}
                   </div>
                 )}
-                <Label htmlFor="homepage-practice-area" className="text-sm font-semibold text-white">Practice area for your request (optional)</Label>
+                <Label htmlFor="homepage-practice-area" className="text-sm font-semibold text-[#0F2A43]">Practice area for your request (optional)</Label>
                 <select id="homepage-practice-area" value={chosenArea} disabled={loading}
                   onChange={event => setChosenArea(event.target.value)}
-                  className="w-full rounded-md border border-white/20 bg-[#0F2A43] px-3 py-3 text-sm text-white">
+                  className="w-full rounded-lg border border-slate-300 bg-white px-3 py-3 text-sm text-[#0F2A43]">
                   <option value="">Not sure — send to EPBL only</option>
                   {[...categories].sort((a, b) => a.title.localeCompare(b.title)).map(area => (
                     <option key={area.slug} value={area.slug}>{area.title}</option>
@@ -658,12 +658,12 @@ export default function LeadCaptureForm({
                 </select>
                 {chosenPracticeArea && onBrowsePracticeArea && (
                   <button type="button" disabled={loading} onClick={() => onBrowsePracticeArea(chosenArea)}
-                    className="rounded-lg border border-[#D4A62A] px-4 py-2 text-sm font-bold text-[#F5CD65] hover:bg-white/10">
+                    className="rounded-lg border border-[#D4A62A] px-4 py-2 text-sm font-bold text-teal-800 hover:bg-teal-100">
                     Browse {chosenPracticeArea.title} firms
                   </button>
                 )}
-                <p className="text-xs text-slate-300">You can compare firms without entering contact information. Participating firms for a consultation may practice in the broader legal category; review and choose the firms you want to contact.</p>
-                <a href="/guides#consultation-preparation" target="_blank" rel="noopener noreferrer" className="text-sm font-semibold text-[#F5CD65] underline">Prepare for a consultation</a>
+                <p className="text-xs text-slate-600">You can compare firms without entering contact information. Participating firms for a consultation may practice in the broader legal category; review and choose the firms you want to contact.</p>
+                <a href="/guides#consultation-preparation" target="_blank" rel="noopener noreferrer" className="text-sm font-semibold text-teal-800 underline">Prepare for a consultation</a>
               </div>
 
               <div className="grid gap-3 md:grid-cols-2">
@@ -676,7 +676,7 @@ export default function LeadCaptureForm({
                     )
                   }
                   placeholder="Where did this happen? (Optional)"
-                  className="border-white/15 bg-white/10 text-white placeholder:text-slate-400"
+                  className="rounded-lg border-slate-300 bg-slate-50 text-slate-900 placeholder:text-slate-500"
                   disabled={loading}
                 />
                 <Input
@@ -688,13 +688,13 @@ export default function LeadCaptureForm({
                     )
                   }
                   placeholder="When did this happen? (Optional)"
-                  className="border-white/15 bg-white/10 text-white placeholder:text-slate-400"
+                  className="rounded-lg border-slate-300 bg-slate-50 text-slate-900 placeholder:text-slate-500"
                   disabled={loading}
                 />
               </div>
 
               <div>
-                <p className="mb-3 font-bold text-white">
+                <p className="mb-3 font-bold text-[#0F2A43]">
                   Your Contact Information
                 </p>
 
@@ -712,7 +712,7 @@ export default function LeadCaptureForm({
                       }
                       placeholder="Full Name"
                       autoComplete="name"
-                      className="border-white/15 bg-white/10 pl-10 text-white placeholder:text-slate-400"
+                      className="h-12 rounded-lg border-slate-300 bg-slate-50 pl-10 text-slate-900 placeholder:text-slate-500"
                       disabled={loading}
                       required
                     />
@@ -732,7 +732,7 @@ export default function LeadCaptureForm({
                       }
                       placeholder="Email Address"
                       autoComplete="email"
-                      className="border-white/15 bg-white/10 pl-10 text-white placeholder:text-slate-400"
+                      className="h-12 rounded-lg border-slate-300 bg-slate-50 pl-10 text-slate-900 placeholder:text-slate-500"
                       disabled={loading}
                       required
                     />
@@ -756,7 +756,7 @@ export default function LeadCaptureForm({
                           : 'Phone Number'
                       }
                       autoComplete="tel"
-                      className="border-white/15 bg-white/10 pl-10 text-white placeholder:text-slate-400"
+                      className="h-12 rounded-lg border-slate-300 bg-slate-50 pl-10 text-slate-900 placeholder:text-slate-500"
                       disabled={loading}
                       required={!phoneOptional}
                     />
@@ -765,14 +765,14 @@ export default function LeadCaptureForm({
               </div>
 
               {recipientSelection}
-              <p className="text-xs leading-5 text-slate-400">
+              <p className="text-xs leading-5 text-slate-600">
                 El Paso&apos;s Best Lawyers receives your request. Your information is only forwarded to firms you authorize. Submission does not establish an attorney-client relationship or guarantee representation. Do not include confidential or highly sensitive information. See our <a href="/privacy" className="font-semibold underline">Privacy Policy</a>.
               </p>
 
               <Button
                 type="submit"
                 disabled={loading}
-                className="h-12 w-full bg-[#D4A62A] text-base font-black text-[#061A2C] hover:bg-[#E3B53A]"
+                className="h-14 w-full rounded-xl bg-[#0F2A43] text-base font-bold text-white shadow-md hover:bg-[#176B78]"
               >
                 {loading ? (
                   <>
@@ -782,7 +782,7 @@ export default function LeadCaptureForm({
                 ) : (
                   <>
                     <Send className="mr-2 h-5 w-5" />
-                    Send My Info
+                    Submit My Legal Inquiry
                   </>
                 )}
               </Button>

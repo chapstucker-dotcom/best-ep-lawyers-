@@ -1,3 +1,4 @@
+import { FirmApproachEditor } from "@/components/dashboard/FirmApproachEditor";
 import { useEffect, useMemo, useState } from "react";
 
 import { useAuth } from "@/contexts/AuthContext";
@@ -1042,7 +1043,15 @@ export const ProfileEditor = () => {
             />
           </section>
 
-          {/* Current plan limits */}
+          {user && firmId && (
+            <FirmApproachEditor
+              key={user.id + ":" + firmId}
+              firmId={firmId}
+              userId={user.id}
+            />
+          )}
+
+{/* Current plan limits */}
           <section className="rounded-xl border border-[#0F2A43]/10 bg-[#0F2A43] p-5 text-white">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               <div>

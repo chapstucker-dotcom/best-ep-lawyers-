@@ -1,3 +1,5 @@
+import { Crown as PremiumCrown, Award as PremiumAward } from "lucide-react";
+import PublishedFirmApproach from "@/components/PublishedFirmApproach";
 import { getMarketByKey as resolveAttributionMarket } from "@/data/platformModel";
 import { useEffect, useMemo, useState } from "react";
 import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
@@ -18,7 +20,6 @@ import {
   Linkedin,
   Facebook,
   Instagram,
-  Crown,
   Globe,
   Mail,
   MapPin,
@@ -789,15 +790,15 @@ export default function FirmProfilePage() {
     <main className="min-h-screen bg-[#F8FAFC] pb-24">
       <PublicProfileNavigation />
 
-      <div className="mx-auto max-w-7xl overflow-hidden bg-white shadow-sm">
+      <div className="mx-auto max-w-[1440px] overflow-hidden bg-white shadow-sm">
 
-        <section className="bg-gradient-to-r from-[#0F2A43] via-[#176B78] to-[#1FA8A1] px-6 py-8 text-white sm:px-8">
+        <section className="relative overflow-hidden bg-gradient-to-br from-[#071D2F] via-[#0F2A43] to-[#176B78] px-6 py-12 text-white sm:px-12 sm:py-16">
           <div className="flex flex-col gap-6 lg:flex-row lg:items-center">
             {firmLogo ? (
               <img
                 src={firmLogo}
                 alt={`${publicFirm.name} logo`}
-                className="h-28 w-48 shrink-0 rounded-2xl border-4 border-white bg-white p-2 object-contain shadow-lg"
+                className="h-36 w-56 max-w-full shrink-0 rounded-2xl border border-white/30 bg-white p-5 object-contain shadow-xl sm:h-44 sm:w-64"
               />
             ) : (
               <div className="flex h-28 w-28 shrink-0 items-center justify-center rounded-2xl border-4 border-white/80 bg-white/10 shadow-lg">
@@ -808,15 +809,23 @@ export default function FirmProfilePage() {
             <div className="min-w-0 flex-1">
               <div className="mb-3 flex flex-wrap gap-2">
                 {showGoldAdvertisingBadge && (
-                  <Badge className="bg-[#F5B800] text-[#0F2A43]">
-                    <Crown className="h-5 w-5 fill-current" aria-label="Gold advertising placement" />
-                  </Badge>
+                  <span
+                    role="img"
+                    aria-label="Premium advertising or promotional placement"
+                    className="inline-flex h-11 w-14 items-center justify-center rounded-lg border border-[#B88A2D] bg-gradient-to-br from-[#FFF0B3] via-[#D4A62A] to-[#B88720] text-[#654710] shadow-lg"
+                  >
+                    <PremiumCrown className="h-7 w-7 fill-current" aria-hidden="true" />
+                  </span>
                 )}
 
                 {showSilverAdvertisingBadge && (
-                  <Badge className="bg-gradient-to-r from-slate-300 via-slate-100 to-slate-300 text-slate-900">
-                    <Award className="h-5 w-5 fill-current" aria-label="Silver advertising placement" />
-                  </Badge>
+                  <span
+                    role="img"
+                    aria-label="Featured advertising or promotional placement"
+                    className="inline-flex h-10 w-12 items-center justify-center rounded-lg border border-slate-400 bg-gradient-to-br from-white via-slate-200 to-slate-400 text-slate-700 shadow-md"
+                  >
+                    <PremiumAward className="h-6 w-6" aria-hidden="true" />
+                  </span>
                 )}
 
                 {purchasedPlacement && (
@@ -834,9 +843,9 @@ export default function FirmProfilePage() {
                 )}
               </div>
 
-              <h2 className="text-3xl font-bold leading-tight sm:text-4xl">
+              <h1 className="font-serif text-4xl font-semibold leading-tight sm:text-5xl">
                 {publicFirm.name}
-              </h2>
+              </h1>
 
               {averageRating && (
                 <div className="mt-3 flex flex-wrap items-center gap-2">
@@ -892,6 +901,27 @@ export default function FirmProfilePage() {
           </div>
         </section>
 
+                <nav aria-label="Firm profile sections" className="flex flex-wrap gap-2 border-b bg-slate-50 px-6 py-4 sm:px-10">
+          {[
+            { id: "firm-overview", label: "Overview" },
+            { id: "their-approach", label: "Their Approach" },
+            { id: "firm-practice-areas", label: "Practice Areas" },
+            { id: "firm-legal-team", label: "Legal Team" },
+            ...(canRequestConsultation
+              ? [{ id: `consultation-form-${publicFirm.id}`, label: "Consultation" }]
+              : []),
+          ].map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => document.getElementById(item.id)?.scrollIntoView({ behavior: "smooth", block: "start" })}
+              className="rounded-lg px-4 py-3 text-sm font-semibold text-[#0F2A43] transition hover:bg-white hover:text-teal-700"
+            >
+              {item.label}
+            </button>
+          ))}
+        </nav>
+
         <div className="flex flex-wrap items-center gap-3 border-b bg-white px-6 py-3 sm:px-8">
           <Button type="button" variant="outline" onClick={() => void shareProfile()}>
             <Share2 className="mr-2 h-4 w-4" />
@@ -927,7 +957,7 @@ export default function FirmProfilePage() {
           </div>
         )}
 
-        <div className="space-y-8 px-6 py-7 sm:px-8">
+        <div className="space-y-10 px-6 py-9 sm:px-10">
           <section className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {publicFirm.phone && (
               <Button
@@ -1057,10 +1087,10 @@ export default function FirmProfilePage() {
             </section>
           )}
 
-          <section className="grid gap-6 lg:grid-cols-[1.6fr_0.8fr]">
+          <section id="firm-overview" className="scroll-mt-24 grid gap-6 lg:grid-cols-[1.7fr_0.8fr]">
             <div className="rounded-2xl border bg-white p-6 shadow-sm">
               <h3 className="mb-4 text-2xl font-bold text-[#0F2A43]">
-                About the Firm
+                Meet the Firm
               </h3>
 
               {firmDescription ? (
@@ -1139,7 +1169,67 @@ export default function FirmProfilePage() {
             </aside>
           </section>
 
-          <section className="rounded-2xl border bg-white p-6 shadow-sm">
+                    <PublishedFirmApproach
+            key={String(trackingFirmId)}
+            firmId={String(trackingFirmId)}
+          >
+<section id="their-approach" className="scroll-mt-24 rounded-3xl border border-slate-200 bg-[#F5F7FA] p-7 sm:p-10">
+            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-teal-700">
+              Finding the Right Fit
+            </p>
+
+            <h2 className="font-serif text-3xl font-semibold text-[#0F2A43] sm:text-4xl">
+              Their Approach
+            </h2>
+
+            <p className="mt-4 max-w-3xl leading-7 text-slate-600">
+              Understanding how a law firm works can help you make
+              a more informed decision. Use your initial conversation
+              to learn about the firm's approach to the following areas.
+            </p>
+
+            <div className="mt-8 grid gap-5 sm:grid-cols-2">
+              {[
+                {
+                  icon: MessageSquare,
+                  title: "Communication",
+                  detail: "Ask how the firm communicates case updates and responds to client questions.",
+                },
+                {
+                  icon: Users,
+                  title: "Client Experience",
+                  detail: "Discuss who will handle your matter and what to expect throughout the legal process.",
+                },
+                {
+                  icon: Scale,
+                  title: "Legal Strategy",
+                  detail: "Learn how the firm evaluates your circumstances, explains options and develops a legal strategy.",
+                },
+                {
+                  icon: CalendarDays,
+                  title: "Consultations & Fees",
+                  detail: "Ask about consultation availability, fee arrangements and anticipated next steps.",
+                },
+              ].map(({ icon: Icon, title, detail }) => (
+                <article key={title} className="rounded-2xl border border-slate-200 bg-white p-6">
+                  <Icon className="mb-4 h-7 w-7 text-teal-700" aria-hidden="true" />
+                  <h3 className="font-serif text-xl font-semibold text-[#0F2A43]">
+                    {title}
+                  </h3>
+                  <p className="mt-3 text-sm leading-7 text-slate-600">
+                    {detail}
+                  </p>
+                </article>
+              ))}
+            </div>
+
+            <p className="mt-6 text-xs leading-6 text-slate-500">
+              These are suggested consultation topics, not representations
+              or guarantees about this firm's services.
+            </p>
+          </section>
+          </PublishedFirmApproach>
+<section id="firm-practice-areas" className="scroll-mt-24 rounded-2xl border bg-white p-7 shadow-sm">
             <h3 className="mb-4 text-2xl font-bold text-[#0F2A43]">
               Practice Areas
             </h3>
@@ -1173,10 +1263,10 @@ export default function FirmProfilePage() {
               </Link>
             </p>
           )}
-          <section>
+          <section id="firm-legal-team" className="scroll-mt-24">
             <h3 className="mb-5 flex items-center gap-2 text-2xl font-bold text-[#0F2A43]">
               <UserRound className="h-6 w-6" />
-              Attorneys ({attorneys.length})
+              Meet the Legal Team ({attorneys.length})
             </h3>
 
             {loadingAttorneys ? (
@@ -1192,14 +1282,14 @@ export default function FirmProfilePage() {
                 {attorneys.map((attorney) => (
                   <article
                     key={attorney.id}
-                    className="h-full rounded-2xl border bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-[#1FA8A1]/50 hover:shadow-md"
+                    className="h-full overflow-hidden rounded-2xl border border-slate-200 bg-white p-7 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-[#D4A62A]/50 hover:shadow-xl"
                   >
                     <div className="flex flex-col gap-5 sm:flex-row">
                       {attorney.photo_url ? (
                         <img
                           src={attorney.photo_url}
                           alt={attorney.name}
-                          className={id === "julie-aaron-law" ? "h-72 w-48 max-w-full shrink-0 self-center rounded-2xl object-cover object-top shadow-md sm:self-start" : "h-36 w-28 shrink-0 rounded-2xl object-cover object-top"}
+                          className={id === "julie-aaron-law" ? "h-72 w-48 max-w-full shrink-0 self-center rounded-2xl object-cover object-top shadow-md sm:self-start" : "h-48 w-36 max-w-full shrink-0 rounded-xl object-cover object-top shadow-sm"}
                         />
                       ) : (
                         <div className="flex h-28 w-28 shrink-0 items-center justify-center rounded-2xl bg-gray-100 text-4xl font-bold text-gray-400">

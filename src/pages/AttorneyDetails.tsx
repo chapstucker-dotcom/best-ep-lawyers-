@@ -85,7 +85,7 @@ export default function AttorneyDetails() {
 
       if (attorneyError) {
         console.error(attorneyError);
-        setErrorMessage(attorneyError.message);
+        setErrorMessage('This attorney profile is currently unavailable. Please try again later.');
         setLoading(false);
         return;
       }
@@ -158,7 +158,7 @@ export default function AttorneyDetails() {
 
   if (loading) {
     return (
-      <main className="min-h-screen bg-gray-50">
+      <main className="min-h-screen bg-[#F5F7FA]">
         <PublicProfileNavigation />
         <div className="mx-auto max-w-6xl px-4 py-16 text-center">
           Loading attorney profile...
@@ -169,10 +169,10 @@ export default function AttorneyDetails() {
 
   if (!attorney || errorMessage) {
     return (
-      <main className="min-h-screen bg-gray-50">
+      <main className="min-h-screen bg-[#F5F7FA]">
         <PublicProfileNavigation />
         <div className="mx-auto max-w-3xl px-4 py-16">
-          <Card>
+          <Card className="overflow-hidden rounded-2xl border-slate-200 shadow-sm">
             <CardContent className="p-8 text-center">
               <h1 className="mb-3 text-2xl font-bold">
                 Attorney Profile Unavailable
@@ -193,53 +193,52 @@ export default function AttorneyDetails() {
   }
 
   return (
-    <main className="min-h-screen bg-gray-50">
+    <main className="min-h-screen bg-[#F5F7FA]">
       <PublicProfileNavigation firmId={firm?.id ?? attorney.firm_id} />
 
-      <div className="mx-auto max-w-6xl px-4 py-10">
-        <section className="mb-8 overflow-hidden rounded-xl border bg-white shadow-sm">
-          <div className="bg-gradient-to-r from-[#0F2A43] to-[#1FA8A1] px-6 py-10">
-            <div className="flex flex-col gap-6 sm:flex-row sm:items-center">
+      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
+        <section className="mb-10 overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-lg">
+          <div className="bg-gradient-to-br from-[#071D2F] via-[#0F2A43] to-[#176B78] px-7 py-12 sm:px-12 sm:py-16">
+            <div className="flex flex-col gap-8 sm:flex-row sm:items-center lg:gap-12">
               {attorney.photo_url ? (
                 <img
                   src={attorney.photo_url}
                   alt={attorney.name}
-                  className="h-36 w-36 rounded-full border-4 border-white object-cover shadow-lg"
+                  className="h-56 w-44 max-w-full shrink-0 rounded-2xl border-4 border-white/80 object-cover object-top shadow-xl sm:h-72 sm:w-56"
                 />
               ) : (
-                <div className="flex h-36 w-36 items-center justify-center rounded-full border-4 border-white bg-gray-100 text-5xl font-bold text-gray-500">
+                <div className="flex h-56 w-44 max-w-full shrink-0 items-center justify-center rounded-2xl border border-white/30 bg-white/10 font-serif text-6xl text-white sm:h-72 sm:w-56">
                   {attorney.name.charAt(0).toUpperCase()}
                 </div>
               )}
 
               <div className="text-white">
-                <h1 className="text-3xl font-bold sm:text-4xl">
+                <p className="mb-4 text-xs font-semibold uppercase tracking-[0.25em] text-[#F3D68C]">
+                  Meet the Attorney
+                </p>
+<h1 className="font-serif text-4xl font-semibold leading-tight sm:text-5xl lg:text-6xl">
                   {attorney.name}
                 </h1>
 
                 {attorney.title && (
-                  <p className="mt-2 text-lg text-white/90">
+                  <p className="mt-4 text-xl font-medium text-[#F3D68C]">
                     {attorney.title}
                   </p>
                 )}
 
                 {firm?.name && (
-                  <p className="mt-3 flex items-center gap-2">
+                  <p className="mt-5 flex items-center gap-3 text-slate-200">
                     <Building2 className="h-4 w-4" />
                     {firm.name}
                   </p>
                 )}
 
-                {(firm?.plan_key || firm?.plan) && (
-                  <Badge className="mt-4 bg-[#F5B800] text-[#0F2A43]">
-                    {firm.plan_key || firm.plan}
-                  </Badge>
-                )}
+
               </div>
             </div>
           </div>
 
-          <div className="grid gap-3 p-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-4 border-t border-slate-200 p-7 sm:grid-cols-2 lg:grid-cols-4">
             {attorney.phone && (
               <Button
                 onClick={() =>
@@ -300,17 +299,17 @@ export default function AttorneyDetails() {
           </div>
         </section>
 
-        <div className="grid gap-8 lg:grid-cols-3">
+        <div className="grid items-start gap-8 lg:grid-cols-3">
           <div className="space-y-8 lg:col-span-2">
-            <Card>
+            <Card className="overflow-hidden rounded-2xl border-slate-200 shadow-sm">
               <CardHeader>
-                <CardTitle>
+                <CardTitle className="font-serif text-2xl font-semibold text-[#0F2A43]">
                   About {attorney.name}
                 </CardTitle>
               </CardHeader>
 
               <CardContent>
-                <p className="whitespace-pre-line leading-7 text-gray-700">
+                <p className="whitespace-pre-line text-base leading-8 text-slate-700">
                   {attorney.bio ||
                     'A professional biography has not yet been added.'}
                 </p>
@@ -318,9 +317,9 @@ export default function AttorneyDetails() {
             </Card>
 
             {!!attorney.specialties?.length && (
-              <Card>
+              <Card className="overflow-hidden rounded-2xl border-slate-200 shadow-sm">
                 <CardHeader>
-                  <CardTitle>Practice Areas</CardTitle>
+                  <CardTitle className="font-serif text-2xl font-semibold text-[#0F2A43]">Practice Areas</CardTitle>
                 </CardHeader>
 
                 <CardContent className="flex flex-wrap gap-2">
@@ -339,9 +338,9 @@ export default function AttorneyDetails() {
             )}
 
             {!!attorney.education?.length && (
-              <Card>
+              <Card className="overflow-hidden rounded-2xl border-slate-200 shadow-sm">
                 <CardHeader>
-                  <CardTitle className="flex items-center gap-2">
+                  <CardTitle className="flex items-center gap-3 font-serif text-2xl font-semibold text-[#0F2A43]">
                     <GraduationCap className="h-5 w-5" />
                     Education
                   </CardTitle>
@@ -365,9 +364,9 @@ export default function AttorneyDetails() {
             )}
 
             {!!attorney.bar_admissions?.length && (
-              <Card>
+              <Card className="overflow-hidden rounded-2xl border-slate-200 shadow-sm">
                 <CardHeader>
-                  <CardTitle className="flex items-center gap-2">
+                  <CardTitle className="flex items-center gap-3 font-serif text-2xl font-semibold text-[#0F2A43]">
                     <Scale className="h-5 w-5" />
                     Bar Admissions
                   </CardTitle>
@@ -392,9 +391,9 @@ export default function AttorneyDetails() {
           </div>
 
           <aside>
-            <Card>
+            <Card className="overflow-hidden rounded-2xl border-slate-200 shadow-sm">
               <CardHeader>
-                <CardTitle>Firm Information</CardTitle>
+                <CardTitle className="font-serif text-2xl font-semibold text-[#0F2A43]">Firm Information</CardTitle>
               </CardHeader>
 
               <CardContent className="space-y-4">
@@ -402,7 +401,7 @@ export default function AttorneyDetails() {
                   <img
                     src={firm.logo_url}
                     alt={`${firm.name} logo`}
-                    className="h-20 object-contain"
+                    className="h-28 w-full rounded-xl border border-slate-100 bg-white p-3 object-contain"
                   />
                 )}
 
@@ -410,6 +409,16 @@ export default function AttorneyDetails() {
                   <p className="font-semibold">
                     {firm.name}
                   </p>
+                )}
+                {firm?.id && (
+                  <Button
+                    type="button"
+                    className="w-full bg-[#0F2A43] font-semibold text-white hover:bg-[#176B78]"
+                    onClick={() => navigate(`/firm/${firm.id}`)}
+                  >
+                    <Building2 className="mr-2 h-4 w-4" />
+                    Explore the Law Firm
+                  </Button>
                 )}
 
                 {fullAddress && (
@@ -422,7 +431,7 @@ export default function AttorneyDetails() {
                 {firm?.phone && (
                   <a
                     href={`tel:${firm.phone}`}
-                    className="flex items-center gap-2 text-blue-600"
+                    className="flex items-center gap-2 font-medium text-teal-700 hover:underline"
                   >
                     <Phone className="h-4 w-4" />
                     {firm.phone}
@@ -432,7 +441,7 @@ export default function AttorneyDetails() {
                 {firm?.email && (
                   <a
                     href={`mailto:${firm.email}`}
-                    className="flex items-center gap-2 text-blue-600"
+                    className="flex items-center gap-2 font-medium text-teal-700 hover:underline"
                   >
                     <Mail className="h-4 w-4" />
                     {firm.email}

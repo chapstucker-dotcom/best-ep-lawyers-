@@ -37,6 +37,7 @@ import {
 import { useSeo } from "../hooks/use-seo";
 import { AccountSecurity } from "@/components/dashboard/AccountSecurity";
 import { FirmInquiries } from "@/components/dashboard/FirmInquiries";
+import { MediaCommunity } from "@/components/dashboard/MediaCommunity";
 import {
   supabase,
   isSupabaseConfigured,
@@ -707,7 +708,13 @@ export default function Dashboard() {
           <Subscription />
         )}
 
-        {activeTab === "security" && (
+        {activeTab === "media-community" && (
+          user && firmId && !isLoadingFirm && !firmLoadError
+            ? <MediaCommunity key={user.id + ":" + firmId} firmId={firmId} />
+            : <div className="rounded-lg border bg-white p-6">A connected firm profile is required to access media and community opportunities.</div>
+        )}
+
+{activeTab === "security" && (
           <AccountSecurity />
         )}
       </div>
