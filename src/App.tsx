@@ -519,6 +519,12 @@ export default function App() {
               >
                 (915) 265-9680
               </a>
+              <a
+                href="mailto:support@elpasosbestlawyers.com"
+                className="basis-full break-all font-medium text-[#D4A62A] hover:underline"
+              >
+                support@elpasosbestlawyers.com
+              </a>
             </div>
           </div>
         </footer>
