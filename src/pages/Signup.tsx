@@ -8,7 +8,6 @@ import {
   ArrowRight,
   CheckCircle2,
   CheckCircle,
-  Scale,
   ShieldCheck,
 } from "lucide-react";
 
@@ -647,7 +646,7 @@ export default function Signup() {
               Almost Finished
             </p>
 
-            <h1 className="mt-2 text-3xl font-extrabold text-[#06224A]">
+            <h1 className="mt-2 text-3xl font-extrabold text-[#0F2A43]">
               Check your email
             </h1>
 
@@ -656,7 +655,7 @@ export default function Signup() {
               link to:
             </p>
 
-            <p className="mt-2 font-bold text-[#06224A]">
+            <p className="mt-2 font-bold text-[#0F2A43]">
               {confirmationEmail}
             </p>
 
@@ -696,7 +695,7 @@ export default function Signup() {
             )}&practiceArea=${encodeURIComponent(
               formData.practiceArea
             )}`}
-            className="mt-7 flex h-12 w-full items-center justify-center rounded-xl bg-[#D4A62A] font-extrabold text-[#06224A] hover:bg-[#E3B53A]"
+            className="mt-7 flex h-12 w-full items-center justify-center rounded-xl bg-[#D4A62A] font-extrabold text-[#0F2A43] hover:bg-[#E3B53A]"
           >
             Go to Sign In
             <ArrowRight className="ml-2 h-4 w-4" />
@@ -713,15 +712,19 @@ export default function Signup() {
   }
 
   return (
-    <main className="min-h-screen bg-slate-50 lg:grid lg:grid-cols-[0.9fr_1.1fr]">
-      <section className="hidden bg-[#06224A] px-10 py-12 text-white lg:flex lg:flex-col lg:justify-between">
+    <main className="min-h-screen bg-[#F5F7FA] lg:grid lg:grid-cols-[0.9fr_1.1fr]">
+      <section className="hidden bg-gradient-to-br from-[#09162C] via-[#10294D] to-[#0F2A43] !px-8 !py-10 text-white lg:flex lg:flex-col lg:justify-between xl:!px-14">
         <Link
           to="/"
           className="flex items-center gap-3 text-xl font-bold"
         >
-          <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#D4A62A] text-[#06224A]">
-            <Scale className="h-6 w-6" />
-          </span>
+          <img
+            src="/logo.png"
+            alt="El Paso's Best Lawyers emblem"
+            width={48}
+            height={48}
+            className="h-12 w-12 shrink-0 rounded-full object-contain"
+          />
 
           El Paso&apos;s Best Lawyers
         </Link>
@@ -732,9 +735,9 @@ export default function Signup() {
           </p>
 
           <h1 className="mt-4 text-5xl font-extrabold leading-tight">
-            Put your firm in front of
-            people searching for legal
-            help in El Paso.
+            More Than a Listing.
+            Your Firm. Your Expertise.
+            Your Story.
           </h1>
 
           <p className="mt-6 text-lg leading-8 text-white/70">
@@ -748,8 +751,8 @@ export default function Signup() {
           <div className="mt-8 space-y-4 text-sm text-white/85">
             {[
               "Professional public firm profile",
-              "Attorney profile management",
-              "Lead capture and engagement tools",
+              "Attorney profiles on eligible memberships",
+              "Consultation tools on eligible memberships",
               "Premium category placement options",
             ].map((item) => (
               <div
@@ -775,29 +778,33 @@ export default function Signup() {
         <div className="w-full max-w-xl">
           <Link
             to="/"
-            className="mb-8 flex items-center gap-3 text-lg font-bold text-[#06224A] lg:hidden"
+            className="mb-8 flex items-center gap-3 text-lg font-bold text-[#0F2A43] lg:hidden"
           >
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#D4A62A]">
-              <Scale className="h-5 w-5" />
-            </span>
+            <img
+            src="/logo.png"
+            alt="El Paso's Best Lawyers emblem"
+            width={48}
+            height={48}
+            className="h-12 w-12 shrink-0 rounded-full object-contain"
+          />
 
             El Paso&apos;s Best Lawyers
           </Link>
 
-          <div className="rounded-3xl border border-slate-200 bg-white p-7 shadow-xl sm:p-9">
+          <div className="rounded-3xl border border-slate-200 bg-white p-5 shadow-xl sm:p-9">
             <div className="mb-7">
               <p className="text-sm font-bold uppercase tracking-[0.18em] text-[#B88900]">
                 Create Firm Account
               </p>
 
-              <h2 className="mt-2 text-3xl font-extrabold text-[#06224A]">
+              <h2 className="mt-2 text-3xl font-extrabold text-[#0F2A43]">
                 Start your law firm
                 profile
               </h2>
 
               <p className="mt-3 leading-7 text-slate-600">
                 Selected plan:{" "}
-                <span className="font-bold text-[#06224A]">
+                <span className="font-bold text-[#0F2A43]">
                   {selectedPlan.name}
                 </span>
 
@@ -1096,7 +1103,7 @@ export default function Signup() {
 
               <Button
                 type="submit"
-                className="h-12 w-full rounded-xl bg-[#D4A62A] font-extrabold text-[#06224A] hover:bg-[#E3B53A]"
+                className="h-12 w-full rounded-xl bg-[#D4A62A] font-extrabold text-[#0F2A43] hover:bg-[#E3B53A]"
                 disabled={
                   loading ||
                   !isConfigured ||
@@ -1133,11 +1140,28 @@ export default function Signup() {
                 )}&practiceArea=${encodeURIComponent(
                   formData.practiceArea
                 )}`}
-                className="font-bold text-[#0F5E7A] hover:underline"
+                className="font-bold text-[#0F766E] hover:underline"
               >
                 Sign in
               </Link>
             </p>
+
+          <div className="mt-6 border-t border-slate-200 pt-5 text-center text-xs leading-6 text-slate-600">
+            <p>Need assistance with your account?</p>
+            <a
+              href="tel:+19152659680"
+              className="block font-semibold text-[#0F766E] hover:underline"
+            >
+              (915) 265-9680
+            </a>
+            <a
+              href="mailto:support@elpasosbestlawyers.com"
+              className="block break-all font-semibold text-[#0F766E] hover:underline"
+            >
+              support@elpasosbestlawyers.com
+            </a>
+          </div>
+
           </div>
         </div>
       </section>

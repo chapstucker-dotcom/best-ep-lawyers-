@@ -36,7 +36,6 @@ import {
 } from "@/components/ui/alert";
 
 import {
-  Scale,
   AlertTriangle,
   CheckCircle2,
 } from "lucide-react";
@@ -639,14 +638,30 @@ if (pendingRequestedPlan !== "free") {
     finalizingFirm;
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 to-indigo-100 p-4">
-      <Card className="w-full max-w-md">
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-[#09162C] via-[#10294D] to-[#0F2A43] px-4 py-12">
+      <Card className="w-full max-w-md rounded-3xl border border-[#D4A62A]/30 bg-white shadow-2xl">
         <CardHeader className="space-y-1 text-center">
-          <div className="flex justify-center mb-4">
-            <Scale className="h-12 w-12 text-blue-600" />
-          </div>
 
-          <CardTitle className="text-2xl font-bold">
+          <Link
+            to="/"
+            className="mb-4 flex flex-col items-center gap-3"
+          >
+            <img
+              src="/logo.png"
+              alt="El Paso's Best Lawyers emblem"
+              width={76}
+              height={76}
+              className="h-[76px] w-[76px] rounded-full object-contain"
+            />
+            <span className="font-serif text-xl font-bold text-[#0F2A43]">
+              El Paso&apos;s Best Lawyers
+            </span>
+            <span className="text-xs font-medium leading-5 text-[#0F766E]">
+              Connecting People. Strengthening Community.
+            </span>
+          </Link>
+
+          <CardTitle className="text-2xl font-extrabold text-[#0F2A43]">
             Welcome Back
           </CardTitle>
 
@@ -710,7 +725,7 @@ if (pendingRequestedPlan !== "free") {
               <div className="mb-4">
                 <Button
                   type="button"
-                  className="w-full"
+                  className="h-12 w-full rounded-xl bg-[#D4A62A] font-bold text-[#09162C] hover:bg-[#E3B53A]"
                   onClick={
                     handleGoogle
                   }
@@ -789,7 +804,7 @@ if (pendingRequestedPlan !== "free") {
 
             <Button
               type="submit"
-              className="w-full"
+              className="h-12 w-full rounded-xl bg-[#D4A62A] font-bold text-[#09162C] hover:bg-[#E3B53A]"
               disabled={
                 busy ||
                 !isConfigured
@@ -806,7 +821,7 @@ if (pendingRequestedPlan !== "free") {
           <div className="mt-4 text-center space-y-2">
             <Link
               to="/reset-password"
-              className="text-sm text-blue-600 hover:underline"
+              className="text-sm font-semibold text-[#0F766E] hover:underline"
             >
               Forgot password?
             </Link>
@@ -817,11 +832,27 @@ if (pendingRequestedPlan !== "free") {
 
               <Link
                 to={signupUrl}
-                className="text-blue-600 hover:underline"
+                className="font-semibold text-[#0F766E] hover:underline"
               >
                 Sign up
               </Link>
             </p>
+          </div>
+
+          <div className="mt-6 border-t border-slate-200 pt-5 text-center text-xs leading-6 text-slate-600">
+            <p>Need assistance with your account?</p>
+            <a
+              href="tel:+19152659680"
+              className="block font-semibold text-[#0F766E] hover:underline"
+            >
+              (915) 265-9680
+            </a>
+            <a
+              href="mailto:support@elpasosbestlawyers.com"
+              className="block break-all font-semibold text-[#0F766E] hover:underline"
+            >
+              support@elpasosbestlawyers.com
+            </a>
           </div>
         </CardContent>
       </Card>
