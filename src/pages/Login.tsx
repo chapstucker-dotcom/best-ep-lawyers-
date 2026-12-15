@@ -1,3 +1,4 @@
+import { pendingFirmEmailMatches } from "@/lib/pendingFirmIdentity";
 import {
   useEffect,
   useMemo,
@@ -211,11 +212,7 @@ export default function Login() {
       }
 
       // Never apply a pending signup to a different authenticated account.
-      if (
-        pending.email?.trim() &&
-        authenticatedEmail &&
-        pending.email.trim().toLowerCase() !== authenticatedEmail.trim().toLowerCase()
-      ) {
+      if (!pendingFirmEmailMatches(pending.email, authenticatedEmail)) {
         setFormError("This pending signup belongs to another email address. Sign in with the email used to register your firm.");
         return false;
       }

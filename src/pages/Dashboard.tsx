@@ -1,3 +1,4 @@
+import { pendingFirmEmailMatches } from "@/lib/pendingFirmIdentity";
 import { Navigate } from "react-router-dom";
 import {
   useEffect,
@@ -260,8 +261,20 @@ function DashboardContent() {
         }
 
         if (!data) {
-          const pending =
-            readPendingFirmProfile();
+          const pending = readPendingFirmProfile();
+
+          if (
+            pending &&
+            !pendingFirmEmailMatches(pending.email, user.email)
+          ) {
+            if (active) {
+              setFirmLoadError(
+                "The pending registration does not match your authenticated email. Please return to signup and use the email associated with your account, or contact EPBL support."
+              );
+              setIsLoadingFirm(false);
+            }
+            return;
+          }
 
           const metadata =
             user.user_metadata ??

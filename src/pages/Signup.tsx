@@ -32,7 +32,7 @@ import {
 
 import { getAllFirms } from "@/services/firmService";
 
-const MIN_PASSWORD_LENGTH = 6;
+const MIN_PASSWORD_LENGTH = 8;
 
 type PendingFirmProfile = {
   firmName: string;
@@ -502,6 +502,13 @@ export default function Signup() {
         return;
       }
 
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email.trim())) {
+        setFormError(
+          "Enter the email address associated with your Google account before continuing with Google."
+        );
+        return;
+      }
+
       setLoading(true);
 
       const available =
@@ -917,6 +924,11 @@ export default function Signup() {
                 </p>
               )}
             </div>
+
+            <p className="mb-3 text-sm leading-6 text-slate-600">
+              Registering with Google? Enter your firm name and Google
+              account email below, then continue with Google.
+            </p>
 
             <Button
               type="button"

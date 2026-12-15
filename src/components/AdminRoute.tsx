@@ -3,70 +3,88 @@ import { Navigate } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
 import { supabase } from "@/lib/supabase";
 
-export const AdminRoute = ({ children }: { children: React.ReactNode }) => {
-  const { user, loading: authLoading } = useAuth();
-  const [isAdmin, setIsAdmin] = useState<boolean | null>(null);
+function AdminAccessLoading() {
+  return (
+    <div className="flex min-h-screen items-center justify-center bg-slate-50">
+      <div role="status" className="text-center">
+        <div className="mx-auto h-10 w-10 animate-spin rounded-full border-4 border-teal-100 border-t-[#1FA8A1]" />
+        <p className="mt-4 text-sm text-slate-600">
+          Verifying administrative access...
+        </p>
+      </div>
+    </div>
+  );
+}
+
+function AdminAccessCheck({
+  userId,
+  children,
+}: {
+  userId: string;
+  children: React.ReactNode;
+}) {
+  const [allowed, setAllowed] = useState<boolean | null>(null);
 
   useEffect(() => {
     let active = true;
 
-    const checkAdminAccess = async () => {
-      if (authLoading) {
-        return;
-      }
+    const verify = async () => {
+      try {
+        const { data, error } = await supabase
+          .from("admin_users")
+          .select("role")
+          .eq("user_id", userId)
+          .maybeSingle();
 
-      if (!user || !supabase) {
-        if (active) {
-          setIsAdmin(false);
+        if (!active) return;
+
+        if (error) {
+          setAllowed(false);
+          return;
         }
-        return;
+
+        setAllowed(data?.role === "super_admin");
+      } catch {
+        if (active) setAllowed(false);
       }
-
-      if (active) {
-        setIsAdmin(null);
-      }
-
-      const { data, error } = await supabase
-        .from("admin_users")
-        .select("role")
-        .eq("user_id", user.id)
-        .maybeSingle();
-
-      if (!active) {
-        return;
-      }
-
-      if (error) {
-        console.error("Unable to verify admin access:", error);
-        setIsAdmin(false);
-        return;
-      }
-
-      setIsAdmin(data?.role === "super_admin");
     };
 
-    void checkAdminAccess();
+    void verify();
 
     return () => {
       active = false;
     };
-  }, [user, authLoading]);
+  }, [userId]);
 
-  if (authLoading || (user && isAdmin === null)) {
-    return (
-      <div className="min-h-screen flex items-center justify-center">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600" />
-      </div>
-    );
+  if (allowed === null) {
+    return <AdminAccessLoading />;
   }
 
-  if (!user) {
-    return <Navigate to="/login" replace />;
-  }
-
-  if (!isAdmin) {
+  if (!allowed) {
     return <Navigate to="/dashboard" replace />;
   }
 
   return <>{children}</>;
+}
+
+export const AdminRoute = ({
+  children,
+}: {
+  children: React.ReactNode;
+}) => {
+  const { user, loading, isConfigured } = useAuth();
+
+  if (loading) {
+    return <AdminAccessLoading />;
+  }
+
+  if (!user || !isConfigured || !supabase) {
+    return <Navigate to="/login" replace />;
+  }
+
+  return (
+    <AdminAccessCheck key={user.id} userId={user.id}>
+      {children}
+    </AdminAccessCheck>
+  );
 };
