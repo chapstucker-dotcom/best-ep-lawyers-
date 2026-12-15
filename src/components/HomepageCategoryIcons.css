@@ -1,0 +1,88 @@
+.epbl-home-practice-icon,
+.epbl-home-community-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 72px;
+    height: 72px;
+    flex-shrink: 0;
+    border-radius: 18px;
+    color: white;
+    background: linear-gradient(
+        135deg, #287AB2, #0F2A43
+    );
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    box-shadow:
+        0 7px 18px rgba(15, 42, 67, 0.20),
+        inset 0 1px 1px rgba(255, 255, 255, 0.25);
+}
+
+.epbl-home-practice-icon svg,
+.epbl-home-community-icon svg {
+    width: 34px;
+    height: 34px;
+    stroke-width: 2.1;
+}
+
+/* Practice-area palette */
+
+:nth-child(6n+1) > .epbl-home-practice-icon {
+    background: linear-gradient(135deg, #339DE0, #12486C);
+}
+
+:nth-child(6n+2) > .epbl-home-practice-icon {
+    background: linear-gradient(135deg, #A45478, #62304B);
+}
+
+:nth-child(6n+3) > .epbl-home-practice-icon {
+    background: linear-gradient(135deg, #19B8B0, #086B78);
+}
+
+:nth-child(6n+4) > .epbl-home-practice-icon {
+    background: linear-gradient(135deg, #38AE80, #176449);
+}
+
+:nth-child(6n+5) > .epbl-home-practice-icon {
+    background: linear-gradient(135deg, #8873CB, #4D3B83);
+}
+
+:nth-child(6n+6) > .epbl-home-practice-icon {
+    background: linear-gradient(135deg, #F5CF68, #B88924);
+    color: #071D2F;
+}
+
+/* Community resource palette */
+
+:nth-child(4n+1) > .epbl-home-community-icon {
+    background: linear-gradient(135deg, #38AE80, #176449);
+}
+
+:nth-child(4n+2) > .epbl-home-community-icon {
+    background: linear-gradient(135deg, #339DE0, #12486C);
+}
+
+:nth-child(4n+3) > .epbl-home-community-icon {
+    background: linear-gradient(135deg, #F5CF68, #B88924);
+    color: #071D2F;
+}
+
+:nth-child(4n+4) > .epbl-home-community-icon {
+    background: linear-gradient(135deg, #8873CB, #4D3B83);
+}
+
+/* Respect reduced-motion preferences. */
+
+@media (prefers-reduced-motion: no-preference) {
+    .epbl-home-practice-icon,
+    .epbl-home-community-icon {
+        transition:
+            transform 200ms ease,
+            box-shadow 200ms ease;
+    }
+
+    :hover > .epbl-home-practice-icon,
+    :hover > .epbl-home-community-icon {
+        transform: translateY(-3px) scale(1.05);
+        box-shadow: 0 12px 24px rgba(15, 42, 67, 0.25);
+    }
+}

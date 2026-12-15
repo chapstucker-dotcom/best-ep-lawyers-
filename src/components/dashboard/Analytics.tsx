@@ -38,7 +38,7 @@ import {
   AlertDescription,
 } from '@/components/ui/alert';
 
-import { getFirmByUserId } from '@/services/firmService';
+import { getFirmByUserId, getOwnEffectiveMembership } from '@/services/firmService';
 import { supabase } from '@/lib/supabase';
 import { useToast } from '@/hooks/use-toast';
 import { InquiryPerformance } from './FirmInquiries';
@@ -82,7 +82,7 @@ function presetRange(days: number): DateRange {
   return { start: date.toISOString().slice(0, 10), end };
 }
 
-export const Analytics = () => {
+const PaidAnalytics = () => {
   const { user } = useAuth();
   const { toast } = useToast();
 
@@ -689,6 +689,274 @@ export const Analytics = () => {
         consultation request and do not confirm
         representation or a new client.
       </p>
+    </div>
+  );
+};
+
+type AnalyticsAccessState = {
+  ownerId: string;
+  firmId?: string;
+  status: "allowed" | "locked" | "unavailable" | "no-profile";
+};
+
+export const Analytics = () => {
+  const { user } = useAuth();
+  const ownerId = user?.id;
+
+  const [access, setAccess] =
+    useState<AnalyticsAccessState | null>(null);
+
+  const [revision, setRevision] = useState(0);
+
+  useEffect(() => {
+    let active = true;
+
+    setAccess(null);
+
+    if (!ownerId) return;
+
+    async function verifyAccess() {
+      try {
+        const { data: firm, error } =
+          await getFirmByUserId(ownerId!);
+
+        if (!active) return;
+
+        if (error) {
+          throw new Error("Firm verification unavailable");
+        }
+
+        if (!firm) {
+          setAccess({
+            ownerId: ownerId!,
+            status: "no-profile",
+          });
+          return;
+        }
+
+        const membership =
+          await getOwnEffectiveMembership(firm.id);
+
+        if (!active) return;
+
+        setAccess({
+          ownerId: ownerId!,
+          firmId: firm.id,
+          status:
+            membership === null
+              ? "unavailable"
+              : membership === "free"
+                ? "locked"
+                : ["expert", "category-featured", "category-exclusive"]
+                    .includes(membership)
+                  ? "allowed"
+                  : "unavailable",
+        });
+      } catch {
+        if (active) {
+          setAccess({
+            ownerId: ownerId!,
+            status: "unavailable",
+          });
+        }
+      }
+    }
+
+    void verifyAccess();
+
+    return () => {
+      active = false;
+    };
+  }, [ownerId, revision]);
+
+  if (!ownerId) {
+    return (
+      <Card>
+        <CardContent className="p-8 text-center">
+          Sign in to access your firm's performance dashboard.
+        </CardContent>
+      </Card>
+    );
+  }
+
+  if (!access || access.ownerId !== ownerId) {
+    return (
+      <div
+        role="status"
+        className="flex min-h-72 items-center justify-center"
+      >
+        <div className="text-center">
+          <Loader2 className="mx-auto h-9 w-9 animate-spin text-[#1FA8A1]" />
+          <p className="mt-3 text-sm text-slate-600">
+            Verifying your membership...
+          </p>
+        </div>
+      </div>
+    );
+  }
+
+  if (access.status === "allowed") {
+    return (
+      <PaidAnalytics
+        key={ownerId + ":" + access.firmId}
+      />
+    );
+  }
+
+  if (access.status !== "locked") {
+    return (
+      <Card>
+        <CardContent className="space-y-4 p-8 text-center">
+          <BarChart3 className="mx-auto h-10 w-10 text-[#1FA8A1]" />
+
+          <h2 className="text-2xl font-semibold text-[#0F2A43]">
+            {access.status === "no-profile"
+              ? "Create your firm profile"
+              : "Membership verification unavailable"}
+          </h2>
+
+          <p className="mx-auto max-w-xl text-sm text-slate-600">
+            {access.status === "no-profile"
+              ? "Complete your firm profile to get started."
+              : "We could not verify your analytics access. Please try again."}
+          </p>
+
+          <Button
+            variant="outline"
+            onClick={() => {
+              setAccess(null);
+              setRevision(value => value + 1);
+            }}
+          >
+            <RefreshCw className="mr-2 h-4 w-4" />
+            Verify again
+          </Button>
+        </CardContent>
+      </Card>
+    );
+  }
+
+  const benefits = [
+    {
+      icon: Eye,
+      title: "Visibility & Reach",
+      description:
+        "Understand how often El Pasoans discover and view your firm.",
+    },
+    {
+      icon: MousePointerClick,
+      title: "Engagement Insights",
+      description:
+        "Measure recorded phone, email and website interactions.",
+    },
+    {
+      icon: Activity,
+      title: "Inquiry Performance",
+      description:
+        "Review recorded consultation activity and authorized inquiry outcomes.",
+    },
+    {
+      icon: Download,
+      title: "Professional Reports",
+      description:
+        "Explore reporting periods, download CSV reports and print performance summaries.",
+    },
+  ];
+
+  return (
+    <div className="space-y-6">
+
+      <section className="overflow-hidden rounded-2xl bg-gradient-to-br from-[#0F2A43] via-[#123C53] to-[#176B78] p-8 text-white shadow-lg md:p-12">
+
+        <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#D4A62A]/40 bg-white/10 px-4 py-2 text-xs font-semibold uppercase tracking-wider text-[#F2D68A]">
+          <BarChart3 className="h-4 w-4" />
+          Expert Membership Benefit
+        </div>
+
+        <h2 className="max-w-3xl font-serif text-3xl font-bold leading-tight md:text-4xl">
+          Understand Your Firm's Reach.
+          <br />
+          Discover Your Opportunities.
+        </h2>
+
+        <p className="mt-5 max-w-2xl leading-7 text-white/80">
+          Your firm profile is more than a listing. Unlock
+          meaningful insights into your visibility, engagement
+          and recorded performance across El Paso's Best Lawyers.
+        </p>
+
+        <div className="mt-8 flex flex-wrap items-center gap-4">
+          <a
+            href="/pricing/"
+            className="inline-flex items-center justify-center rounded-lg bg-[#D4A62A] px-6 py-3 font-semibold text-[#0F2A43] transition hover:bg-[#E3BB51]"
+          >
+            Explore Membership Plans
+          </a>
+
+          <span className="text-sm text-white/80">
+            Available with Expert membership and above.
+          </span>
+        </div>
+
+      </section>
+
+      <section className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {benefits.map(({ icon: Icon, title, description }) => (
+          <Card key={title} className="overflow-hidden border-slate-200">
+            <CardContent className="p-6">
+              <div className="mb-5 flex h-14 w-14 items-center justify-center rounded-xl bg-[#E6F5F3] text-[#147D79]">
+                <Icon className="h-7 w-7" />
+              </div>
+
+              <h3 className="font-semibold text-[#0F2A43]">
+                {title}
+              </h3>
+
+              <p className="mt-2 text-sm leading-6 text-slate-600">
+                {description}
+              </p>
+            </CardContent>
+          </Card>
+        ))}
+      </section>
+
+      <Card className="border-[#D4A62A]/30 bg-[#FFFCF3]">
+        <CardContent className="flex flex-col gap-5 p-6 md:flex-row md:items-center md:justify-between">
+
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-widest text-[#98701B]">
+              Expert Membership
+            </p>
+
+            <p className="mt-2 text-3xl font-bold text-[#0F2A43]">
+              $299
+              <span className="ml-1 text-base font-normal text-slate-500">
+                / month
+              </span>
+            </p>
+
+            <p className="mt-2 text-sm leading-6 text-slate-600">
+              Performance analytics, enhanced firm profile,
+              up to three practice areas and five attorney profiles.
+            </p>
+          </div>
+
+          <a
+            href="/pricing/"
+            className="inline-flex shrink-0 items-center justify-center rounded-lg bg-[#0F2A43] px-6 py-3 font-semibold text-white hover:bg-[#176B78]"
+          >
+            View Expert Membership
+          </a>
+
+        </CardContent>
+      </Card>
+
+      <p className="text-center text-xs leading-5 text-slate-500">
+        Recorded activity is retained subject to our data
+        retention policies. Analytics do not guarantee
+        consultations, new clients or revenue.
+      </p>
+
     </div>
   );
 };

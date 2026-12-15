@@ -58,3 +58,82 @@ for(const path of routes){
  for(const [key,value] of [["twitter:title",title],["twitter:description",description]])html=replace(html,new RegExp(`<meta\\b(?=[^>]*\\bname="${key}")[^>]*>`,"gs"),`<meta name="${key}" content="${escape(value)}" />`,`${path} ${key}`);
  mkdirSync(join(root,"dist",path.slice(1)),{recursive:true});writeFileSync(file,html);console.log(`HTML: ${path}`);
 }
+
+
+// EPBL Legal Media dynamic story shell.
+// Stories require verified server-side publication handling
+// before individual article indexing is enabled.
+
+{
+  const title = "EPBL Legal Media | El Paso's Best Lawyers";
+  const description = "Explore published legal media stories and educational content from El Paso's Best Lawyers.";
+
+  let html = template;
+
+  html = replace(
+    html,
+    /<title>[^<]*<\/title>/,
+    `<title>${escape(title)}</title>`,
+    "Legal Media shell title"
+  );
+
+  html = replace(
+    html,
+    /<meta\b(?=[^>]*\bname="description")[^>]*>/gs,
+    `<meta name="description" content="${escape(description)}" />`,
+    "Legal Media shell description"
+  );
+
+  html = replace(
+    html,
+    /<meta\b(?=[^>]*\bname="robots")[^>]*>/gs,
+    '<meta name="robots" content="noindex, follow" />',
+    "Legal Media shell robots"
+  );
+
+  html = replace(
+    html,
+    /<link\b(?=[^>]*\brel="canonical")[^>]*>/gs,
+    "",
+    "Legal Media shell canonical"
+  );
+
+  html = replace(
+    html,
+    /<meta\b(?=[^>]*\bproperty="og:url")[^>]*>/gs,
+    "",
+    "Legal Media shell OG URL"
+  );
+
+  for (const [key, value] of [
+    ["og:title", title],
+    ["og:description", description],
+  ]) {
+    html = replace(
+      html,
+      new RegExp(`<meta\\b(?=[^>]*\\bproperty="${key}")[^>]*>`, "gs"),
+      `<meta property="${key}" content="${escape(value)}" />`,
+      `Legal Media shell ${key}`
+    );
+  }
+
+  for (const [key, value] of [
+    ["twitter:title", title],
+    ["twitter:description", description],
+  ]) {
+    html = replace(
+      html,
+      new RegExp(`<meta\\b(?=[^>]*\\bname="${key}")[^>]*>`, "gs"),
+      `<meta name="${key}" content="${escape(value)}" />`,
+      `Legal Media shell ${key}`
+    );
+  }
+
+  writeFileSync(
+    join(root, "dist", "legal-media-story-shell.html"),
+    html,
+    "utf8"
+  );
+
+  console.log("Legal Media story shell generated");
+}

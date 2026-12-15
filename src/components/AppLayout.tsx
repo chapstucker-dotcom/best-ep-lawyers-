@@ -1,3 +1,5 @@
+import "./HomepageCategoryIcons.css";
+import { HomepageLegalMedia } from "./LegalMediaLibrary";
 import { Crown as PremiumCrown, Award as PremiumAward } from "lucide-react";
 import SeoPracticeAreaLinks from "./SeoPracticeAreaLinks";
 import { useEffect, useMemo, useState } from 'react';
@@ -533,15 +535,11 @@ export default function AppLayout() {
         } as Firm)
       : firm;
 
-    const matchesFeatured =
-      !featuredOnly ||
-      Boolean(displayedFirm.is_featured || displayedFirm.featured) ||
-      getPlanRules(getFirmPlanKey(displayedFirm)).featuredPlacement;
+
 
     if (
       !categoryScore ||
       !textScore ||
-      !matchesFeatured ||
       (freeConsultationOnly && firm.consultation_free !== true)
     ) return [];
 
@@ -804,7 +802,72 @@ export default function AppLayout() {
 
 
   const canRotateFeatured = homepageFeaturedFirms.length > 3;
-  const visibleFeaturedFirms = useMemo(() => {
+  const isBroadDirectory =
+    selectedCategory === "all" && !searchQuery.trim();
+
+  const getDirectoryShowcasePlacement = (
+    firm: Firm
+  ): "gold" | "silver" | undefined => {
+    if (!isBroadDirectory || paidPlacements === null) {
+      return undefined;
+    }
+
+    if (homepageExclusiveFirms.some(
+      (item) => item.id === firm.id
+    )) {
+      return "gold";
+    }
+
+    if (homepageFeaturedFirms.some(
+      (item) => item.id === firm.id
+    )) {
+      return "silver";
+    }
+
+    return undefined;
+  };
+
+  const getDirectoryDisplayRank = (firm: Firm) => {
+    const showcase = getDirectoryShowcasePlacement(firm);
+
+    if (showcase === "gold") return 3;
+    if (showcase === "silver") return 2;
+
+    const rules = getPlanRules(
+      String(firm.plan ?? "").trim()
+    );
+
+    if (rules.categoryOwner) return 3;
+
+    if (
+      rules.featuredPlacement ||
+      firm.is_featured ||
+      firm.featured
+    ) {
+      return 2;
+    }
+
+    if (rules.id === "expert") return 1;
+
+    return 0;
+  };
+
+  const eligibleDirectoryFirms = featuredOnly
+    ? sortedFirms.filter(
+        (firm) => getDirectoryDisplayRank(firm) >= 2
+      )
+    : sortedFirms;
+
+const orderedDirectoryFirms =
+    isBroadDirectory && sortBy === "relevance"
+      ? [...eligibleDirectoryFirms].sort(
+          (a, b) =>
+            getDirectoryDisplayRank(b) -
+            getDirectoryDisplayRank(a)
+        )
+      : eligibleDirectoryFirms;
+
+const visibleFeaturedFirms = useMemo(() => {
     const count = homepageFeaturedFirms.length;
     if (count <= 3) return homepageFeaturedFirms;
     const start = (featuredStartIndex + exclusiveVisitOffset) % count;
@@ -1150,7 +1213,7 @@ export default function AppLayout() {
                     }
                     className="group relative flex min-h-[180px] flex-col items-start justify-center overflow-hidden rounded-2xl border border-slate-200 bg-white p-6 text-left shadow-sm transition duration-300 hover:-translate-y-1 hover:border-[#D4A62A] hover:shadow-xl"
                   >
-                    <span className="mb-5 flex h-16 w-16 items-center justify-center rounded-2xl border border-[#D4A62A]/20 bg-gradient-to-br from-[#F8F0DD] to-white text-[#0F2A43] transition duration-300 group-hover:scale-110 group-hover:border-[#D4A62A]">
+                    <span className="epbl-home-practice-icon mb-5">
                       <Icon className="h-7 w-7" />
                     </span>
 
@@ -1166,7 +1229,7 @@ export default function AppLayout() {
                 to="/el-paso-sex-discrimination-lawyers"
                 className="group relative flex min-h-[180px] flex-col items-start justify-center overflow-hidden rounded-2xl border border-slate-200 bg-white p-6 text-left shadow-sm transition duration-300 hover:-translate-y-1 hover:border-[#D4A62A] hover:shadow-xl"
               >
-                <span className="mb-5 flex h-16 w-16 items-center justify-center rounded-2xl border border-[#D4A62A]/20 bg-gradient-to-br from-[#F8F0DD] to-white text-[#0F2A43] transition duration-300 group-hover:scale-110 group-hover:border-[#D4A62A]">
+                <span className="epbl-home-practice-icon mb-5">
                   <Scale className="h-7 w-7" />
                 </span>
                 <span className="text-lg font-semibold text-[#0F2A43]">
@@ -1219,9 +1282,9 @@ export default function AppLayout() {
             </h2>
 
             <p className="mt-2 text-gray-600">
-              {loading ? 'Loading El Paso law firms…' : `${sortedFirms.length} ${sortedFirms.length === 1 ? 'firm' : 'firms'} found${selectedCategoryTitle ? ` for ${selectedCategoryTitle}` : ''}${searchQuery ? `${selectedCategoryTitle ? ' matching' : ' for'} “${searchQuery}”` : ''}${featuredOnly ? ' · Featured firms only' : ''}${freeConsultationOnly ? ' · Free initial consultations' : ''}.`}
+              {loading ? 'Loading El Paso law firms…' : `${orderedDirectoryFirms.length} ${orderedDirectoryFirms.length === 1 ? 'firm' : 'firms'} found${selectedCategoryTitle ? ` for ${selectedCategoryTitle}` : ''}${searchQuery ? `${selectedCategoryTitle ? ' matching' : ' for'} “${searchQuery}”` : ''}${featuredOnly ? ' · Featured firms only' : ''}${freeConsultationOnly ? ' · Free initial consultations' : ''}.`}
             </p>
-            <p className="mt-1 text-sm text-gray-500">Relevance uses matching practice areas and profile information. Paid placement may break ties between equally matched firms; it does not establish legal ability.</p>
+            <p className="mt-1 text-sm text-gray-500">Relevance uses matching practice areas and profile information. The default directory groups promotional placements and membership levels. Specific legal searches prioritize relevance. Placement does not establish legal ability. Metallic badges indicate paid or promotional placement, not professional rankings.</p>
             {suggestedSearchAreas.length > 0 && (
               <div className="mt-4 rounded-xl border border-teal-200 bg-teal-50 p-4">
                 <h3 className="font-semibold text-[#0F2A43]">Explore related practice areas</h3>
@@ -1265,7 +1328,7 @@ export default function AppLayout() {
                 <div className="flex justify-center py-12">
                   <Loader2 className="h-8 w-8 animate-spin text-[#1FA8A1]" />
                 </div>
-              ) : sortedFirms.length ===
+              ) : orderedDirectoryFirms.length ===
                 0 ? (
                 <div className="rounded-2xl border border-dashed bg-gray-50 py-12 text-center text-gray-500">
                   <p className="font-medium">
@@ -1283,10 +1346,11 @@ export default function AppLayout() {
                 </div>
               ) : (
                 <div className="grid gap-6 md:grid-cols-2">
-                  {sortedFirms.map((firm) => (
+                  {orderedDirectoryFirms.map((firm) => (
                     <FirmCard
                       key={firm.id}
                       firm={firm}
+                      showcasePlacement={getDirectoryShowcasePlacement(firm)}
                       attributionMarket={selectedAttributionMarket?.key}
                       attributionSpecialty={selectedAttributionPracticeArea?.slug}
                       onClick={() =>
@@ -1434,6 +1498,7 @@ export default function AppLayout() {
             </div>
           </div>
         </div>
+        <HomepageLegalMedia />
       </section>
 
       {/* Resources */}
@@ -1517,7 +1582,7 @@ export default function AppLayout() {
                 to={href}
                 className="group flex min-h-[270px] flex-col rounded-2xl border border-slate-200 bg-white p-7 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-teal-500 hover:shadow-xl"
               >
-                <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-teal-50 text-teal-700">
+                <div className="epbl-home-community-icon mb-6">
                   <Icon className="h-8 w-8" aria-hidden="true" />
                 </div>
                 <h3 className="font-serif text-xl font-semibold text-[#0F2A43]">

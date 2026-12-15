@@ -817,5 +817,12 @@
     "source_type": "spanish",
     "source_file": "pages/SpanishLegalPage.tsx",
     "component": "SpanishLegalPage"
+  },
+  {
+    "path": "/legal-media",
+    "existing_html": false,
+    "source_type": "component",
+    "source_file": "pages/LegalMedia.tsx",
+    "component": "LegalMedia"
   }
 ]

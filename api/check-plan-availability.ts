@@ -421,14 +421,20 @@ export default async function handler(
     const supabase =
       getSupabaseServerClient();
 
-    const { data, error } = await supabase
+    const { data, error, count } = await supabase
       .from("premium_inventory_reservations")
-      .select("plan_key,status")
-      .eq("legal_market", market.key)
-      .in("status", ["approved", "checkout_pending", "active"]);
+      .select("legal_market,plan_key,status", { count: "exact" })
+      .in("status", ["approved", "checkout_pending", "active"])
+      .limit(21);
 
-    if (error) {
-      console.error("Could not verify commercial inventory:", error);
+    if (
+      error ||
+      !Array.isArray(data) ||
+      count === null ||
+      count !== data.length ||
+      count > 20
+    ) {
+      console.error("Could not verify complete commercial inventory.");
 
       return res.status(503).json({
         success: false,
@@ -437,7 +443,30 @@ export default async function handler(
       });
     }
 
-    const placementsInMarket = data ?? [];
+    const GLOBAL_FEATURED_CAPACITY = 10;
+
+    const allReservations = data ?? [];
+
+    const placementsInMarket = allReservations.filter(
+      (placement) => placement.legal_market === market.key
+    );
+
+    const globalFeaturedReserved = allReservations.filter(
+      (placement) => placement.plan_key === "category-featured"
+    ).length;
+
+    if (
+      product.key === "featured" &&
+      globalFeaturedReserved >= GLOBAL_FEATURED_CAPACITY
+    ) {
+      return res.status(200).json({
+        success: true,
+        available: false,
+        product: product.key,
+        market: market.key,
+        reason: "Category Featured homepage placements are currently fully reserved. Please contact our team about future availability.",
+      });
+    }
 
     const exclusiveInMarket = placementsInMarket.filter(
       (placement) =>

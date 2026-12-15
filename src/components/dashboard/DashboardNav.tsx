@@ -105,12 +105,7 @@ export function DashboardNav({
   const handleNavigation = (
     itemId: string
   ) => {
-    if (
-      itemId === 'analytics' &&
-      !planRules.analytics
-    ) {
-      return;
-    }
+
 
     setActiveTab(itemId);
   };
@@ -168,17 +163,17 @@ export function DashboardNav({
                         item.id
                       )
                     }
-                    disabled={isLocked}
+
                     title={
                       isLocked
                         ? 'Analytics is available with Expert, Category Featured, and Category Exclusive.'
                         : undefined
                     }
                     className={`inline-flex items-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium transition ${
-                      isLocked
-                        ? 'cursor-not-allowed bg-gray-50 text-gray-400'
-                        : isActive
-                          ? 'bg-[#1FA8A1] text-white'
+                      isActive
+                        ? 'bg-[#1FA8A1] text-white'
+                        : isLocked
+                          ? 'bg-gray-50 text-gray-700 hover:bg-gray-100'
                           : 'text-gray-700 hover:bg-gray-100'
                     }`}
                   >

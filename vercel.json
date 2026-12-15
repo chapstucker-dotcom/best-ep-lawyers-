@@ -1,6 +1,15 @@
 {
   "headers": [
     {
+      "source": "/legal-media/:slug",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow"
+        }
+      ]
+    },
+    {
       "source": "/login",
       "headers": [
         {
@@ -20,6 +29,11 @@
     }
   ],
   "redirects": [
+    {
+      "source": "/legal-media",
+      "destination": "/legal-media/",
+      "permanent": true
+    },
     {
       "source": "/community-legal-resources",
       "destination": "/community-legal-resources/",
@@ -677,6 +691,14 @@
     }
   ],
   "rewrites": [
+    {
+      "source": "/legal-media/",
+      "destination": "/legal-media/index.html"
+    },
+    {
+      "source": "/legal-media/:slug",
+      "destination": "/legal-media-story-shell.html"
+    },
     {
       "source": "/es/abogados-de-inmigracion-el-paso/",
       "destination": "/es/abogados-de-inmigracion-el-paso/index.html"

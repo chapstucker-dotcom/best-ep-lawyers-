@@ -1,3 +1,4 @@
+import { Navigate } from "react-router-dom";
 import {
   useEffect,
   useState,
@@ -93,7 +94,7 @@ const readPendingFirmProfile =
     }
   };
 
-export default function Dashboard() {
+function DashboardContent() {
   useSeo({
     title: "Firm Dashboard | El Paso's Best Lawyers",
     description:
@@ -720,4 +721,45 @@ export default function Dashboard() {
       </div>
     </div>
   );
+}
+
+export default function Dashboard() {
+  const { user, loading, isConfigured } = useAuth();
+
+  if (loading) {
+    return (
+      <main className="flex min-h-screen items-center justify-center bg-slate-50">
+        <div role="status" className="text-center">
+          <div className="mx-auto h-9 w-9 animate-spin rounded-full border-4 border-teal-100 border-t-[#1FA8A1]" />
+          <p className="mt-4 text-sm text-slate-600">
+            Verifying your secure session...
+          </p>
+        </div>
+      </main>
+    );
+  }
+
+  if (!isConfigured) {
+    return (
+      <main className="flex min-h-screen items-center justify-center bg-slate-50 p-6">
+        <div className="max-w-lg rounded-2xl border bg-white p-8 text-center shadow-sm">
+          <h1 className="text-2xl font-bold text-[#0F2A43]">
+            Dashboard unavailable
+          </h1>
+          <p className="mt-3 text-slate-600">
+            Authentication is not configured in this environment.
+          </p>
+          <a href="/" className="mt-6 inline-block font-semibold text-[#147D79]">
+            Return to Website
+          </a>
+        </div>
+      </main>
+    );
+  }
+
+  if (!user) {
+    return <Navigate to="/login" replace />;
+  }
+
+  return <DashboardContent key={user.id} />;
 }

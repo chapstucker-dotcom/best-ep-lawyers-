@@ -265,7 +265,7 @@ export default function BusinessLeadForm() {
       <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-start">
         <div className="rounded-3xl bg-[#06224A] p-8 text-white shadow-xl sm:p-10">
           <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#D4A62A]">
-            Advertising & Growth
+            Memberships & Partnerships
           </p>
 
           <h2 className="mt-4 text-3xl font-extrabold sm:text-4xl">
@@ -275,7 +275,7 @@ export default function BusinessLeadForm() {
           <p className="mt-5 leading-7 text-white/75">
             Whether you are interested in a complimentary listing,
             enhanced attorney profiles, premium category placement,
-            or a broader advertising partnership, send us your
+            or broader platform participation, send us your
             information and we&apos;ll follow up.
           </p>
 
@@ -304,7 +304,7 @@ export default function BusinessLeadForm() {
                   Direct business inquiry
                 </p>
                 <p className="mt-1 text-sm leading-6 text-white/65">
-                  This form is for law-firm advertising and
+                  This form is for law-firm membership and
                   partnership inquiries, not requests for legal help.
                 </p>
               </div>
@@ -314,7 +314,7 @@ export default function BusinessLeadForm() {
 
         <div className="rounded-3xl border border-slate-200 bg-slate-50 p-7 shadow-sm sm:p-9">
           <h3 className="text-2xl font-extrabold text-[#06224A]">
-            Request Advertising Information
+            Request Membership Information
           </h3>
 
           <p className="mt-3 leading-7 text-slate-600">
@@ -623,7 +623,7 @@ export default function BusinessLeadForm() {
                     event.target.value
                   )
                 }
-                placeholder="Tell us about your firm, practice areas, goals, or the type of advertising opportunity you want to discuss."
+                placeholder="Tell us about your firm, practice areas, goals, or the membership or partnership opportunity you want to discuss."
                 rows={6}
                 maxLength={1500}
                 disabled={submitting}
@@ -647,14 +647,14 @@ export default function BusinessLeadForm() {
               ) : (
                 <>
                   <Send className="mr-2 h-5 w-5" />
-                  Request Advertising Information
+                  Request Membership Information
                 </>
               )}
             </Button>
 
             <p className="text-center text-xs leading-5 text-slate-500">
-              This form is for business and advertising inquiries.
-              Consumers seeking legal help should use the directory
+              This form is for law firm membership and business inquiries.
+              El Pasoans seeking legal help should use the website
               consultation forms instead.
             </p>
           </form>

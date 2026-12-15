@@ -62,7 +62,7 @@ export default function Hero({ onSearch, searchValue, onSearchValueChange }: Her
             <img src="/logo.png" alt="El Paso's Best Lawyers emblem" width={56} height={56} className="h-12 w-12 shrink-0 rounded-full object-contain sm:h-14 sm:w-14" />
             <span className="min-w-0">
               <span className="block font-serif text-lg font-black leading-tight sm:text-[26px]">El Paso&apos;s Best Lawyers</span>
-              <span className="block text-xs text-white/85 sm:text-sm">One Community. One Legal Platform.</span>
+              <span className="block text-xs text-white/85 sm:text-sm">Connecting People. Strengthening Community.</span>
             </span>
           </button>
 
@@ -94,8 +94,9 @@ export default function Hero({ onSearch, searchValue, onSearchValueChange }: Her
 
         <div className="mx-auto max-w-[1050px] pb-10 pt-20 text-center sm:pt-24 lg:pb-12 lg:pt-28">
           <p className="mb-5 text-xs font-bold uppercase tracking-[0.28em] text-[#F6CB66] sm:text-sm">Built for El Paso. Built for You.</p>
-          <h1 className="mx-auto max-w-[1040px] font-serif text-[39px] font-black leading-[1.08] tracking-[-0.025em] drop-shadow-[0_3px_18px_rgba(0,0,0,0.4)] sm:text-[60px] lg:text-[80px]">
-            Find the Right Lawyer for Your Legal Needs in El Paso
+          <h1 className="mx-auto max-w-[1200px] font-serif text-[clamp(2rem,4.6vw,4.25rem)] font-black leading-[1.12] tracking-[-0.025em] drop-shadow-[0_3px_18px_rgba(0,0,0,0.4)]">
+            Find the Right Lawyer for Your Legal Needs in{" "}
+            <span className="whitespace-nowrap">El Paso</span>
           </h1>
           <p className="mx-auto mt-6 max-w-[710px] text-sm leading-7 text-white/95 sm:text-lg">
             Discover local attorneys, understand your rights, explore legal education and connect with the resources that empower El Pasoans.

@@ -1,3 +1,4 @@
+import { useVerifiedConsultationAccess } from "@/hooks/useVerifiedConsultationAccess";
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
@@ -149,6 +150,9 @@ function FirmModal({
     open
   );
 
+  const verifiedConsultationAccess =
+    useVerifiedConsultationAccess(firm?.id, open);
+
   const [reviews, setReviews] = useState<Review[]>([]);
   const [attorneys, setAttorneys] = useState<AttorneyProfile[]>([]);
   const [showReviewForm, setShowReviewForm] = useState(false);
@@ -259,7 +263,7 @@ function FirmModal({
   );
 
   const planRules = getPlanRules(planKey);
-  const hasLeadFormAccess = planRules.leadForm;
+  const hasLeadFormAccess = verifiedConsultationAccess;
 
   const isCategoryFeatured =
     planKey === "category_featured" || planKey === "featured";

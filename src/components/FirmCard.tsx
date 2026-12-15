@@ -29,6 +29,7 @@ interface FirmCardProps {
   firm: Firm;
   onClick: () => void;
   hideFeaturedBadge?: boolean;
+  showcasePlacement?: "gold" | "silver";
   hideCategoryOwnerBadge?: boolean;
   attributionMarket?: string;
   attributionSpecialty?: string;
@@ -51,6 +52,7 @@ export default function FirmCard({
   firm,
   onClick,
   hideFeaturedBadge = false,
+  showcasePlacement,
   hideCategoryOwnerBadge = false,
   attributionMarket,
   attributionSpecialty,
@@ -103,6 +105,18 @@ export default function FirmCard({
   const isPremiumFeatured =
     planRules.featuredPlacement && !isCategoryOwner;
   const isExpert = planRules.id === 'expert';
+
+  const showGoldBadge =
+    !hideCategoryOwnerBadge &&
+    (showcasePlacement
+      ? showcasePlacement === "gold"
+      : isCategoryOwner);
+
+  const showSilverBadge =
+    !hideFeaturedBadge &&
+    (showcasePlacement
+      ? showcasePlacement === "silver"
+      : !isCategoryOwner && (isPremiumFeatured || isFeatured));
 
   const location = [
     firm.city,
@@ -205,20 +219,28 @@ export default function FirmCard({
           </div>
         )}
 
-        <div className="absolute left-3 top-3 flex flex-wrap gap-2">
-          {!hideCategoryOwnerBadge && isCategoryOwner && (
-            <Badge className="border-0 bg-[#F5B800] text-[#0F2A43] shadow-sm">
-              <Crown className="h-5 w-5 fill-current" aria-label="Gold advertising placement" />
-            </Badge>
+        <div className="absolute right-3 top-3 z-10 flex flex-wrap gap-2">
+          {showGoldBadge && (
+            <span
+              role="img"
+              aria-label="Premium advertising or promotional placement"
+              className="inline-flex h-9 w-10 items-center justify-center rounded-lg border border-[#B88A2D] bg-gradient-to-br from-[#FFF0B3] via-[#D4A62A] to-[#B88720] text-[#654710] shadow-md"
+            >
+              <Crown className="h-6 w-6 fill-current" aria-hidden="true" />
+            </span>
           )}
 
-          {!hideFeaturedBadge && !isCategoryOwner && (isPremiumFeatured || isFeatured) && (
-            <Badge className="border-0 bg-gradient-to-r from-slate-300 via-slate-100 to-slate-300 text-slate-900 shadow-sm">
-              <Award className="h-5 w-5 fill-current" aria-label="Silver advertising placement" />
-            </Badge>
+          {showSilverBadge && (
+            <span
+              role="img"
+              aria-label="Featured advertising or promotional placement"
+              className="inline-flex h-9 w-10 items-center justify-center rounded-lg border border-slate-400 bg-gradient-to-br from-white via-slate-200 to-slate-400 text-slate-700 shadow-md"
+            >
+              <Award className="h-6 w-6" aria-hidden="true" />
+            </span>
           )}
 
-          {isExpert && (
+          {isExpert && !showGoldBadge && !showSilverBadge && (
             <Badge className="border border-white/30 bg-white/90 text-[#0F2A43]">
               Expert
             </Badge>

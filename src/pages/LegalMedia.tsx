@@ -1,3 +1,14 @@
+import "./LegalMediaIcons.css";
+import { useSeo } from "../hooks/use-seo";
+
+const legalMediaSeo = {
+  title: "El Paso Legal Media | EPBL",
+  description: "Explore legal education, attorney perspectives, interviews, community stories and local legal developments through EPBL Legal Media.",
+  path: "/legal-media/",
+  robots: "index, follow, max-image-preview:large",
+};
+
+import LegalMediaLibrary from "../components/LegalMediaLibrary";
 import { Link } from "react-router-dom";
 import {
   ArrowRight,
@@ -44,6 +55,7 @@ const mediaSections = [
 ];
 
 export default function LegalMedia() {
+  useSeo(legalMediaSeo);
   return (
     <div className="min-h-screen bg-[#F5F7FA]">
       <header className="bg-[#071D2F] text-white">
@@ -59,7 +71,7 @@ export default function LegalMedia() {
                 El Paso&apos;s Best Lawyers
               </span>
               <span className="text-xs text-slate-300">
-                One Community. One Legal Platform.
+                Connecting People. Strengthening Community.
               </span>
             </span>
           </Link>
@@ -100,6 +112,8 @@ export default function LegalMedia() {
           </div>
         </section>
 
+      <LegalMediaLibrary />
+
         <section className="mx-auto max-w-7xl px-6 py-16 sm:py-24">
           <div className="mb-12 max-w-3xl">
             <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-teal-700">
@@ -115,7 +129,7 @@ export default function LegalMedia() {
             </p>
           </div>
 
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div data-epbl-media-grid="true" className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {mediaSections.map(({ icon: Icon, title, description }) => (
               <article key={title} className="flex min-h-[260px] flex-col rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
                 <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#F8F0DD] text-[#0F2A43]">

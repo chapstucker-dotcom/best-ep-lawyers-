@@ -1,3 +1,4 @@
+import LegalMediaStudio from "../components/LegalMediaStudio";
 import FirmApproachAdmin from "../components/FirmApproachAdmin";
 import FirmMediaSubmissionsAdmin from "../components/FirmMediaSubmissionsAdmin";
 import PlanChangeRequestsAdmin from "../components/PlanChangeRequestsAdmin";
@@ -412,7 +413,8 @@ export default function AdminDashboard() {
     <main className="min-h-screen bg-slate-950 px-4 py-10 text-white sm:px-6 lg:px-8">
       <div className="mx-auto max-w-7xl">
         <PlanChangeRequestsAdmin />
-        <FirmMediaSubmissionsAdmin />
+        <LegalMediaStudio />
+          <FirmMediaSubmissionsAdmin />
           <FirmApproachAdmin />
           <CommunitySubmissionsAdmin />
         <section aria-labelledby="conversion-overview-title" className="mb-10 rounded-2xl border border-amber-400/30 bg-slate-900 p-6">

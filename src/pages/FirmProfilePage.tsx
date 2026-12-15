@@ -1,3 +1,4 @@
+import { useVerifiedConsultationAccess } from "@/hooks/useVerifiedConsultationAccess";
 import { Crown as PremiumCrown, Award as PremiumAward } from "lucide-react";
 import PublishedFirmApproach from "@/components/PublishedFirmApproach";
 import { getMarketByKey as resolveAttributionMarket } from "@/data/platformModel";
@@ -264,6 +265,11 @@ export default function FirmProfilePage() {
     localExclusiveShowcase?.liveFirmId ?? id
   );
 
+  const verifiedConsultationAccess =
+    useVerifiedConsultationAccess(
+      localExclusiveShowcase?.liveFirmId ?? id
+    );
+
   const [reviews, setReviews] = useState<Review[]>([]);
   const [attorneys, setAttorneys] = useState<AttorneyProfile[]>([]);
   const [showReviewForm, setShowReviewForm] = useState(false);
@@ -529,7 +535,7 @@ export default function FirmProfilePage() {
   );
 
   const planRules = getPlanRules(planKey);
-  const hasLeadFormAccess = planRules.leadForm;
+  const hasLeadFormAccess = verifiedConsultationAccess;
   const trackingFirmId = isLocalExclusiveShowcase
     ? localExclusiveShowcase?.liveFirmId ?? publicFirm.id
     : publicFirm.id;

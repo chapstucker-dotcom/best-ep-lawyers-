@@ -1,3 +1,4 @@
+import { LegalMediaStory } from "./components/LegalMediaLibrary";
 import { Route, Routes, useLocation } from "react-router-dom";
 import SocialLinks from "./components/SocialLinks";
 
@@ -339,6 +340,7 @@ export default function App() {
         <Route path="/support-and-recovery" element={<SupportRecovery />} />
         <Route path="/guides" element={<Guides />} />
         <Route path="/legal-media" element={<LegalMedia />} />
+            <Route path="/legal-media/:slug" element={<LegalMediaStory />} />
         <Route path="/guides/:slug" element={<GuideArticle />} />
 
         <Route
