@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { SecurityTurnstile } from "@/components/SecurityTurnstile";
 import { Link } from "react-router-dom";
 import { ArrowLeft, ArrowRight, BookOpen, ExternalLink, HandHeart, Landmark, Search, ShieldCheck, Users } from "lucide-react";
 import Footer from "@/components/Footer";
@@ -74,16 +75,29 @@ export default function CommunityLegalResources() {
   const [contact, setContact] = useState({ name: "", email: "", organization: "", submission_type: "Resource" as "Event" | "Resource" | "Program", title: "", details: "", event_date: "", location: "", source_url: "", website: "" });
   const [contactStatus, setContactStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
   const [contactError, setContactError] = useState("");
+  const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
+  const [turnstileReset, setTurnstileReset] = useState(0);
+  const submittingRef = useRef(false);
   async function submitContact(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (contactStatus === "sending") return;
+    if (submittingRef.current || contactStatus === "sending") return;
+
+    if (!turnstileToken) {
+      setContactError("Please complete the security verification.");
+      setContactStatus("error");
+      return;
+    }
+
+    const token = turnstileToken;
+    submittingRef.current = true;
+    setTurnstileToken(null);
     setContactStatus("sending");
     setContactError("");
     try {
       const response = await fetch("/api/community-resource-contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...contact, name: contact.name.trim(), email: contact.email.trim(), organization: contact.organization.trim(), title: contact.title.trim(), details: contact.details.trim(), location: contact.location.trim(), source_url: contact.source_url.trim(), event_date: contact.submission_type === "Event" ? contact.event_date : "" }),
+        body: JSON.stringify({ ...contact, turnstileToken: token, name: contact.name.trim(), email: contact.email.trim(), organization: contact.organization.trim(), title: contact.title.trim(), details: contact.details.trim(), location: contact.location.trim(), source_url: contact.source_url.trim(), event_date: contact.submission_type === "Event" ? contact.event_date : "" }),
       });
       const result = await response.json().catch(() => null);
       if (!response.ok || result?.success !== true) throw new Error(result?.error || "We could not send your inquiry. Please try again.");
@@ -92,6 +106,10 @@ export default function CommunityLegalResources() {
     } catch (error) {
       setContactError(error instanceof Error ? error.message : "We could not send your inquiry. Please try again.");
       setContactStatus("error");
+    } finally {
+      submittingRef.current = false;
+      setTurnstileToken(null);
+      setTurnstileReset((value) => value + 1);
     }
   }
   const [category, setCategory] = useState<(typeof categories)[number]>("All resources");
@@ -218,8 +236,19 @@ export default function CommunityLegalResources() {
                   <label className={`text-sm font-semibold ${contact.submission_type !== "Event" ? "sm:col-span-2" : ""}`}>Location {contact.submission_type === "Event" ? "*" : "(optional)"}<input required={contact.submission_type === "Event"} maxLength={180} value={contact.location} onChange={(event) => setContact({ ...contact, location: event.target.value })} className="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3 py-3 text-slate-900" /></label>
                   <label className="text-sm font-semibold sm:col-span-2">Information link (optional)<input type="url" maxLength={500} placeholder="https://example.org" value={contact.source_url} onChange={(event) => setContact({ ...contact, source_url: event.target.value })} className="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3 py-3 text-slate-900" /></label>
                   <div aria-hidden="true" className="absolute -left-[10000px]" ><label>Leave this field blank<input tabIndex={-1} autoComplete="off" value={contact.website} onChange={(event) => setContact({ ...contact, website: event.target.value })} /></label></div>
+                  <div className="sm:col-span-2 space-y-2">
+                    <p className="text-sm text-slate-200">
+                      Complete the security verification before submitting.
+                    </p>
+                    <SecurityTurnstile
+                      onToken={setTurnstileToken}
+                      resetKey={turnstileReset}
+                      action="community_submission"
+                      size="compact"
+                    />
+                  </div>
                   {contactStatus === "error" && <p role="alert" className="sm:col-span-2 text-sm font-semibold text-amber-200">{contactError}</p>}
-                  <div className="sm:col-span-2"><button type="submit" disabled={contactStatus === "sending"} className="inline-flex items-center gap-2 rounded-lg bg-amber-400 px-6 py-3 font-bold text-slate-950 hover:bg-amber-300 disabled:cursor-wait disabled:opacity-60">{contactStatus === "sending" ? "Submitting…" : "Submit for review"} <ArrowRight size={17} /></button></div>
+                  <div className="sm:col-span-2"><button type="submit" disabled={contactStatus === "sending" || !turnstileToken} className="inline-flex items-center gap-2 rounded-lg bg-amber-400 px-6 py-3 font-bold text-slate-950 hover:bg-amber-300 disabled:cursor-wait disabled:opacity-60">{contactStatus === "sending" ? "Submitting…" : "Submit for review"} <ArrowRight size={17} /></button></div>
                 </form>
               )}
             </div></div>

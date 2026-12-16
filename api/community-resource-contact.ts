@@ -36,9 +36,89 @@ export default async function handler(req: any, res: any) {
     catch { return res.status(400).json({ success: false, error: "Enter a valid http or https source URL." }); }
   }
   if (type === "Event") {
-    const dateValid = !!eventDate && /^\d{4}-\d{2}-\d{2}$/.test(eventDate) && !Number.isNaN(Date.parse(`${eventDate}T00:00:00Z`));
+    const parsedDate = eventDate && /^\d{4}-\d{2}-\d{2}$/.test(eventDate)
+      ? new Date(eventDate + "T00:00:00Z")
+      : null;
+
+    const dateValid = parsedDate !== null &&
+      Number.isFinite(parsedDate.getTime()) &&
+      parsedDate.toISOString().slice(0, 10) === eventDate;
     const today = new Date().toLocaleDateString("en-CA", { timeZone: "America/Denver", year: "numeric", month: "2-digit", day: "2-digit" });
     if (!dateValid || eventDate! < today || !location) return res.status(400).json({ success: false, error: "Events require a current or future date and location." });
+  }
+
+  // Verify the community-specific challenge before storing anything.
+  const secret = process.env.TURNSTILE_SECRET_KEY;
+
+  if (!secret) {
+    return res.status(503).json({
+      success: false,
+      error: "Security verification temporarily unavailable."
+    });
+  }
+
+  const token = body.turnstileToken;
+
+  if (typeof token !== "string" || token.length < 10 || token.length > 2048) {
+    return res.status(403).json({
+      success: false,
+      error: "Please complete the security verification."
+    });
+  }
+
+  let challenge: {
+    success?: boolean;
+    hostname?: string;
+    action?: string;
+  } | null;
+
+  try {
+    const verification = new URLSearchParams({
+      secret,
+      response: token
+    });
+
+    const challengeResponse = await fetch(
+      "https://challenges.cloudflare.com/turnstile/v0/siteverify",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/x-www-form-urlencoded"
+        },
+        body: verification.toString(),
+        signal: AbortSignal.timeout(8000)
+      }
+    );
+
+    if (!challengeResponse.ok) {
+      throw new Error("Verification service unavailable");
+    }
+
+    challenge = await challengeResponse.json();
+  } catch {
+    console.error("Community submissions: security verification unavailable");
+
+    return res.status(503).json({
+      success: false,
+      error: "Security verification temporarily unavailable. Please try again."
+    });
+  }
+
+  const allowedHosts = new Set([
+    "www.elpasosbestlawyers.com",
+    "elpasosbestlawyers.com"
+  ]);
+
+  if (
+    challenge?.success !== true ||
+    !challenge.hostname ||
+    !allowedHosts.has(challenge.hostname) ||
+    challenge.action !== "community_submission"
+  ) {
+    return res.status(403).json({
+      success: false,
+      error: "Security verification failed. Please try again."
+    });
   }
 
   const url = process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL;
