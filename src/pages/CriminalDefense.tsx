@@ -386,7 +386,7 @@ export default function CriminalDefense() {
           style={{
             display: "grid",
             gridTemplateColumns:
-              "repeat(auto-fit, minmax(320px, 1fr))",
+              "repeat(auto-fit, minmax(min(100%, 320px), 1fr))",
             gap: "24px",
             marginBottom: "52px",
           }}
