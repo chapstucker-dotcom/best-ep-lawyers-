@@ -647,6 +647,10 @@ export default function PersonalInjury() {
           and insurance issues before speaking with an attorney.{" "}
           <Link to="/guides/what-to-do-after-slip-and-fall-el-paso/" className="font-semibold text-amber-400 hover:underline">
             Read our guide on what to do after a slip and fall in El Paso.
+          </Link>{" "}
+          Riding a motorcycle?{" "}
+          <Link to="/guides/what-to-do-after-motorcycle-accident-el-paso/" className="font-semibold text-amber-400 hover:underline">
+            What to Do After a Motorcycle Accident in El Paso.
           </Link>
         </p>
 

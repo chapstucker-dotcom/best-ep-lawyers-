@@ -1618,6 +1618,133 @@ export const articles: Article[] = [
       }
     ]
   },
+  {
+    id: "what-to-do-after-motorcycle-accident-el-paso",
+    slug: "what-to-do-after-motorcycle-accident-el-paso",
+    title: "What to Do After a Motorcycle Accident in El Paso, Texas",
+    seoTitle: "What to Do After a Motorcycle Accident in El Paso, TX",
+    metaDescription: "After a motorcycle crash in El Paso, learn how to preserve riding gear, video and crash evidence, review insurance coverage and prepare for a legal consultation.",
+    summary: "A motorcycle-specific checklist for El Paso riders and their families: preserving the bike and riding gear, documenting visibility and road conditions, reviewing coverage and understanding Texas claim deadlines.",
+    topic: "Personal Injury",
+    readTime: "6 min read",
+    updatedAt: "2026-12-29",
+    relatedPracticeArea: {
+      label: "Compare El Paso Motorcycle Accident Lawyers",
+      path: "/el-paso-motorcycle-accident-lawyers/"
+    },
+    sections: [
+      {
+        heading: "Prioritize safety and medical care",
+        paragraphs: [
+          "A motorcycle crash can leave a rider or passenger with serious injuries and questions about what happens next. Call 911 if anyone may be injured or the scene is dangerous. Do not return to traffic to retrieve a helmet, photograph the motorcycle or collect debris.",
+          "Seek appropriate medical attention, follow your treating clinician's instructions and keep records of your care. If you cannot document the crash yourself, a willing family member can help organize information you already have."
+        ]
+      },
+      {
+        heading: "Preserve the motorcycle and riding gear",
+        paragraphs: [
+          "Unlike many car collisions, a motorcycle investigation may depend on the condition of the bike, helmet, jacket, gloves, boots and other protection. Damage patterns can help investigators evaluate contact points, impact direction and the relationship between the collision and particular injuries.",
+          "If safe and practical, photograph the bike and gear before they are moved, altered or repaired. Ask the towing company or insurer about storage, inspection and release arrangements. Before agreeing to a disposal, salvage transfer or repair, consider obtaining legal guidance about preserving relevant evidence."
+        ],
+        bullets: [
+          "Save photos of both sides of the motorcycle, damaged components, license plate and any visible identifying information.",
+          "Keep damaged protective equipment and clothing unaltered; do not reuse damaged safety gear.",
+          "Retain towing receipts, inspection reports, repair estimates, purchase records and relevant maintenance history.",
+          "Preserve original camera files, including helmet or motorcycle camera footage, and back them up without editing or deleting the originals."
+        ]
+      },
+      {
+        heading: "Document visibility, intersections and road conditions",
+        paragraphs: [
+          "Drivers may disagree about whether they saw a motorcycle before turning left, changing lanes or entering a roadway. The evidence may include traffic signals, sight lines, the position of vehicles, lighting, glare, lane markings, construction signs and independent witness accounts.",
+          "For crashes on Mesa Street, Montana Avenue, Zaragoza Road or major corridors such as Interstate 10 and Loop 375, record the actual intersection, travel direction and roadway location if known. If a pothole, loose gravel, road debris or construction condition may have contributed, document what you observed without assuming who was legally responsible.",
+          "Nearby businesses or drivers may have recorded the collision. Ask willing witnesses for contact details and ask relevant businesses to preserve available video. Footage may be overwritten; an attorney can help identify evidence owners and appropriate preservation requests."
+        ]
+      },
+      {
+        heading: "Find the Texas crash report",
+        paragraphs: [
+          "Record the investigating agency and incident or crash report number. TxDOT maintains crash reports submitted by Texas law enforcement agencies, and eligible requesters can use its crash report system. The official records page is linked below.",
+          "Review the report for identifying information, reported observations and witness details. A crash report can be important evidence but does not automatically resolve fault or establish the full extent of injuries. Crashes outside Texas may involve different agencies and rules."
+        ]
+      },
+      {
+        heading: "Understand disputed fault under Texas law",
+        paragraphs: [
+          "An insurer may allege that a rider contributed to the crash through speed, positioning or other conduct. The legal significance of those allegations depends on evidence and applicable law, not assumptions about motorcyclists.",
+          "For claims governed by Texas Civil Practice and Remedies Code Chapter 33, compensation can be reduced based on the claimant's assigned share of responsibility. A claimant assigned more than half of the responsibility generally cannot recover damages under that chapter.",
+          "Preserve helmet and protective-gear information along with the circumstances of the crash and any injury. Questions about gear use, crash causation and the extent of injury require fact-specific review; gear use alone does not establish who caused a collision."
+        ]
+      },
+      {
+        heading: "Review insurance and track losses",
+        paragraphs: [
+          "Notify relevant insurers as required by your policies and keep a record of claim numbers and correspondence. Texas requires motorcyclists to demonstrate financial responsibility, but the other driver's available liability coverage may not be enough to address all losses.",
+          "Ask about coverage that may apply to your motorcycle, including uninsured or underinsured motorist coverage if available under the policy. Coverage depends on policy language and the facts. Review releases and settlement documents carefully before signing, especially when injuries or future care are still uncertain."
+        ],
+        bullets: [
+          "Keep medical bills, treatment records and receipts for related expenses.",
+          "Save records of missed work or reduced income, repair or replacement estimates, and transportation costs.",
+          "Keep insurer communications, coverage documents and written requests for information."
+        ]
+      },
+      {
+        heading: "Check deadlines and prepare for an El Paso consultation",
+        paragraphs: [
+          "Texas Civil Practice and Remedies Code Section 16.003 generally allows two years from accrual to file a personal injury lawsuit. Exceptions and other deadlines may apply. Claims involving public road conditions or crashes in another jurisdiction can require different legal analysis; do not assume every claim follows the ordinary Texas deadline.",
+          "Bring the crash report number, bike and equipment photographs, insurance documents, witness information, medical records and a timeline of events to a consultation. Ask an attorney about motorcycle collision experience, investigating fault, preserving evidence, coverage questions, fees and expenses. The aim is to understand your options rather than assume a particular result."
+        ]
+      }
+    ],
+    faqs: [
+      {
+        question: "What should I do first after a motorcycle accident in El Paso?",
+        answer: "Prioritize safety and medical care. When practical, record the crash details and preserve available photographs, gear, motorcycle records and witness information."
+      },
+      {
+        question: "Should I repair or dispose of my motorcycle after a crash?",
+        answer: "Arrange safe storage and document its condition. Consider legal guidance before authorizing changes or disposal that could eliminate relevant evidence."
+      },
+      {
+        question: "What if the other driver says they did not see my motorcycle?",
+        answer: "Visibility and fault are factual questions. Witness statements, video, vehicle damage, road layout and lighting may help evaluate those claims."
+      },
+      {
+        question: "Can I recover damages if I was partly at fault?",
+        answer: "For cases governed by Texas Chapter 33, recovery can be reduced based on assigned responsibility and is generally barred if the claimant's share exceeds 50 percent."
+      },
+      {
+        question: "What if the driver who hit me was uninsured?",
+        answer: "Your own uninsured motorist coverage or other insurance may be relevant, depending on your policy and the circumstances. Review the available coverage with your insurer or an attorney."
+      },
+      {
+        question: "How long do I have to file a Texas motorcycle injury lawsuit?",
+        answer: "Many Texas personal injury lawsuits are subject to a two-year limitations period from accrual. Exceptions, government-related claims, other jurisdictions and policy requirements may affect deadlines."
+      }
+    ],
+    sources: [
+      {
+        name: "Texas Department of Transportation - Crash Reports and Records",
+        url: "https://www.txdot.gov/data-maps/crash-reports-records.html"
+      },
+      {
+        name: "Texas Department of Insurance - Motorcycle Insurance",
+        url: "https://www.tdi.texas.gov/tips/motorcycles.html"
+      },
+      {
+        name: "Texas Department of Insurance - Auto Insurance Guide (coverage overview)",
+        url: "https://www.tdi.texas.gov/pubs/consumer/cb020.html"
+      },
+      {
+        name: "Texas Civil Practice and Remedies Code - Chapter 33",
+        url: "https://statutes.capitol.texas.gov/GetStatute.aspx?Code=CP&Value=33.001"
+      },
+      {
+        name: "Texas Civil Practice and Remedies Code - Section 16.003",
+        url: "https://statutes.capitol.texas.gov/docviewer/?docName=CP.16.htm"
+      }
+    ]
+  },
 ];
 
 export const getArticleBySlug = (slug: string | undefined) =>

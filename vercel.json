@@ -425,6 +425,11 @@
       "permanent": true
     },
     {
+      "source": "/guides/what-to-do-after-motorcycle-accident-el-paso",
+      "destination": "/guides/what-to-do-after-motorcycle-accident-el-paso/",
+      "permanent": true
+    },
+    {
       "source": "/pricing",
       "destination": "/pricing/",
       "permanent": true
@@ -1136,6 +1141,10 @@
     {
       "source": "/guides/what-to-do-after-slip-and-fall-el-paso",
       "destination": "/guides/what-to-do-after-slip-and-fall-el-paso/index.html"
+    },
+    {
+      "source": "/guides/what-to-do-after-motorcycle-accident-el-paso",
+      "destination": "/guides/what-to-do-after-motorcycle-accident-el-paso/index.html"
     },
     {
       "source": "/guides/what-to-do-after-arrest-el-paso",

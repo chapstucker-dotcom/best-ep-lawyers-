@@ -88,6 +88,9 @@ const motorcyclePage: PracticeAreaPageData = {
         "A fatal motorcycle collision caused by another party's wrongful conduct may support wrongful death and survival claims, subject to Texas law and the facts of the case.",
     },
   ],
+  resourceLinks: [
+    { label: "What to Do After a Motorcycle Accident in El Paso", path: "/guides/what-to-do-after-motorcycle-accident-el-paso/" },
+  ],
   relatedPages: [
     { label: "Brain Injury Lawyers", path: "/el-paso-brain-injury-lawyers/" },
     { label: "Catastrophic Injury Lawyers", path: "/el-paso-catastrophic-injury-lawyers/" },

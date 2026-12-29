@@ -137,6 +137,10 @@ const uninsuredMotoristPage: PracticeAreaPageData = {
 
   resourceLinks: [
     {
+      label: "What to Do After a Motorcycle Accident in El Paso",
+      path: "/guides/what-to-do-after-motorcycle-accident-el-paso/",
+    },
+    {
       label: "What Happens if the Driver Who Hit You Is Uninsured in Texas?",
       path: "/guides/uninsured-driver-accident-texas",
     },
