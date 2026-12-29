@@ -1292,6 +1292,127 @@ export const articles: Article[] = [
       },
     ],
   },
+  {
+    id: "unpaid-wages-el-paso-texas",
+    slug: "unpaid-wages-el-paso-texas",
+    title: "Unpaid Wages in El Paso, Texas: What to Do When Your Employer Does Not Pay",
+    seoTitle: "Unpaid Wages in El Paso, TX | What to Do If You Are Not Paid",
+    metaDescription: "Not paid for work in El Paso? Learn how to record unpaid wages, overtime and final pay, contact state and federal agencies, and compare local employment lawyers.",
+    summary: "A practical guide for El Paso workers dealing with missing paychecks, unpaid overtime, commissions, deductions or final wages, including records to save and where to seek help.",
+    topic: "Employment Law",
+    readTime: "6 min read",
+    updatedAt: "2026-12-29",
+    relatedPracticeArea: {
+      label: "Compare El Paso Wage and Hour Lawyers",
+      path: "/el-paso-wage-hour-lawyers/"
+    },
+    sections: [
+      {
+        heading: "Start by identifying the missing pay",
+        paragraphs: [
+          "A missing paycheck can create an immediate financial problem for an El Paso household. Identify the employer, the relevant pay period, the amount you expected, the date payment was due, and the amount you actually received.",
+          "Unpaid wages can involve regular pay, overtime, unpaid commissions or bonuses under an applicable agreement, improper deductions, or a final paycheck. Different laws and procedures may apply depending on the kind of pay, your working relationship, and the facts."
+        ],
+        bullets: [
+          "Record dates worked, hours, agreed pay rate and expected paydays.",
+          "Compare pay statements against payments actually received.",
+          "Save the written compensation agreement and any commission or bonus terms."
+        ]
+      },
+      {
+        heading: "Preserve your own evidence",
+        paragraphs: [
+          "Keep accessible copies of your own pay stubs, time records, schedules, bank payment records, work-related messages and written wage agreements. If records are missing, write a factual timeline based on what you remember. Do not access files or accounts you are not authorized to use.",
+          "When it is safe and appropriate, ask payroll or the employer in writing to explain the discrepancy and preserve their response. Do not wait for an informal resolution if a filing deadline may be approaching."
+        ]
+      },
+      {
+        heading: "Texas Payday Law and the Texas Workforce Commission",
+        paragraphs: [
+          "The Texas Workforce Commission (TWC) administers a wage-claim process under the Texas Payday Law. An eligible worker may file a wage claim when an employer fails to pay wages due under that law. The process is not identical to a federal overtime complaint or a lawsuit.",
+          "For a Texas Payday Law wage claim, TWC generally requires filing no later than 180 days after the wages became due. This is a specific administrative filing deadline, not a universal deadline for every employment claim. Ask TWC or a licensed attorney which process and deadlines apply to your situation.",
+          "TWC requests information about the employer, wage agreement, pay rate, dates and amount claimed. Its official wage-claim information and form are linked in the primary sources below."
+        ]
+      },
+      {
+        heading: "Unpaid overtime and federal wage rights",
+        paragraphs: [
+          "Under the Fair Labor Standards Act, covered nonexempt employees ordinarily must receive overtime compensation of at least one and one-half times their regular rate for hours worked beyond 40 in a workweek. Exceptions and coverage rules may apply.",
+          "Being paid a salary or being called an independent contractor does not by itself establish whether you are exempt or properly classified. The actual employment relationship and applicable legal standards matter.",
+          "The U.S. Department of Labor Wage and Hour Division can provide guidance about federal wage and overtime protections and its complaint process. A federal complaint and a Texas wage claim have distinct rules; seek guidance before choosing a process."
+        ]
+      },
+      {
+        heading: "What if the missing payment is your final paycheck?",
+        paragraphs: [
+          "Texas Workforce Commission guidance states that final pay for an employee discharged by the employer is due within six calendar days of discharge. An employee who voluntarily leaves is generally due final pay on the next regularly scheduled payday.",
+          "Disputes over commissions, bonuses, leave or other compensation may depend on the law and the applicable agreement or policy. Preserve the separation notice, compensation documents and payment records."
+        ]
+      },
+      {
+        heading: "What if you are concerned about retaliation?",
+        paragraphs: [
+          "Federal wage protections can prohibit retaliation for certain protected activities, including raising covered wage concerns or participating in a wage investigation. Whether a particular action qualifies depends on the applicable law and circumstances.",
+          "Preserve communications and record dates of scheduling changes, discipline, termination or other events connected to a wage complaint. A qualified employment lawyer or the appropriate agency can help evaluate available options."
+        ]
+      },
+      {
+        heading: "Finding help in El Paso",
+        paragraphs: [
+          "El Paso workers may contact the Texas Workforce Commission for state wage-claim information, or the U.S. Department of Labor Wage and Hour Division for federal wage and hour questions. A licensed Texas employment lawyer can help assess more complex disputes involving worker classification, commissions, contracts, retaliation or overlapping state and federal rights.",
+          "Before a consultation, organize your timeline, compensation agreement, pay records and relevant communications. Ask which legal or administrative options are available, what deadlines may apply, and how the attorney handles fees and expenses."
+        ]
+      }
+    ],
+    faqs: [
+      {
+        question: "What can I do if my employer does not pay me in El Paso?",
+        answer: "Document the missing pay, preserve your records, and promptly ask the Texas Workforce Commission, the U.S. Department of Labor or a licensed employment attorney which procedures may apply."
+      },
+      {
+        question: "How long do I have to file a Texas Payday Law wage claim?",
+        answer: "The TWC administrative wage-claim deadline is generally 180 days from the date the wages became due. Other legal claims may have different deadlines. Do not assume that one deadline applies to every remedy."
+      },
+      {
+        question: "Can I ask about unpaid overtime if I receive a salary?",
+        answer: "Yes. Eligibility depends on coverage, exemptions, duties, pay and other applicable rules. A salary alone does not settle whether overtime is owed."
+      },
+      {
+        question: "When is final pay due after leaving a job in Texas?",
+        answer: "Under Texas Payday Law guidance, discharge generally triggers a six-calendar-day deadline, while voluntary separation generally means the next regularly scheduled payday. Particular compensation terms may require additional review."
+      },
+      {
+        question: "Can unpaid commissions be part of a wage claim?",
+        answer: "Potentially. Keep the commission agreement, sales or payment records and related communications so the agency or attorney can evaluate whether compensation was earned and due."
+      }
+    ],
+    sources: [
+      {
+        name: "Texas Workforce Commission - Wage Claim and Appeal Process",
+        url: "https://efte.twc.texas.gov/wage_claims_in_texas.html"
+      },
+      {
+        name: "Texas Workforce Commission - Are You Owed Wages?",
+        url: "https://www.twc.texas.gov/sites/default/files/fdcm/docs/wh-52-eng-are-you-owed-wages-twc.pdf"
+      },
+      {
+        name: "Texas Workforce Commission - Final Pay",
+        url: "https://efte.twc.texas.gov/final_pay.html"
+      },
+      {
+        name: "U.S. Department of Labor - Overtime Pay",
+        url: "https://www.dol.gov/agencies/whd/overtime/"
+      },
+      {
+        name: "U.S. Department of Labor - Retaliation",
+        url: "https://www.dol.gov/agencies/whd/retaliation"
+      },
+      {
+        name: "U.S. Department of Labor - Pay, Overtime and Leave Complaints",
+        url: "https://beta.dol.gov/contact-us/file-complaint/pay-overtime-and-leave"
+      }
+    ]
+  },
 ];
 
 export const getArticleBySlug = (slug: string | undefined) =>
