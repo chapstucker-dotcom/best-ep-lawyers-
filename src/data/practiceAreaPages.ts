@@ -1106,7 +1106,7 @@ export const practiceAreaPages: PracticeAreaPageData[] = [
       { label: "Wrongful Death", path: "/el-paso-wrongful-death-lawyers/" },
     ],
     resourceLinks: [
-      { label: "What to Do After a Car Accident in El Paso, Texas", path: "/guides/what-to-do-after-car-accident-el-paso/" },
+      { label: "What to Do After an Uber or Lyft Accident in El Paso", path: "/guides/what-to-do-after-uber-lyft-accident-el-paso/" },
       { label: "What Happens if the Driver Who Hit You Is Uninsured in Texas?", path: "/guides/uninsured-driver-accident-texas/" },
       { label: "How to Get a Texas Crash Report After an El Paso Accident", path: "/guides/how-to-get-texas-crash-report-el-paso/" },
     ],

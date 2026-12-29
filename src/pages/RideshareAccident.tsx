@@ -124,6 +124,12 @@ const rideshareAccidentPage: PracticeAreaPageData = {
       path: "/el-paso-wrongful-death-lawyers",
     },
   ],
+
+  resourceLinks: [
+    { label: "What to Do After an Uber or Lyft Accident in El Paso", path: "/guides/what-to-do-after-uber-lyft-accident-el-paso/" },
+    { label: "How to Get a Texas Crash Report", path: "/guides/how-to-get-texas-crash-report-el-paso/" },
+    { label: "Uninsured Driver Accident Guide", path: "/guides/uninsured-driver-accident-texas/" },
+  ],
 };
 
 export default function RideshareAccident() {
