@@ -59,7 +59,7 @@ export default function Hero({ onSearch, searchValue, onSearchValueChange }: Her
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
             className="flex min-w-0 items-center gap-3 text-left"
           >
-            <img src="/logo.png" alt="El Paso's Best Lawyers emblem" width={56} height={56} className="h-12 w-12 shrink-0 rounded-full object-contain sm:h-14 sm:w-14" />
+            <img src="/logo-header-168.webp" alt="El Paso's Best Lawyers emblem" width={56} height={56} loading="eager" className="h-12 w-12 shrink-0 rounded-full object-contain sm:h-14 sm:w-14" />
             <span className="min-w-0">
               <span className="block font-serif text-lg font-black leading-tight sm:text-[26px]">El Paso&apos;s Best Lawyers</span>
               <span className="block text-xs text-white/85 sm:text-sm">Connecting People. Strengthening Community.</span>
