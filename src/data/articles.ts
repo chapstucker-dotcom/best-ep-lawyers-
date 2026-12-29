@@ -1745,6 +1745,141 @@ export const articles: Article[] = [
       }
     ]
   },
+  {
+    id: "catastrophic-injury-future-care-lost-income-el-paso",
+    slug: "catastrophic-injury-future-care-lost-income-el-paso",
+    title: "Catastrophic Injuries in El Paso: Documenting Future Care and Lost Income",
+    seoTitle: "Catastrophic Injury Claims in El Paso: Future Care and Income",
+    metaDescription: "A practical guide for El Paso families documenting rehabilitation, caregiving, future medical needs, lost wages and reduced earning capacity after severe injuries.",
+    summary: "Help your family organize the records that explain how a catastrophic injury affects care needs, household responsibilities, employment and long-term independence.",
+    topic: "Personal Injury",
+    readTime: "7 min read",
+    updatedAt: "2026-12-29",
+    relatedPracticeArea: {
+      label: "Compare El Paso Catastrophic Injury Lawyers",
+      path: "/el-paso-catastrophic-injury-lawyers/"
+    },
+    sections: [
+      {
+        heading: "Look beyond the initial hospital bill",
+        paragraphs: [
+          "A life-changing injury can affect far more than the days a person spends in the hospital. A family may face rehabilitation appointments, equipment needs, changes at home, missed work, new responsibilities and uncertainty about future independence. This guide is designed to help El Paso families organize information for conversations with care teams, support services, insurers and attorneys.",
+          "No single checklist establishes the value of a claim. An injury's effects depend on the person's circumstances, supporting evidence, applicable law and how the injury occurred. Prioritize the person's care and privacy over collecting paperwork."
+        ]
+      },
+      {
+        heading: "Create a record of medical and rehabilitation needs",
+        paragraphs: [
+          "Start with one private folder or secure document system. Record providers, dates, diagnoses as documented by clinicians, referrals, treatment recommendations and related expenses. Keep copies of discharge instructions, itemized bills, explanations of benefits and payments so that billed, paid and outstanding amounts are distinguishable.",
+          "When a treating professional recommends additional care, keep that recommendation and any written cost estimate. Families should not try to predict a medical prognosis themselves. An attorney may consult qualified medical or rehabilitation professionals when future needs are disputed."
+        ],
+        bullets: [
+          "Hospital and emergency treatment records, rehabilitation summaries and appointment schedules.",
+          "Written recommendations for therapy, assistive equipment, medications or other ongoing services.",
+          "Bills, receipts, insurance coverage decisions and estimates for recommended services.",
+          "Transportation and accommodation records when treatment requires travel, including trips outside El Paso."
+        ]
+      },
+      {
+        heading: "Track caregiving and changes at home",
+        paragraphs: [
+          "A serious injury may change who helps with transportation, meals, personal care, household duties, communication or appointments. A simple factual log can help a family explain the difference between life before the injury and daily life afterward.",
+          "Use dates, approximate time spent and specific tasks, rather than assigning a dollar value to each activity without professional guidance. If the care team identifies accessibility needs, keep relevant written assessments and estimates for appropriate equipment or modifications. Unpaid family assistance is worth documenting, but whether and how any cost is legally recoverable depends on the case."
+        ],
+        bullets: [
+          "Date and task: for example, transportation to a rehabilitation appointment or help with a routine activity.",
+          "Who provided the assistance, time spent and whether any payment was made.",
+          "Any work missed by a caregiver, related receipts or written accessibility recommendations.",
+          "The injured person's own observations, recorded with their permission when appropriate."
+        ]
+      },
+      {
+        heading: "Understand lost wages and reduced earning capacity",
+        paragraphs: [
+          "Missed pay and reduced ability to earn in the future are related but distinct issues. A person who misses several weeks of work may have records of actual wage losses. A person who returns with new restrictions or cannot return to the same occupation may also need an assessment of how those limitations affect future employment.",
+          "Texas Civil Practice and Remedies Code Section 18.091 requires evidence of certain claimed earnings and earning-capacity losses to reflect income taxes. An attorney can help identify the records and qualified experts needed to evaluate these issues rather than relying on an unsupported estimate."
+        ],
+        bullets: [
+          "Pay statements, tax and earnings records, employment agreements and benefits information.",
+          "Written job duties, hours, attendance records and leave or disability paperwork.",
+          "Clinician-documented work restrictions, changes in duties or schedules, and relevant employer correspondence.",
+          "For self-employed people, invoices, contracts, business records and information about how work changed."
+        ]
+      },
+      {
+        heading: "How future care and other losses may be evaluated",
+        paragraphs: [
+          "In a legally supported catastrophic injury claim, economic losses may include medical expenses, diminished earning capacity and certain future costs. Depending on the applicable law, other losses may include pain, physical impairment or disfigurement. Texas damages law distinguishes economic losses from noneconomic losses; a claim does not automatically support every category.",
+          "Complex cases may require a medical specialist, a life-care planner, a vocational expert or an economist to assess likely needs, work limitations and costs. A life-care plan is an individualized assessment, not a fixed payout schedule. Ask counsel what evidence is appropriate and how potential insurance coverage, causation and other legal rules affect the evaluation.",
+          "Before agreeing to a settlement or release, understand what it resolves and ask how future needs, existing bills and potential reimbursement obligations would be addressed. Review the actual terms with qualified counsel."
+        ]
+      },
+      {
+        heading: "Rehabilitation and employment support for El Paso families",
+        paragraphs: [
+          "Support may be available independently of any legal claim. Texas Health and Human Services operates Comprehensive Rehabilitation Services for qualifying people with traumatic brain injuries or traumatic spinal cord injuries. Its official program page explains eligibility and service options, including limitations and coordination with other benefits.",
+          "The Texas Workforce Commission's Vocational Rehabilitation Services program may assist eligible individuals with disabilities in pursuing or maintaining employment. Its applicant guide explains the program and how to seek information. Eligibility, service availability and individual needs vary; neither program is a promise of coverage or legal compensation.",
+          "Ask your treating provider or hospital discharge team about appropriate referrals and local services. Families dealing with records in more than one language may also want to ask providers about interpretation and document access. Preserve originals and request assistance rather than translating confidential medical records through unverified services."
+        ]
+      },
+      {
+        heading: "Prepare for a legal consultation and check deadlines",
+        paragraphs: [
+          "Organize a short chronology of the incident, treatment, work changes and current concerns. Bring relevant crash or incident records, insurance documents, the care log, employment records and written future-care recommendations. Ask how the firm evaluates serious injury cases, communicates with families, uses qualified experts and handles fees and case expenses.",
+          "Texas Civil Practice and Remedies Code Section 16.003 generally provides a two-year period from accrual for personal injury lawsuits. Exceptions and special deadlines may apply; work-related, medical negligence and government-related claims can involve different requirements. Do not assume that continuing treatment, discussions with an insurer or an application for benefits extends a lawsuit deadline.",
+          "This educational guide does not determine eligibility for compensation, benefits or legal representation. A licensed attorney can evaluate the particular circumstances."
+        ]
+      }
+    ],
+    faqs: [
+      {
+        question: "What is a catastrophic injury?",
+        answer: "The term commonly describes a severe injury with lasting or potentially permanent effects on health, work or independence. Legal consequences depend on the particular claim and evidence."
+      },
+      {
+        question: "Can future rehabilitation and care costs be included in a claim?",
+        answer: "Potentially, if legally recoverable and supported by appropriate evidence of the injury, anticipated needs and costs. The circumstances determine what can be claimed."
+      },
+      {
+        question: "How are lost wages different from loss of earning capacity?",
+        answer: "Lost wages concern income missed because of the injury. Loss of earning capacity concerns how the injury may affect the person's ability to earn in the future; expert assessment may be needed."
+      },
+      {
+        question: "What should family caregivers document?",
+        answer: "Keep a factual log of assistance provided, dates, tasks, time, expenses and relevant employment changes. Whether any particular loss is legally recoverable depends on the facts."
+      },
+      {
+        question: "Are there rehabilitation programs outside the legal claim?",
+        answer: "Texas HHS Comprehensive Rehabilitation Services and TWC Vocational Rehabilitation Services may be relevant for eligible individuals. Check the official resources for current criteria and availability."
+      },
+      {
+        question: "Do I need to wait until recovery is complete before talking with a lawyer?",
+        answer: "No. Early legal review can help identify deadlines and evidence needs. The timing of any claim or resolution depends on the circumstances."
+      }
+    ],
+    sources: [
+      {
+        name: "Texas Civil Practice and Remedies Code - Section 18.091 (proof of earnings-related losses)",
+        url: "https://statutes.capitol.texas.gov/Docs/CP/htm/CP.18.htm"
+      },
+      {
+        name: "Texas Civil Practice and Remedies Code - Chapter 41 (damages)",
+        url: "https://statutes.capitol.texas.gov/?artSec=41.008&chapter=CP.41&code=CP&tab=2"
+      },
+      {
+        name: "Texas Civil Practice and Remedies Code - Section 16.003 (limitations)",
+        url: "https://statutes.capitol.texas.gov/docviewer/?docName=CP.16.htm"
+      },
+      {
+        name: "Texas Health and Human Services - Comprehensive Rehabilitation Services",
+        url: "https://www.hhs.texas.gov/services/disability/comprehensive-rehabilitation-services-crs"
+      },
+      {
+        name: "Texas Workforce Commission - Vocational Rehabilitation Services Guide for Applicants",
+        url: "https://www.twc.texas.gov/sites/default/files/vr/pub/vr-guide-for-applicants-twc.pdf"
+      }
+    ]
+  },
 ];
 
 export const getArticleBySlug = (slug: string | undefined) =>

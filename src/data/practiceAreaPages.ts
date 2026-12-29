@@ -3113,6 +3113,7 @@ export const practiceAreaPages: PracticeAreaPageData[] = [
     ],
     relatedPages: [
       { label: "Brain Injury", path: "/el-paso-brain-injury-lawyers/" },
+      { label: "Catastrophic Injury", path: "/el-paso-catastrophic-injury-lawyers/" },
       { label: "Car Accident", path: "/el-paso-car-accident-lawyers/" },
       {
         label: "Construction Accident",
@@ -3121,6 +3122,7 @@ export const practiceAreaPages: PracticeAreaPageData[] = [
       { label: "Wrongful Death", path: "/el-paso-wrongful-death-lawyers/" },
     ],
     resourceLinks: [
+      { label: "Catastrophic Injury Guide: Future Care and Lost Income", path: "/guides/catastrophic-injury-future-care-lost-income-el-paso/" },
       { label: "Browse All Texas Law Guides", path: "/guides/" },
     ],
     lastUpdated: "August 31, 2026",

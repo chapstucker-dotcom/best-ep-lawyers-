@@ -95,13 +95,16 @@ const brainInjuryPage: PracticeAreaPageData = {
     },
   ],
   relatedPages: [
-    { label: "Personal Injury", path: "/el-paso-personal-injury-lawyers" },
+    { label: "Personal Injury", path: "/el-paso-personal-injury-lawyers/" },
+    { label: "Catastrophic Injury", path: "/el-paso-catastrophic-injury-lawyers/" },
+    { label: "Traumatic Brain Injury", path: "/el-paso-traumatic-brain-injury-lawyers/" },
     { label: "Car Accident", path: "/el-paso-car-accident-lawyers" },
     { label: "Truck Accident", path: "/el-paso-truck-accident-lawyers" },
     { label: "Medical Malpractice", path: "/el-paso-medical-malpractice-lawyers" },
     { label: "Wrongful Death", path: "/el-paso-wrongful-death-lawyers" },
   ],
   resourceLinks: [
+    { label: "Catastrophic Injury Guide: Future Care and Lost Income", path: "/guides/catastrophic-injury-future-care-lost-income-el-paso/" },
     { label: "What to Do After a Car Accident in El Paso, Texas", path: "/guides/what-to-do-after-car-accident-el-paso" },
     { label: "How Long Do You Have to File a Car Accident Claim in Texas?", path: "/guides/texas-car-accident-statute-of-limitations" },
     { label: "What Evidence Matters After a Truck Accident in Texas?", path: "/guides/truck-accident-evidence-texas" },

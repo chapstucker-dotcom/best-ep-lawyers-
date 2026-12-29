@@ -430,6 +430,11 @@
       "permanent": true
     },
     {
+      "source": "/guides/catastrophic-injury-future-care-lost-income-el-paso",
+      "destination": "/guides/catastrophic-injury-future-care-lost-income-el-paso/",
+      "permanent": true
+    },
+    {
       "source": "/pricing",
       "destination": "/pricing/",
       "permanent": true
@@ -1145,6 +1150,10 @@
     {
       "source": "/guides/what-to-do-after-motorcycle-accident-el-paso",
       "destination": "/guides/what-to-do-after-motorcycle-accident-el-paso/index.html"
+    },
+    {
+      "source": "/guides/catastrophic-injury-future-care-lost-income-el-paso",
+      "destination": "/guides/catastrophic-injury-future-care-lost-income-el-paso/index.html"
     },
     {
       "source": "/guides/what-to-do-after-arrest-el-paso",

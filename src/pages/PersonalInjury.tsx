@@ -651,6 +651,10 @@ export default function PersonalInjury() {
           Riding a motorcycle?{" "}
           <Link to="/guides/what-to-do-after-motorcycle-accident-el-paso/" className="font-semibold text-amber-400 hover:underline">
             What to Do After a Motorcycle Accident in El Paso.
+          </Link>{" "}
+          For families managing serious injuries,{" "}
+          <Link to="/guides/catastrophic-injury-future-care-lost-income-el-paso/" className="font-semibold text-amber-400 hover:underline">
+            learn how to document future care and lost income.
           </Link>
         </p>
 

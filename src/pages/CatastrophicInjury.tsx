@@ -88,15 +88,17 @@ const catastrophicInjuryPage: PracticeAreaPageData = {
   ],
   relatedPages: [
     { label: "Personal Injury", path: "/el-paso-personal-injury-lawyers" },
-    { label: "Brain Injury", path: "/el-paso-brain-injury-lawyers" },
+    { label: "Brain Injury", path: "/el-paso-brain-injury-lawyers/" },
+    { label: "Traumatic Brain Injury", path: "/el-paso-traumatic-brain-injury-lawyers/" },
     { label: "Construction Accident", path: "/el-paso-construction-accident-lawyers" },
     { label: "Truck Accident", path: "/el-paso-truck-accident-lawyers" },
     { label: "Medical Malpractice", path: "/el-paso-medical-malpractice-lawyers" },
     { label: "Wrongful Death", path: "/el-paso-wrongful-death-lawyers" },
   ],
   resourceLinks: [
-    { label: "El Paso Legal Guides", path: "/guides" },
-    { label: "What Evidence Matters After a Truck Accident in Texas?", path: "/guides/truck-accident-evidence-texas" },
+    { label: "Catastrophic Injury Guide: Future Care and Lost Income", path: "/guides/catastrophic-injury-future-care-lost-income-el-paso/" },
+    { label: "El Paso Legal Guides", path: "/guides/" },
+    { label: "What Evidence Matters After a Truck Accident in Texas?", path: "/guides/truck-accident-evidence-texas/" },
   ],
   lastUpdated: "October 27, 2026",
 };
