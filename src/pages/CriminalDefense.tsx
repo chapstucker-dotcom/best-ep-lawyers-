@@ -610,7 +610,19 @@ export default function CriminalDefense() {
             for your criminal defense consultation.
           </p>
 
-          <div className="mt-6 grid gap-4 md:grid-cols-3">
+          <div className="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+            <a
+              href="/guides/how-to-choose-a-criminal-defense-lawyer-el-paso/"
+              className="rounded-xl border border-slate-700 bg-slate-900 p-6 hover:border-amber-400"
+            >
+              <h3 className="text-xl font-bold text-amber-400">
+                Choosing a Criminal Defense Lawyer
+              </h3>
+              <p className="mt-3 leading-7 text-slate-300">
+                Compare relevant experience, court representation, fees and communication.
+              </p>
+            </a>
+
             <a
               href="/guides/what-to-do-after-arrest-el-paso/"
               className="rounded-xl border border-slate-700 bg-slate-900 p-6 hover:border-amber-400"

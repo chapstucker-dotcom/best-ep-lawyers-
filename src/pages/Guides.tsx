@@ -18,7 +18,7 @@ export default function Guides() {
   useSeo({
     title: "Texas Law Guides for El Paso | El Paso's Best Lawyers",
     description:
-      "Plain-English Texas legal guides for El Paso residents covering car accidents, personal injury, DWI, family law, wrongful death, insurance, and more.",
+      "Practical Texas legal guides for El Paso residents on choosing lawyers, immigration, criminal defense, family law, business law, personal injury and more.",
     path: "/guides/",
   });
 

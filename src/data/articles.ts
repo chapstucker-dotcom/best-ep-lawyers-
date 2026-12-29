@@ -26,6 +26,7 @@ export type Article = {
   publishedAt?: string;
   updatedAt: string;
   relatedPracticeArea: { label: string; path: string };
+  relatedGuideSlugs?: string[];
   sections: ArticleSection[];
   faqs: ArticleFaq[];
   sources: ArticleSource[];
@@ -1877,6 +1878,608 @@ export const articles: Article[] = [
       {
         name: "Texas Workforce Commission - Vocational Rehabilitation Services Guide for Applicants",
         url: "https://www.twc.texas.gov/sites/default/files/vr/pub/vr-guide-for-applicants-twc.pdf"
+      }
+    ]
+  },
+  {
+    id: "how-to-choose-a-lawyer-el-paso",
+    slug: "how-to-choose-a-lawyer-el-paso",
+    title: "How to Choose the Right Lawyer in El Paso: 10 Questions to Ask",
+    seoTitle: "How to Choose a Lawyer in El Paso, TX: 10 Questions",
+    metaDescription: "Compare El Paso attorneys with a practical 10-question checklist covering license verification, experience, fees, communication, language access and engagement terms.",
+    summary: "A step-by-step way to evaluate local lawyers, compare consultation answers and understand the agreement before hiring.",
+    topic: "Finding a Lawyer",
+    readTime: "6 min read",
+    publishedAt: "2026-12-29",
+    updatedAt: "2026-12-29",
+    relatedPracticeArea: {
+      label: "Explore El Paso Lawyers by Practice Area",
+      path: "/"
+    },
+    relatedGuideSlugs: [
+      "how-to-choose-a-criminal-defense-lawyer-el-paso",
+      "how-to-choose-an-immigration-lawyer-el-paso",
+      "prepare-first-family-law-consultation-el-paso",
+      "when-small-business-needs-a-lawyer-el-paso"
+    ],
+    sections: [
+      {
+        heading: "Start with the problem, not the advertisement",
+        paragraphs: [
+          "Finding a lawyer in El Paso can feel overwhelming when a family, job, business or legal situation changes unexpectedly. The right starting point is the type of help you need, not the first name you see online. Write down what happened, what you want to resolve and whether any papers have a hearing date or response deadline.",
+          "Some issues overlap. A criminal matter may involve immigration consequences; a family dispute may also involve a business or property. Tell prospective counsel about the overlap so they can identify whether additional expertise is needed."
+        ]
+      },
+      {
+        heading: "Questions 1 and 2: Verify qualifications and relevant experience",
+        paragraphs: [
+          "Ask which attorney would be responsible for the matter. Look up the individual, not just the law firm name, in the appropriate licensing authority's directory. For a Texas lawyer, the State Bar of Texas profile can help you check license information and public discipline. If a firm claims board certification, confirm the attorney and specialty with the Texas Board of Legal Specialization. Certification is voluntary, and no single credential establishes suitability."
+        ],
+        bullets: [
+          "1. Who would represent me, and where can I verify that person's license and claimed credentials?",
+          "2. What experience do you have with the specific problem I am facing, including matters with similar complications?"
+        ]
+      },
+      {
+        heading: "Questions 3 and 4: Understand the approach and urgency",
+        paragraphs: [
+          "Rather than requesting a prediction, ask the attorney to explain what information is still missing, what decisions are likely to arise and what the next step would be. Discuss deadlines early. No online profile or consultation can promise a result."
+        ],
+        bullets: [
+          "3. What are the realistic options, risks and initial steps you would consider?",
+          "4. Are there deadlines, notices or safety concerns that need attention immediately?"
+        ]
+      },
+      {
+        heading: "Questions 5 and 6: Know who will communicate with you",
+        paragraphs: [
+          "A larger firm may assign several people to a case; a smaller practice may rely on one attorney and support staff. Neither arrangement is automatically better. Ask who answers questions, how updates are delivered, whether documents are explained in your preferred language and how urgent matters are handled. In El Paso, many families benefit from being able to communicate in English or Spanish without confusion."
+        ],
+        bullets: [
+          "5. Who will handle my matter day to day, and who will attend hearings or negotiations?",
+          "6. How often should I expect updates, and can we communicate in my preferred language?"
+        ]
+      },
+      {
+        heading: "Questions 7 and 8: Compare fees and what is included",
+        paragraphs: [
+          "Consultation charges and fee arrangements differ. Ask what the initial payment covers, how future charges are calculated and which expenses are separate. Comparing a flat quote to an hourly estimate is meaningful only if both cover comparable work. Request written terms and clarify any costs you cannot predict."
+        ],
+        bullets: [
+          "7. What is the fee structure, what costs are separate, and when will I receive billing information?",
+          "8. What work is included, what is excluded, and how would the agreement change if the scope expands?"
+        ]
+      },
+      {
+        heading: "Questions 9 and 10: Confirm the engagement and your responsibilities",
+        paragraphs: [
+          "Before sending payment or assuming a deadline is covered, ask the lawyer to confirm in writing whether the firm has accepted the matter and exactly what it will do. Discuss who may access sensitive information and the secure way to deliver records. If you are comparing more than one firm, keep your notes private."
+        ],
+        bullets: [
+          "9. What records, decisions or actions will you need from me?",
+          "10. What must happen before representation begins, and what are the terms for ending or transferring the engagement?"
+        ]
+      },
+      {
+        heading: "Compare answers using the same scorecard",
+        paragraphs: [
+          "Use one page for each attorney. Note licensing checks, relevant experience, the proposed first step, communication arrangements, estimated costs, scope and unresolved questions. Give greater weight to things you can verify than to slogans, placement, ratings or promises. You can browse EPBL by practice area and use the specialty guides below to tailor this checklist.",
+          "If someone cannot afford private representation, civil legal aid or other assistance may be available depending on eligibility and the issue. For criminal matters, the appointment process is separate. Do not let comparison shopping delay attention to a time-sensitive notice. This guide is educational and is not legal advice."
+        ]
+      }
+    ],
+    faqs: [
+      {
+        question: "How do I check whether an El Paso lawyer is licensed?",
+        answer: "Search the individual through the State Bar of Texas directory for Texas license information and public discipline. For other jurisdictions, check the corresponding licensing authority."
+      },
+      {
+        question: "Is the highest-rated lawyer always the best fit?",
+        answer: "No. Reviews and professional visibility are only part of the picture. Relevant experience, qualifications, practical approach, communication and clear terms matter."
+      },
+      {
+        question: "Should I speak with more than one attorney?",
+        answer: "When time and circumstances permit, comparing consultations can help you understand differences in scope, fees and approach. Do not delay urgent legal action to do so."
+      },
+      {
+        question: "Does an initial consultation mean the lawyer represents me?",
+        answer: "Do not assume representation has begun. Confirm acceptance, scope and responsibility for any deadlines directly with the lawyer."
+      },
+      {
+        question: "Can I find a lawyer who communicates in Spanish?",
+        answer: "Ask the firm whether the responsible attorney, staff or interpreter can explain legal advice and written documents in your preferred language."
+      }
+    ],
+    sources: [
+      {
+        name: "State Bar of Texas - Find a Lawyer",
+        url: "https://www.texasbar.com/am/Template.cfm?template=%2FCustomsource%2FMemberDirectory%2FSearch_form_client_main.cfm"
+      },
+      {
+        name: "State Bar of Texas - FAQs for the Public",
+        url: "https://www.texasbar.com/Content/NavigationMenu/ForThePublic/FAQsforthePublic/default.htm"
+      },
+      {
+        name: "State Bar of Texas - Preparing to Meet a Lawyer",
+        url: "https://www.texasbar.com/Content/NavigationMenu/ForThePublic/DoYouNeedaLawyer/LRISBePreparedandSaveMoney/default.htm"
+      },
+      {
+        name: "Texas Board of Legal Specialization - Find a Board Certified Lawyer",
+        url: "https://www.tbls.org/findlawyer"
+      },
+      {
+        name: "Texas Law Help - Texas RioGrande Legal Aid",
+        url: "https://texaslawhelp.org/directory/trla"
+      }
+    ]
+  },
+  {
+    id: "how-to-choose-a-criminal-defense-lawyer-el-paso",
+    slug: "how-to-choose-a-criminal-defense-lawyer-el-paso",
+    title: "How to Choose a Criminal Defense Lawyer in El Paso, Texas",
+    seoTitle: "How to Choose an El Paso Criminal Defense Lawyer",
+    metaDescription: "Learn how to evaluate El Paso criminal defense counsel, prepare for a consultation, clarify fees and court appearances, and explore appointed counsel options.",
+    summary: "Compare defense attorneys by relevant case experience, practical preparation, communication, possible collateral issues and engagement terms.",
+    topic: "Criminal Defense",
+    readTime: "6 min read",
+    publishedAt: "2026-12-29",
+    updatedAt: "2026-12-29",
+    relatedPracticeArea: {
+      label: "Compare El Paso Criminal Defense Lawyers",
+      path: "/el-paso-criminal-defense-lawyers/"
+    },
+    relatedGuideSlugs: [
+      "how-to-choose-a-lawyer-el-paso",
+      "what-to-do-after-arrest-el-paso",
+      "texas-dwi-basics-el-paso",
+      "texas-dwi-license-suspension-alr-hearing-el-paso"
+    ],
+    sections: [
+      {
+        heading: "Start with the case status and any upcoming obligations",
+        paragraphs: [
+          "Whether someone is dealing with a misdemeanor allegation, a felony accusation, a DWI case or a pending investigation, it helps to identify the court or agency and the current stage. Bring the actual papers when possible, rather than relying on memory or a secondhand explanation.",
+          "If there is an approaching court date, release condition or other immediate issue, say so when contacting a lawyer. A general consultation should not be treated as confirmation that an attorney has accepted the case or taken responsibility for an appearance."
+        ]
+      },
+      {
+        heading: "Ask about experience with the particular kind of case",
+        paragraphs: [
+          "Criminal defense is not one uniform practice. Ask whether the attorney handles the relevant type of allegation, whether the matter is in state or federal court, and how their practice approaches contested evidence, negotiation and hearings. If a claimed credential is important to you, verify it through the appropriate licensing or certification body.",
+          "An attorney's prior experience may provide useful context, but no responsible evaluation can guarantee dismissal, a particular plea, or a trial outcome. A credible consultation will distinguish known facts from questions that require further review."
+        ],
+        bullets: [
+          "What kinds of cases similar to mine have you handled?",
+          "Who would be responsible for court appearances and direct communication?",
+          "How do you review records and identify what information is still needed?"
+        ]
+      },
+      {
+        heading: "Prepare a small, accurate consultation packet",
+        paragraphs: [
+          "Start with a concise timeline of the relevant dates and the documents you already have. Do not publish details online or send confidential information to an unfamiliar inbox. Ask the firm how to provide documents privately and keep originals intact. Your attorney needs accurate information, including facts that may be difficult to discuss."
+        ],
+        bullets: [
+          "Charging papers, case number, notices, bond or release paperwork and known court dates.",
+          "Contact details for current or previous counsel if applicable.",
+          "Relevant correspondence, existing records and a private list of questions.",
+          "Any employment, licensing, immigration, military or family concerns that could be affected by the case."
+        ]
+      },
+      {
+        heading: "Discuss consequences beyond the charge",
+        paragraphs: [
+          "People in El Paso may work across state lines, serve at Fort Bliss, hold professional credentials or have an immigration matter. Ask counsel whether another professional should review consequences that go beyond the criminal proceeding. Avoid assuming that a particular resolution has no effect on employment, immigration status or other obligations.",
+          "If immigration status could be affected, raise it before decisions are made and ask whether the defense lawyer will coordinate with qualified immigration counsel."
+        ]
+      },
+      {
+        heading: "Clarify fees, scope and communication in writing",
+        paragraphs: [
+          "Ask whether the fee is flat or hourly, what events the stated amount covers, and whether investigation, expert review, appeals or other work may require a separate arrangement. Confirm who answers urgent questions, how the lawyer will share updates and what you need to do while the case is pending.",
+          "Make sure the engagement identifies the case and the lawyer accepting responsibility. A payment receipt or advertisement alone does not explain the scope of representation."
+        ]
+      },
+      {
+        heading: "If you cannot afford private defense counsel",
+        paragraphs: [
+          "El Paso County explains how people may apply for appointed counsel, with eligibility determined through its court-related application process. Appointment may be to the Public Defender's Office or a private attorney who accepts appointments. The county's official instructions describe available application channels. If the person has already been assigned counsel, discuss questions about representation with that lawyer or the appropriate court process.",
+          "Use the linked county resources for current information rather than assuming a commercial directory is necessary. The right next step depends on the case; this guide does not offer a defense strategy or legal advice."
+        ]
+      }
+    ],
+    faqs: [
+      {
+        question: "Can a criminal defense lawyer guarantee my charges will be dismissed?",
+        answer: "No. Ask about an assessment process and options, not a promised result."
+      },
+      {
+        question: "Should I ask about state and federal court experience?",
+        answer: "Yes. Identify where the matter is pending and ask about experience appropriate to that court and type of case."
+      },
+      {
+        question: "How can someone request an appointed lawyer in El Paso?",
+        answer: "Follow the official county application guidance. The court determines qualification and appoints counsel when applicable."
+      },
+      {
+        question: "What should I bring to the first consultation?",
+        answer: "Bring notices, case identifiers, known dates, release documents and a short timeline. Ask counsel how to submit additional material securely."
+      },
+      {
+        question: "Can a criminal case affect immigration matters?",
+        answer: "Potentially. Discuss immigration concerns promptly with defense counsel and qualified immigration counsel before deciding on a resolution."
+      }
+    ],
+    sources: [
+      {
+        name: "State Bar of Texas - Find a Lawyer",
+        url: "https://www.texasbar.com/am/Template.cfm?template=%2FCustomsource%2FMemberDirectory%2FSearch_form_client_main.cfm"
+      },
+      {
+        name: "State Bar of Texas - Preparing to Meet a Lawyer",
+        url: "https://www.texasbar.com/Content/NavigationMenu/ForThePublic/DoYouNeedaLawyer/LRISBePreparedandSaveMoney/default.htm"
+      },
+      {
+        name: "Texas Board of Legal Specialization - Find a Board Certified Lawyer",
+        url: "https://www.tbls.org/findlawyer"
+      },
+      {
+        name: "El Paso County - I Need a Lawyer",
+        url: "https://www.epcounty.com/877/I-Need-a-Lawyer"
+      },
+      {
+        name: "El Paso County - Public Defender",
+        url: "https://epcounty.com/235/Public-Defender"
+      }
+    ]
+  },
+  {
+    id: "how-to-choose-an-immigration-lawyer-el-paso",
+    slug: "how-to-choose-an-immigration-lawyer-el-paso",
+    title: "Finding an Immigration Lawyer in El Paso: What to Look For",
+    seoTitle: "How to Choose an Immigration Lawyer in El Paso, TX",
+    metaDescription: "Find qualified immigration legal help in El Paso: verify attorney or representative credentials, avoid notario scams, clarify services and prepare for a consultation.",
+    summary: "A practical guide to authorized immigration representatives, credentials, bilingual consultations, fraud warning signs and available legal help.",
+    topic: "Immigration",
+    readTime: "6 min read",
+    publishedAt: "2026-12-29",
+    updatedAt: "2026-12-29",
+    relatedPracticeArea: {
+      label: "Compare El Paso Immigration Lawyers",
+      path: "/el-paso-immigration-lawyers/"
+    },
+    relatedGuideSlugs: [
+      "how-to-choose-a-lawyer-el-paso",
+      "how-to-choose-a-criminal-defense-lawyer-el-paso"
+    ],
+    sections: [
+      {
+        heading: "Match the legal help to your specific immigration issue",
+        paragraphs: [
+          "El Paso families may need help with a family petition, an employment-based matter, a residency or citizenship application, a consular process or an immigration court case. These situations can require very different experience. Start by identifying the question, the agency or court involved, and any notice or appointment.",
+          "Before an appointment, ask whether the office handles this kind of matter and whether it can review related issues, such as a prior immigration decision or criminal proceeding. Do not assume that a lawyer who handles one immigration process handles every other one."
+        ]
+      },
+      {
+        heading: "Verify who is legally authorized to provide immigration advice",
+        paragraphs: [
+          "USCIS explains the categories of people authorized to represent applicants before the agency. A licensed attorney may be able to provide representation in federal immigration matters even if licensed in a different U.S. jurisdiction; check that person's actual license and eligibility. The Department of Justice also accredits certain non-attorneys who work for recognized nonprofit organizations.",
+          "DOJ distinguishes partial accreditation, which covers practice before USCIS, from full accreditation, which can include immigration court and Board of Immigration Appeals matters. Use the official rosters to verify an individual's current accreditation and organization. Ask whether the representative can handle your specific proceeding."
+        ],
+        bullets: [
+          "Verify the individual lawyer through the licensing jurisdiction, including any available public disciplinary information.",
+          "Check DOJ recognition and accreditation records if the person is not an attorney.",
+          "Ask who will sign or enter an appearance if representation is established and what forum the person is authorized to appear before."
+        ]
+      },
+      {
+        heading: "Understand the difference between a notario and a lawyer",
+        paragraphs: [
+          "The Spanish term notario can mean something different outside the United States. USCIS warns that U.S. notaries do not have authority to give immigration legal advice merely because they are notaries. A person who can translate or help with clerical tasks is not automatically authorized to assess immigration eligibility or advise on strategy.",
+          "Be cautious about promises of guaranteed approval, special government connections, missing receipts, requests to sign blank forms or pressure to give documents or money before clear terms are provided. Use the USCIS scam information linked below to learn how to recognize and report suspected fraud."
+        ]
+      },
+      {
+        heading: "Ask about bilingual communication and documents",
+        paragraphs: [
+          "In El Paso, many families need to understand both English-language official notices and Spanish-language explanations. Ask whether the responsible lawyer or representative can communicate in your preferred language. If interpreters or translators are involved, clarify how they participate and any associated charges.",
+          "Request copies of submissions, notices and agreements. Discuss who will provide translations, how sensitive records will be protected and what responsibility the representative accepts for monitoring the case. A language match is valuable, but it is not a substitute for authorization or relevant legal experience."
+        ]
+      },
+      {
+        heading: "Prepare the first consultation without oversharing",
+        paragraphs: [
+          "Collect immigration-related documents already in your possession and arrange them by date. Ask the office what to bring and whether there is a secure method to send copies. Do not upload identity documents, immigration numbers or personal histories into public comments or unfamiliar forms."
+        ],
+        bullets: [
+          "Agency or court notices, receipts, decision letters and any scheduled dates.",
+          "Relevant prior applications, petitions or correspondence that you can safely access.",
+          "A brief timeline and list of questions about the process or circumstances.",
+          "Any related criminal, family or employment matter that the lawyer should know about."
+        ]
+      },
+      {
+        heading: "Clarify fees and explore assistance when cost is a concern",
+        paragraphs: [
+          "Request a written description of what work is included and ask which filing expenses, translations or later stages are separate. Ask how changes in your situation would be handled and how the office will notify you of developments. No one can guarantee an immigration outcome.",
+          "DOJ maintains information about providers offering free services for people in immigration proceedings, including listings by court. Providers decide whether they can accept a specific matter; availability and eligibility vary. USCIS and DOJ resources can help you verify information before engaging someone. This guide is informational, not individualized immigration advice."
+        ]
+      }
+    ],
+    faqs: [
+      {
+        question: "Can a notario público represent me in a U.S. immigration case?",
+        answer: "Not based on notary status alone. Verify that the individual is actually an authorized attorney or accredited representative."
+      },
+      {
+        question: "How do I verify a DOJ-accredited representative?",
+        answer: "Use the DOJ Recognition and Accreditation rosters and confirm the person's organization and scope of accreditation."
+      },
+      {
+        question: "Do I need an attorney who speaks Spanish?",
+        answer: "Choose someone who can communicate clearly in your preferred language, directly or through appropriate language support. Also verify credentials and relevant experience."
+      },
+      {
+        question: "Can someone guarantee a visa, green card or other immigration benefit?",
+        answer: "No. Eligibility and decisions depend on facts and the applicable government process; guarantees are a warning sign."
+      },
+      {
+        question: "Where can I look for free immigration legal assistance?",
+        answer: "DOJ publishes a list of pro bono providers for immigration proceedings. Contact the relevant providers to ask about eligibility, capacity and scope."
+      }
+    ],
+    sources: [
+      {
+        name: "USCIS - Legal Services",
+        url: "https://www.uscis.gov/scams-fraud-and-misconduct/avoid-scams/find-legal-services"
+      },
+      {
+        name: "USCIS - Avoid Scams",
+        url: "https://www.uscis.gov/avoidscams"
+      },
+      {
+        name: "U.S. Department of Justice - Recognition and Accreditation Rosters",
+        url: "https://www.justice.gov/eoir/recognition-accreditation-roster-reports"
+      },
+      {
+        name: "U.S. Department of Justice - Authorized Immigration Court Representation",
+        url: "https://www.justice.gov/eoir/can-someone-represent-you-eoir"
+      },
+      {
+        name: "U.S. Department of Justice - Pro Bono Services in Immigration Proceedings",
+        url: "https://www.justice.gov/eoir/pro-bono-legal-service-providers-if-in-immigration-proceedings"
+      },
+      {
+        name: "State Bar of Texas - Find a Lawyer",
+        url: "https://www.texasbar.com/am/Template.cfm?template=%2FCustomsource%2FMemberDirectory%2FSearch_form_client_main.cfm"
+      }
+    ]
+  },
+  {
+    id: "prepare-first-family-law-consultation-el-paso",
+    slug: "prepare-first-family-law-consultation-el-paso",
+    title: "How to Prepare for Your First Family Law Consultation in El Paso",
+    seoTitle: "First Family Law Consultation in El Paso: What to Bring",
+    metaDescription: "Prepare for an El Paso family law consultation with a document checklist, questions about divorce, parenting issues, safety, costs, and next steps.",
+    summary: "A private preparation checklist for El Paso families comparing attorneys for divorce, custody, support, protective orders and other family matters.",
+    topic: "Family Law",
+    readTime: "6 min read",
+    publishedAt: "2026-12-29",
+    updatedAt: "2026-12-29",
+    relatedPracticeArea: {
+      label: "Compare El Paso Family Lawyers",
+      path: "/el-paso-family-lawyers/"
+    },
+    relatedGuideSlugs: [
+      "how-to-choose-a-lawyer-el-paso",
+      "how-to-file-for-divorce-texas-el-paso",
+      "how-to-modify-child-custody-child-support-texas-el-paso",
+      "how-to-get-protective-order-texas-el-paso"
+    ],
+    sections: [
+      {
+        heading: "Identify what you need help with before the meeting",
+        paragraphs: [
+          "A family law consultation is an opportunity to explain what is happening, ask questions and learn what choices may be available. You do not need to have every document or know the correct legal term to contact a lawyer. Describe whether the situation involves separation, parenting arrangements, support, an existing court order, safety concerns or another family matter.",
+          "Explain whether any papers have been served, a hearing is approaching, or an existing order affects your immediate plans. Ask the office if the timing requires a different kind of appointment."
+        ]
+      },
+      {
+        heading: "Put dates, orders and documents in a private folder",
+        paragraphs: [
+          "Prepare a short timeline that distinguishes events from your concerns and includes known dates. Bring current papers and identify prior proceedings if relevant. Keep records that you can lawfully access; do not try to enter another person's account or obtain documents secretly. Ask your attorney about secure sharing."
+        ],
+        bullets: [
+          "Court notices, petitions, signed orders and case numbers, if available.",
+          "A brief timeline of important family events, agreements and existing schedules.",
+          "For financial issues, relevant pay records, expense information, property or debt records you lawfully possess.",
+          "A list of your questions and any upcoming dates mentioned in official papers."
+        ]
+      },
+      {
+        heading: "Ask about the specific experience your family needs",
+        paragraphs: [
+          "A family lawyer may focus on divorce, parenting disputes, agreements, enforcement, adoption or other matters. Ask if the lawyer handles issues like yours and whether the situation may involve other specialists. In El Paso, cross-border families and Fort Bliss-connected households may have additional questions about living arrangements, deployments, travel or property. Explain those facts and let counsel identify the relevant law.",
+          "Ask who will handle your case and how the firm discusses options when parents or spouses disagree. If English or Spanish language access matters, confirm that legal explanations and important documents will be understandable."
+        ]
+      },
+      {
+        heading: "Separate your goals from the outcome you cannot control",
+        paragraphs: [
+          "Write down what matters most to you. For one person it might be a predictable parenting routine; for another it may be access to information, financial stability or resolving a dispute with less conflict. Explain both your priorities and the facts that may make them complicated.",
+          "Ask about possible paths, decisions you may face, and circumstances where negotiation or other processes might be considered. A lawyer needs to evaluate the particular situation rather than promise a specific parenting arrangement or financial result."
+        ]
+      },
+      {
+        heading: "Raise safety or confidentiality concerns first",
+        paragraphs: [
+          "If family violence, stalking or an unsafe home situation is involved, tell the office whether it is safe to call, email, leave messages or send mail. Use a device and contact method you consider safe. If you are in immediate danger, contact emergency services. El Paso County provides information about seeking assistance with protective order applications.",
+          "Do not assume that you must meet with the other party, negotiate directly or collect more evidence before asking for help. An attorney or appropriate support provider can evaluate the circumstances and help identify safer options."
+        ]
+      },
+      {
+        heading: "Compare consultation fees, scope and affordable help",
+        paragraphs: [
+          "Discuss what the firm charges for the consultation, what the proposed representation covers, billing and expenses. Ask whether a limited task or broader representation is being offered and whether the lawyer has accepted responsibility for any pending deadlines. Get the terms in writing before assuming the matter is covered.",
+          "For people who cannot afford private counsel, Texas RioGrande Legal Aid provides information about civil legal assistance in its service area. Eligibility and availability vary. Texas Law Help also explains that appointed representation is not generally available in ordinary family disputes, although exceptions may apply. Use those resources and the linked guides to prepare questions, not as a substitute for advice on your situation."
+        ]
+      }
+    ],
+    faqs: [
+      {
+        question: "Do I need all of my paperwork before meeting a family lawyer?",
+        answer: "No. Bring what you have and identify missing documents or urgent dates. Ask the firm what additional records are needed."
+      },
+      {
+        question: "Should I bring the existing custody or support order?",
+        answer: "Yes, if available. Signed orders and pending notices are useful for identifying what the attorney needs to review."
+      },
+      {
+        question: "What if I have concerns about family violence?",
+        answer: "Tell the office about safe contact arrangements and urgency. El Paso County publishes protective order assistance information; contact emergency services for immediate danger."
+      },
+      {
+        question: "Can I get a court-appointed lawyer for a divorce?",
+        answer: "Ordinary family law cases generally do not provide appointed counsel automatically. Specific proceedings may differ. Check the current information and ask a qualified attorney."
+      },
+      {
+        question: "How can I compare family lawyer fees?",
+        answer: "Ask for comparable written scopes, billing arrangements, likely separate costs and the firm's communication process."
+      }
+    ],
+    sources: [
+      {
+        name: "State Bar of Texas - Preparing to Meet a Lawyer",
+        url: "https://www.texasbar.com/Content/NavigationMenu/ForThePublic/DoYouNeedaLawyer/LRISBePreparedandSaveMoney/default.htm"
+      },
+      {
+        name: "State Bar of Texas - Find a Lawyer",
+        url: "https://www.texasbar.com/am/Template.cfm?template=%2FCustomsource%2FMemberDirectory%2FSearch_form_client_main.cfm"
+      },
+      {
+        name: "El Paso County - Protective Orders",
+        url: "https://epcounty.com/291/Protective-Orders"
+      },
+      {
+        name: "Texas Law Help - Right to a Lawyer in Family Law Cases",
+        url: "https://texaslawhelp.org/article/the-right-to-a-lawyer-in-family-law-cases"
+      },
+      {
+        name: "Texas Law Help - Texas RioGrande Legal Aid",
+        url: "https://texaslawhelp.org/directory/trla"
+      }
+    ]
+  },
+  {
+    id: "when-small-business-needs-a-lawyer-el-paso",
+    slug: "when-small-business-needs-a-lawyer-el-paso",
+    title: "When Does an El Paso Small Business Need a Lawyer?",
+    seoTitle: "When Does an El Paso Small Business Need a Lawyer?",
+    metaDescription: "Identify common situations when an El Paso business may benefit from legal counsel: formation, ownership agreements, contracts, leases, hiring and disputes.",
+    summary: "A practical legal planning checklist for El Paso entrepreneurs evaluating counsel before major agreements, ownership decisions or disputes.",
+    topic: "Business Law",
+    readTime: "6 min read",
+    publishedAt: "2026-12-29",
+    updatedAt: "2026-12-29",
+    relatedPracticeArea: {
+      label: "Compare El Paso Business Lawyers",
+      path: "/el-paso-business-lawyers/"
+    },
+    relatedGuideSlugs: [
+      "how-to-choose-a-lawyer-el-paso",
+      "unpaid-wages-el-paso-texas"
+    ],
+    sections: [
+      {
+        heading: "Think of business counsel before a costly decision",
+        paragraphs: [
+          "Entrepreneurs often contact a lawyer after a disagreement develops. A more useful question is whether an upcoming decision creates commitments that will be expensive to reverse. A lease, new investor, contract, hiring arrangement or sale can change a company's obligations long after the initial conversation.",
+          "Not every routine business task requires a lawyer. Evaluate the complexity, amount at risk, other parties, timelines and whether the issue involves rules you do not understand. When comparing business counsel in El Paso, ask about the specific stage of your business rather than simply requesting a general business consultation."
+        ]
+      },
+      {
+        heading: "Situation 1: Choosing a structure or bringing in an owner",
+        paragraphs: [
+          "Texas businesses can operate in different ways, and structural choices can affect management, taxes, liability and how ownership changes. The Texas Secretary of State describes several common business forms and recommends professional guidance for selecting an appropriate structure. A filing alone does not resolve every issue between owners.",
+          "Before commitments are made, discuss how decision-making authority, contributions, profit distributions, departures and disputes will be addressed. A business lawyer and tax professional can evaluate issues within their respective areas of expertise."
+        ]
+      },
+      {
+        heading: "Situation 2: Signing a significant contract or commercial lease",
+        paragraphs: [
+          "Review obligations as well as the price. A long-term lease, supplier agreement or service contract may include personal guarantees, renewal provisions, insurance obligations, termination clauses or dispute procedures. If a document creates substantial exposure or is difficult to understand, consider review before signing."
+        ],
+        bullets: [
+          "Who is responsible for payment, performance and unexpected costs?",
+          "What happens if a party cannot perform or wants to exit the agreement?",
+          "Does anyone sign personally as well as on behalf of the entity?",
+          "How are disputes, confidential information and changes to the agreement addressed?"
+        ]
+      },
+      {
+        heading: "Situation 3: Hiring workers, expanding or operating across borders",
+        paragraphs: [
+          "As a company grows, owners may need employment agreements, policies, guidance on worker classification, licensing or advice about transactions outside their home jurisdiction. These areas may call for specialized counsel. El Paso businesses trading or performing services across Texas, New Mexico or Mexico may also need coordination among professionals familiar with the applicable jurisdictions.",
+          "The City of El Paso's business licensing information and Texas government startup resources can help identify official requirements to investigate. The correct permits, registrations and legal requirements depend on your activities and location."
+        ]
+      },
+      {
+        heading: "Situation 4: Resolving a payment or ownership dispute",
+        paragraphs: [
+          "When a partner, customer or vendor disagrees with your business, identify the governing documents, payment history and relevant dates. Preserve records you lawfully control, including signed agreements and communications. Do not assume that an informal discussion automatically changes a contract or extends a deadline.",
+          "Ask the attorney about practical options, whether a negotiated solution might make sense and what costs and risks are involved. If another party has sent a formal notice, lawsuit or demand, flag the timing at the start of the consultation."
+        ]
+      },
+      {
+        heading: "Prepare an efficient business law consultation",
+        paragraphs: [
+          "Create a one-page description of the company: what it does, who owns it, where it operates, the decision you face and the date you expect to act. Bring applicable formation documents, agreements, proposed contracts, related communications and a list of questions. Remove unnecessary sensitive customer or employee information until counsel confirms a secure sharing method.",
+          "Ask who the attorney would represent: the company, an individual owner or another party. Clarify conflicts, scope, fees and whether ongoing support or a specific project is proposed. For tax questions, ask how legal counsel will coordinate with your accountant. This guide is educational and does not determine whether your business needs a particular entity, contract or legal service."
+        ]
+      }
+    ],
+    faqs: [
+      {
+        question: "Do all small businesses need a lawyer from day one?",
+        answer: "Not necessarily. The need depends on complexity, consequences and the business's circumstances. Professional review can be valuable before major commitments."
+      },
+      {
+        question: "Does forming an LLC automatically resolve every business risk?",
+        answer: "No. Entity selection is only one part of planning; contracts, management, guarantees, insurance and compliance may still matter."
+      },
+      {
+        question: "When should business owners review a lease with an attorney?",
+        answer: "Consider review before signing a significant lease, particularly if its obligations, personal guarantees or exit provisions are unclear."
+      },
+      {
+        question: "Should I use a lawyer or accountant for business formation?",
+        answer: "The professionals address different issues. Counsel can advise on legal structure and agreements; tax professionals can assess tax considerations. Coordination may be helpful."
+      },
+      {
+        question: "Can a business lawyer help with a dispute without going to court?",
+        answer: "Depending on the facts and agreements, counsel may assess negotiation, mediation, arbitration or other options. Outcomes cannot be promised."
+      }
+    ],
+    sources: [
+      {
+        name: "Texas Secretary of State - Selecting a Business Structure",
+        url: "https://www.sos.texas.gov/business/start-a-texas-business/selecting-a-business-structure"
+      },
+      {
+        name: "Texas.gov - Starting a Business in Texas",
+        url: "https://www.texas.gov/business-taxes/business-support/starting-a-business"
+      },
+      {
+        name: "City of El Paso - City Issued Licenses",
+        url: "https://www.elpasotexas.gov/planning-and-inspections/business-licensing/city-issued-licenses"
+      },
+      {
+        name: "State Bar of Texas - Find a Lawyer",
+        url: "https://www.texasbar.com/am/Template.cfm?template=%2FCustomsource%2FMemberDirectory%2FSearch_form_client_main.cfm"
+      },
+      {
+        name: "State Bar of Texas - Preparing to Meet a Lawyer",
+        url: "https://www.texasbar.com/Content/NavigationMenu/ForThePublic/DoYouNeedaLawyer/LRISBePreparedandSaveMoney/default.htm"
       }
     ]
   },

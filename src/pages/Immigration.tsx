@@ -391,6 +391,12 @@ export default function Immigration() {
           </div>
         </section>
 
+        <section style={{ marginBottom: "40px", background: "#111827", border: "1px solid #1e293b", borderRadius: "14px", padding: "22px" }}>
+          <h2 style={{ fontSize: "26px", marginTop: 0, marginBottom: "10px" }}>Choosing an Immigration Lawyer</h2>
+          <p style={{ color: "#cbd5e1", lineHeight: 1.7 }}>Learn how to verify credentials, recognize immigration scams and prepare for a consultation in your preferred language.</p>
+          <a href="/guides/how-to-choose-an-immigration-lawyer-el-paso/" style={{ color: "#fbbf24", fontWeight: 700, textDecoration: "underline" }}>Read our El Paso immigration lawyer selection guide</a>
+        </section>
+
         <section style={{ marginBottom: "52px" }}>
           <h2 style={{ fontSize: "32px", marginBottom: "20px" }}>
             Frequently Asked Questions

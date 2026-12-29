@@ -721,6 +721,41 @@
     "component": null
   },
   {
+    "path": "/guides/how-to-choose-a-lawyer-el-paso",
+    "existing_html": false,
+    "source_type": "guide-article",
+    "source_file": "data/articles.ts",
+    "component": null
+  },
+  {
+    "path": "/guides/how-to-choose-a-criminal-defense-lawyer-el-paso",
+    "existing_html": false,
+    "source_type": "guide-article",
+    "source_file": "data/articles.ts",
+    "component": null
+  },
+  {
+    "path": "/guides/how-to-choose-an-immigration-lawyer-el-paso",
+    "existing_html": false,
+    "source_type": "guide-article",
+    "source_file": "data/articles.ts",
+    "component": null
+  },
+  {
+    "path": "/guides/prepare-first-family-law-consultation-el-paso",
+    "existing_html": false,
+    "source_type": "guide-article",
+    "source_file": "data/articles.ts",
+    "component": null
+  },
+  {
+    "path": "/guides/when-small-business-needs-a-lawyer-el-paso",
+    "existing_html": false,
+    "source_type": "guide-article",
+    "source_file": "data/articles.ts",
+    "component": null
+  },
+  {
     "path": "/guides/what-to-do-after-arrest-el-paso",
     "existing_html": false,
     "source_type": "guide-article",

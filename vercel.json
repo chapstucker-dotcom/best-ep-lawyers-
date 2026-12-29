@@ -435,6 +435,31 @@
       "permanent": true
     },
     {
+      "source": "/guides/how-to-choose-a-lawyer-el-paso",
+      "destination": "/guides/how-to-choose-a-lawyer-el-paso/",
+      "permanent": true
+    },
+    {
+      "source": "/guides/how-to-choose-a-criminal-defense-lawyer-el-paso",
+      "destination": "/guides/how-to-choose-a-criminal-defense-lawyer-el-paso/",
+      "permanent": true
+    },
+    {
+      "source": "/guides/how-to-choose-an-immigration-lawyer-el-paso",
+      "destination": "/guides/how-to-choose-an-immigration-lawyer-el-paso/",
+      "permanent": true
+    },
+    {
+      "source": "/guides/prepare-first-family-law-consultation-el-paso",
+      "destination": "/guides/prepare-first-family-law-consultation-el-paso/",
+      "permanent": true
+    },
+    {
+      "source": "/guides/when-small-business-needs-a-lawyer-el-paso",
+      "destination": "/guides/when-small-business-needs-a-lawyer-el-paso/",
+      "permanent": true
+    },
+    {
       "source": "/pricing",
       "destination": "/pricing/",
       "permanent": true
@@ -1154,6 +1179,26 @@
     {
       "source": "/guides/catastrophic-injury-future-care-lost-income-el-paso",
       "destination": "/guides/catastrophic-injury-future-care-lost-income-el-paso/index.html"
+    },
+    {
+      "source": "/guides/how-to-choose-a-lawyer-el-paso",
+      "destination": "/guides/how-to-choose-a-lawyer-el-paso/index.html"
+    },
+    {
+      "source": "/guides/how-to-choose-a-criminal-defense-lawyer-el-paso",
+      "destination": "/guides/how-to-choose-a-criminal-defense-lawyer-el-paso/index.html"
+    },
+    {
+      "source": "/guides/how-to-choose-an-immigration-lawyer-el-paso",
+      "destination": "/guides/how-to-choose-an-immigration-lawyer-el-paso/index.html"
+    },
+    {
+      "source": "/guides/prepare-first-family-law-consultation-el-paso",
+      "destination": "/guides/prepare-first-family-law-consultation-el-paso/index.html"
+    },
+    {
+      "source": "/guides/when-small-business-needs-a-lawyer-el-paso",
+      "destination": "/guides/when-small-business-needs-a-lawyer-el-paso/index.html"
     },
     {
       "source": "/guides/what-to-do-after-arrest-el-paso",

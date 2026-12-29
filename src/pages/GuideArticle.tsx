@@ -17,7 +17,12 @@ export default function GuideArticle() {
     "Uber & Lyft Accidents",
   ];
 
-  const relatedArticles = article
+  const relatedArticles = article?.relatedGuideSlugs
+    ? article.relatedGuideSlugs.flatMap((relatedSlug) => {
+        const related = getArticleBySlug(relatedSlug);
+        return related && related.slug !== article.slug ? [related] : [];
+      })
+    : article
     ? articles
         .filter((candidate) =>
           candidate.slug !== article.slug &&
@@ -231,8 +236,9 @@ export default function GuideArticle() {
             </h2>
 
             <p className="mt-2 text-gray-200">
-              Browse El Paso attorneys and law firms in the related practice
-              area.
+              {article.relatedPracticeArea.path === "/"
+                ? "Explore El Paso attorneys and law firms across practice areas."
+                : "Browse El Paso attorneys and law firms in the related practice area."}
             </p>
 
             <Link

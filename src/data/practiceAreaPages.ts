@@ -565,6 +565,7 @@ export const practiceAreaPages: PracticeAreaPageData[] = [
       { label: "Business Immigration", path: "/el-paso-business-immigration-lawyers/" },
     ],
     resourceLinks: [
+      { label: "When Does an El Paso Small Business Need a Lawyer?", path: "/guides/when-small-business-needs-a-lawyer-el-paso/" },
       { label: "El Paso Legal Guides", path: "/guides/" },
     ],
     lastUpdated: "August 30, 2026",

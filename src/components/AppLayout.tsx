@@ -1513,6 +1513,7 @@ const visibleFeaturedFirms = useMemo(() => {
 
           <p className="mx-auto mb-12 max-w-3xl text-center text-lg leading-relaxed text-slate-600">
             Knowledge empowers our community. Explore accessible legal guides designed to help El Pasoans understand their rights, navigate legal challenges and make informed decisions.
+            {" "}<Link to="/guides/how-to-choose-a-lawyer-el-paso/" className="font-semibold text-[#176B78] underline underline-offset-4">Start with our 10-question lawyer selection guide.</Link>
           </p>
 
           <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
