@@ -1,0 +1,65 @@
+import { createServer } from 'node:http';
+import { readFileSync, existsSync, statSync, createReadStream } from 'node:fs';
+import { resolve, sep, extname } from 'node:path';
+import { chromium } from 'playwright-core';
+import { sitemapUrls, publicPaths, normalizeLink } from './policy.mjs';
+
+const paths = new Set(publicPaths(sitemapUrls(readFileSync('public/sitemap.xml','utf8'))));
+const samples = [
+  '/', '/guides/what-to-do-after-car-accident-el-paso/',
+  '/guides/what-to-do-after-uber-lyft-accident-el-paso/',
+  '/el-paso-business-lawyers/', '/el-paso-green-card-lawyers/',
+  '/el-paso-rollover-accident-lawyers/', '/el-paso-probate-lawyers/',
+  '/el-paso-visa-lawyers/', '/el-paso-citizenship-lawyers/',
+  '/el-paso-workers-compensation-lawyers/', '/el-paso-slip-and-fall-lawyers/',
+  '/el-paso-wrongful-termination-lawyers/', '/el-paso-protective-order-lawyers/',
+  '/el-paso-personal-injury-lawyers/',
+];
+const root = resolve('dist');
+const types = {'.html':'text/html', '.js':'application/javascript', '.css':'text/css',
+  '.json':'application/json', '.svg':'image/svg+xml', '.png':'image/png',
+  '.jpg':'image/jpeg', '.webp':'image/webp', '.woff2':'font/woff2'};
+const server = createServer((req,res) => {
+  try {
+    const pathname = decodeURIComponent(new URL(req.url,'http://localhost').pathname);
+    let file = resolve(root,'.'+pathname);
+    if (file !== root && !file.startsWith(root+sep)) {res.writeHead(403).end();return;}
+    if (existsSync(file) && statSync(file).isDirectory()) file = resolve(file,'index.html');
+    if (!existsSync(file) || !statSync(file).isFile()) {res.writeHead(404).end();return;}
+    res.writeHead(200,{'Content-Type':types[extname(file)] || 'application/octet-stream'});
+    createReadStream(file).pipe(res);
+  } catch {res.writeHead(500).end();}
+});
+const chrome = process.env.EPBL_CHROME_PATH || 'C:/Program Files/Google/Chrome/Application/chrome.exe';
+if (!existsSync(chrome)) throw Error('Chrome not found; set EPBL_CHROME_PATH to the installed Chrome executable.');
+let browser;
+try {
+  await new Promise((resolve,reject)=>{server.once('error',reject);server.listen(0,'127.0.0.1',resolve);});
+  browser = await chromium.launch({executablePath:chrome,headless:true});
+  const base = 'http://127.0.0.1:'+server.address().port;
+  for (const path of samples) {
+    const page = await browser.newPage();
+    const errors = [];
+    page.on('pageerror', e => errors.push(e.message));
+    page.on('console', m => {if(m.type()==='error') errors.push(m.text());});
+    const response = await page.goto(base+path,{waitUntil:'domcontentloaded',timeout:30000});
+    if (response?.status() !== 200) throw Error('Browser route status: '+path);
+    await page.waitForFunction(() => {
+      const root = document.getElementById('root');
+      return root && Object.keys(root).some(k=>k.startsWith('__reactContainer$')) &&
+        root.querySelector('h1') && root.querySelector('a[href]');
+    },{},{timeout:20000});
+    await page.waitForTimeout(400);
+    const links = await page.locator('a[href]').evaluateAll(anchors=>anchors.map(a=>a.getAttribute('href')));
+    const bad = links.filter(value=>normalizeLink(value,paths)!==value);
+    if (bad.length) throw Error(path+': noncanonical rendered links '+JSON.stringify([...new Set(bad)]));
+    if (errors.some(e=>/hydration|hydrating|server[- ]rendered html|text content does not match|react error #(?:418|423|425)/i.test(e))) {
+      throw Error(path+': hydration error '+JSON.stringify(errors));
+    }
+    console.log('PASS: rendered canonical links '+path);
+    await page.close();
+  }
+} finally {
+  if(browser) await browser.close();
+  await new Promise(resolve=>server.close(resolve));
+}
