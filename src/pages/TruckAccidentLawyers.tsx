@@ -50,8 +50,12 @@ import type { PracticeAreaPageData } from "../data/practiceAreaPages";
 
   const relatedPages = [
     {
-      label: "Important Truck Accident Evidence",
+      label: "Truck Accident Evidence Checklist",
       href: "/guides/truck-accident-evidence-texas/",
+    },
+    {
+      label: "How to Get a Texas Crash Report",
+      href: "/guides/how-to-get-texas-crash-report-el-paso/",
     },
     {
       label: "Personal Injury Lawyers",
@@ -440,6 +444,16 @@ import type { PracticeAreaPageData } from "../data/practiceAreaPages";
               photographs, video, witness statements, police reports,
               electronic vehicle data, medical records, and insurance
               information.
+            </p>
+
+            <p style={{ marginBottom: "28px" }}>
+              If you have been injured in a truck, semi-truck or 18-wheeler
+              crash, our{" "}
+              <a href="/guides/truck-accident-evidence-texas/" className="font-semibold text-amber-400 underline underline-offset-4 hover:text-amber-300">
+                truck accident evidence checklist
+              </a>{" "}
+              explains records you can save, how to identify a carrier and
+              what commercial records an attorney may need to preserve.
             </p>
 
             <p style={{ marginBottom: "28px" }}>

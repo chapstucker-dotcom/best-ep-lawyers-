@@ -3292,6 +3292,7 @@ export const practiceAreaPages: PracticeAreaPageData[] = [
       { label: "Wrongful Death", path: "/el-paso-wrongful-death-lawyers/" }
     ],
     resourceLinks: [
+      { label: "Truck Accident Evidence Checklist", path: "/guides/truck-accident-evidence-texas/" },
       { label: "What to Do After a Car Accident in El Paso, Texas", path: "/guides/what-to-do-after-car-accident-el-paso/" },
       { label: "How to Get a Texas Crash Report After an El Paso Accident", path: "/guides/how-to-get-texas-crash-report-el-paso/" },
       { label: "What Happens if the Driver Who Hit You Is Uninsured in Texas?", path: "/guides/uninsured-driver-accident-texas/" }

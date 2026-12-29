@@ -68,7 +68,7 @@ export default function GuideArticle() {
       headline: article.title,
       description: article.metaDescription,
       dateModified: article.updatedAt,
-      datePublished: article.updatedAt,
+      datePublished: article.publishedAt ?? article.updatedAt,
       author: {
         '@type': 'Organization',
         name: "El Paso's Best Lawyers",

@@ -23,6 +23,7 @@ export type Article = {
   summary: string;
   topic: string;
   readTime: string;
+  publishedAt?: string;
   updatedAt: string;
   relatedPracticeArea: { label: string; path: string };
   sections: ArticleSection[];
@@ -127,28 +128,120 @@ export const articles: Article[] = [
     ],
   },
   {
-    id: 'truck-evidence',
-    slug: 'truck-accident-evidence-texas',
-    title: 'What Evidence Matters After a Truck Accident in Texas?',
-    metaDescription: 'Truck crashes can involve electronic logs, vehicle data, maintenance records, dash video, dispatch communications, and multiple companies. Learn what evidence may matter.',
-    summary: 'Commercial-truck cases can involve evidence that does not exist in an ordinary passenger-car crash, making early preservation especially important.',
-    topic: 'Truck Accidents',
-    readTime: '7 min read',
-    updatedAt: '2026-08-09',
-    relatedPracticeArea: { label: 'Compare El Paso Truck Accident Lawyers', path: '/el-paso-truck-accident-lawyers' },
+    id: "truck-evidence",
+    slug: "truck-accident-evidence-texas",
+    title: "What Evidence Matters After a Truck Accident in Texas?",
+    seoTitle: "Truck Accident Evidence in El Paso, TX",
+    metaDescription: "Learn what records may matter after an El Paso truck crash, from crash reports and carrier information to electronic logs, video and maintenance records.",
+    summary: "A practical evidence checklist for El Paso truck, semi-truck and 18-wheeler collisions, including records you can save and commercial records an attorney may need to preserve.",
+    topic: "Truck Accidents",
+    readTime: "7 min read",
+    publishedAt: "2026-08-09",
+    updatedAt: "2026-12-29",
+    relatedPracticeArea: {
+      label: "Compare El Paso Truck Accident Lawyers",
+      path: "/el-paso-truck-accident-lawyers/"
+    },
     sections: [
-      { heading: 'Commercial crashes can involve multiple evidence sources', paragraphs: ['A serious truck crash may involve the driver, motor carrier, trailer owner, maintenance contractor, shipper, broker, cargo loader, insurer, or another company. Each may possess different records.', 'Potential evidence can include electronic logging device records, onboard vehicle data, dash-camera video, inspection records, maintenance files, dispatch communications, cargo documents, driver qualification records, drug and alcohol testing records, and company safety policies.'] },
-      { heading: 'Why preservation matters', paragraphs: ['Some electronic and business records are kept only for limited periods. A prompt preservation request can help identify and preserve materials before they are routinely overwritten or discarded.', 'Independent scene evidence also matters: photographs, measurements, witness accounts, surveillance video, crash reports, medical records, and damaged vehicles can all help reconstruct what occurred.'] },
-      { heading: 'El Paso truck corridors create local issues', paragraphs: ['El Paso commercial-vehicle traffic frequently uses Interstate 10, Loop 375, U.S. 54, border crossings, industrial areas, distribution corridors, and routes connecting Texas and New Mexico. A local investigation may need to consider border-area logistics, multiple jurisdictions, and out-of-state companies.'] },
+      {
+        heading: "Start with safety and records you can obtain",
+        paragraphs: [
+          "After a serious commercial-truck collision, prioritize safety and medical care. Do not attempt to inspect a damaged truck, enter an active traffic lane or approach an unsafe scene just to gather evidence.",
+          "When it is safe and lawful, record the crash location and the vehicles involved. Save photographs you already have, the crash report number, contact details of willing witnesses and correspondence from insurers or other parties."
+        ],
+        bullets: [
+          "Record the date, time, roadway, direction of travel and nearby exit or intersection.",
+          "Save vehicle and carrier markings, license plate numbers and photographs when safely available.",
+          "Keep medical records, treatment bills, missed-work documentation, repair records and insurance communications."
+        ]
+      },
+      {
+        heading: "Identify the carrier and other companies involved",
+        paragraphs: [
+          "Truck crashes may involve the driver, motor carrier, tractor or trailer owner, maintenance contractor, shipper, broker, cargo loader, insurer or another company. Different parties may control different records, and their involvement does not automatically establish responsibility.",
+          "If you have a carrier name or USDOT number, the Federal Motor Carrier Safety Administration (FMCSA) SAFER Company Snapshot provides a free way to look up available carrier identification and summary safety information. This can help identify a company for further investigation; it cannot establish the cause of a particular crash. The official lookup is linked in the sources below."
+        ]
+      },
+      {
+        heading: "Electronic logs are different from onboard vehicle data",
+        paragraphs: [
+          "Electronic logging devices (ELDs) record certain driver duty-status information for covered trucking operations. An engine control module or other onboard equipment may record vehicle activity such as speed or braking, depending on the device and vehicle. A dash camera may provide a separate visual record.",
+          "No single type of electronic data answers every question about a crash. An attorney and appropriate technical experts may compare these records with witness accounts, scene evidence, dispatch information and applicable safety rules."
+        ]
+      },
+      {
+        heading: "Commercial records an attorney may need to request",
+        paragraphs: [
+          "Important records may be held by the carrier or third parties and may not be publicly available. An attorney can help identify relevant custodians and evaluate how to request or preserve evidence through appropriate legal procedures."
+        ],
+        bullets: [
+          "Driver duty-status records and supporting documents, driver qualification files and dispatch communications.",
+          "Inspection, repair and maintenance files; photographs of damaged equipment and relevant parts.",
+          "Available dash-camera or surveillance recordings, onboard data, cargo or loading records and company safety policies."
+        ]
+      },
+      {
+        heading: "Why early evidence preservation matters",
+        paragraphs: [
+          "FMCSA guidance explains that covered motor carriers generally must retain electronic records of duty status and supporting documentation for six months under 49 CFR 395.8(k)(1), with separate requirements for backup copies. This applies to specified records, not every form of truck-crash evidence.",
+          "Other recordings or documents can have different retention periods; evidence may be overwritten, repaired or lost. Do not treat six months as a safe waiting period or a legal claim deadline. Prompt legal review may help identify records and determine appropriate preservation steps."
+        ]
+      },
+      {
+        heading: "Obtaining a Texas crash report",
+        paragraphs: [
+          "TxDOT provides an official online route for eligible requesters to obtain a Texas Peace Officer's Crash Report (CR-3), subject to applicable access rules and fees. Save the report number and name of the investigating agency when available.",
+          "A crash report can provide a starting point for identifying vehicles, parties and circumstances. It does not replace a separate investigation into electronic records, equipment condition or company responsibility. For a crash outside Texas, the relevant jurisdiction's report procedures may differ."
+        ]
+      },
+      {
+        heading: "El Paso freight corridors and cross-border investigations",
+        paragraphs: [
+          "El Paso commercial-vehicle traffic uses Interstate 10, Loop 375, U.S. 54, industrial and warehouse areas, and routes serving border crossings and New Mexico. The crash location, motor carrier, shipment and equipment ownership can affect where records are held and what legal rules apply.",
+          "An El Paso attorney familiar with commercial trucking can evaluate relevant facts and jurisdictions and help determine which records may be important. Before a consultation, organize your own records and ask how the firm approaches evidence preservation and investigation, fees, expenses and communication."
+        ]
+      }
     ],
     faqs: [
-      { question: 'What is an electronic logging device?', answer: 'An ELD is an electronic system used by many commercial drivers and motor carriers to record driving-time information required by federal hours-of-service rules.' },
-      { question: 'Why should truck evidence be preserved quickly?', answer: 'Electronic data, video, and business records may be overwritten or discarded under retention practices. Early investigation can help identify what needs to be preserved.' },
+      {
+        question: "What is an electronic logging device?",
+        answer: "An ELD is an electronic system used by many commercial drivers and motor carriers to record information required by hours-of-service rules."
+      },
+      {
+        question: "Why should truck evidence be preserved quickly?",
+        answer: "Video, electronic data and business records can be overwritten, lost or discarded. Prompt review can help identify which information needs to be preserved."
+      },
+      {
+        question: "Does FMCSA's six-month retention requirement cover all truck accident evidence?",
+        answer: "No. The guidance addresses specified duty-status and supporting records. Other types of evidence have different rules or retention practices; six months is not a universal deadline for preserving evidence or filing a claim."
+      },
+      {
+        question: "How can I identify a trucking company after a crash?",
+        answer: "If available, save the carrier name and USDOT number from the crash report or vehicle markings. FMCSA's SAFER Company Snapshot can help identify a carrier, but does not decide fault."
+      },
+      {
+        question: "Is a crash report enough to prove responsibility?",
+        answer: "Not necessarily. A report can be a useful starting point. Additional records and an investigation of the specific circumstances may be needed."
+      }
     ],
     sources: [
-      { name: 'Federal Motor Carrier Safety Administration — Hours of Service', url: 'https://www.fmcsa.dot.gov/regulations/hours-service' },
-      { name: 'TxDOT — Crash reports and records', url: 'https://www.txdot.gov/data-maps/crash-reports-records.html' },
-    ],
+      {
+        name: "Federal Motor Carrier Safety Administration - Hours of Service",
+        url: "https://www.fmcsa.dot.gov/regulations/hours-of-service"
+      },
+      {
+        name: "FMCSA - Electronic logging record retention guidance",
+        url: "https://www.fmcsa.dot.gov/hours-service/elds/how-long-must-motor-carrier-retain-electronic-logging-device-eld-record-duty-0"
+      },
+      {
+        name: "FMCSA SAFER - Company Snapshot",
+        url: "https://safer.fmcsa.dot.gov/companysnapshot.aspx"
+      },
+      {
+        name: "TxDOT - Crash reports and records",
+        url: "https://www.txdot.gov/data-maps/crash-reports-records.html"
+      }
+    ]
   },
   {
     id: 'wrongful-death-deadline',
