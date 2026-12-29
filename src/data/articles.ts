@@ -1413,6 +1413,118 @@ export const articles: Article[] = [
       }
     ]
   },
+  {
+    id: "what-to-do-after-slip-and-fall-el-paso",
+    slug: "what-to-do-after-slip-and-fall-el-paso",
+    title: "What to Do After a Slip and Fall in El Paso, Texas",
+    seoTitle: "What to Do After a Slip and Fall in El Paso, TX",
+    metaDescription: "Injured in a fall in El Paso? Learn what evidence to preserve, how Texas premises liability works, important deadlines and how to compare local attorneys.",
+    summary: "A practical El Paso checklist for reporting a fall, preserving evidence, understanding Texas premises liability and preparing for a legal consultation.",
+    topic: "Personal Injury",
+    readTime: "6 min read",
+    updatedAt: "2026-12-29",
+    relatedPracticeArea: {
+      label: "Compare El Paso Premises Liability Lawyers",
+      path: "/el-paso-premises-liability-lawyers/"
+    },
+    sections: [
+      {
+        heading: "Start with your safety and medical care",
+        paragraphs: [
+          "A fall at a grocery store, restaurant, apartment complex, hotel or other property in El Paso can leave you dealing with an injury, medical bills and questions about who was responsible. Your first concern should be safety and appropriate medical care, not investigating the claim.",
+          "If emergency help is needed, call 911. Document the location and circumstances only when it is safe to do so. If you leave before you can report the incident, write down what happened while it is fresh in your memory."
+        ]
+      },
+      {
+        heading: "Report the incident and preserve a factual record",
+        paragraphs: [
+          "Notify the business, landlord, property manager or other responsible party when appropriate. Ask whether an incident report was prepared, and request a copy or record the report number if available. A report is useful evidence, but it does not establish legal liability on its own.",
+          "Record the date, approximate time, exact location within the property, what you observed before and after the fall, and who was present. Keep observations separate from conclusions about why the condition existed."
+        ],
+        bullets: [
+          "Take safe, lawful photographs of the area, including the surface, lighting, warning signs and surrounding conditions.",
+          "Note witness names and contact details if they agree to provide them.",
+          "Keep the shoes and clothing worn during the incident, receipts, medical records and related communications."
+        ]
+      },
+      {
+        heading: "Ask about evidence before it disappears",
+        paragraphs: [
+          "A spilled liquid can be cleaned up quickly; a broken stair or handrail can be repaired; surveillance recordings may be overwritten. Ask the business or property manager to preserve relevant video and incident records, and keep a copy of your request. A lawyer can advise about more formal preservation requests.",
+          "Other potentially relevant records include maintenance schedules, inspection logs, prior reports of the specific hazard, repair records, and information identifying who controlled the part of the property where the fall happened. Do not enter restricted areas or attempt to obtain records without permission."
+        ]
+      },
+      {
+        heading: "How Texas premises liability works",
+        paragraphs: [
+          "An injury on another person's property does not automatically make the property owner liable. A premises-liability claim can depend on the visitor's legal status, who controlled the property, the particular condition that caused the injury, what the responsible party knew or reasonably should have known, and what precautions or warnings were provided.",
+          "For a typical claim by a lawful business visitor, evidence may need to establish that the responsible party knew or reasonably should have known of a condition posing an unreasonable danger, failed to exercise reasonable care regarding that condition, and that this failure caused the injury. Different duties and defenses can apply in other situations.",
+          "The Texas Supreme Court's 2024 decision in Albertsons, LLC v. Mohammadi illustrates why evidence about the specific dangerous condition, rather than simply the event that may have created it, can be important. The decision is linked below."
+        ]
+      },
+      {
+        heading: "What if you may have shared responsibility?",
+        paragraphs: [
+          "Texas proportionate-responsibility rules can reduce recovery according to the share of responsibility assigned to a claimant. In a case governed by Chapter 33, a claimant assigned more than 50 percent of the responsibility generally cannot recover damages.",
+          "The existence of a warning sign, visibility of a hazard, route taken or other surrounding facts may be disputed. A lawyer can assess how those facts and the applicable duties affect a particular case."
+        ]
+      },
+      {
+        heading: "Texas filing deadlines and public property",
+        paragraphs: [
+          "Texas Civil Practice and Remedies Code Section 16.003 generally sets a two-year time limit for filing personal injury lawsuits, measured from accrual of the claim. Exceptions and other rules can affect that calculation.",
+          "Injuries involving government-owned property may involve special immunity and notice rules, including potentially shorter notification deadlines. Do not assume the ordinary two-year period is the only deadline that matters. Seek prompt legal review for a fall on a public sidewalk, government facility or other public property."
+        ]
+      },
+      {
+        heading: "Prepare for a conversation with an El Paso lawyer",
+        paragraphs: [
+          "Organize your incident timeline, witness contact information, reports, medical bills, treatment records, evidence preservation requests, correspondence and documentation of missed work or other losses.",
+          "Ask the attorney about experience with premises-liability cases, how evidence and potential responsible parties will be investigated, applicable deadlines, fees and expenses, and communication throughout the matter. A consultation can help you understand options without assuming a particular outcome."
+        ]
+      }
+    ],
+    faqs: [
+      {
+        question: "What should I do first after a slip and fall in El Paso?",
+        answer: "Prioritize safety and medical care. When practical, report the incident, document the location, preserve available evidence and seek appropriate legal guidance."
+      },
+      {
+        question: "Is a store automatically liable if I fall there?",
+        answer: "No. Liability depends on the facts, applicable duties, the condition that caused the injury, knowledge, reasonable precautions, causation and other issues."
+      },
+      {
+        question: "Can I obtain a business's surveillance video?",
+        answer: "You can ask the business to preserve relevant footage. Access and production depend on the circumstances and legal process. A lawyer can advise on preservation and obtaining relevant evidence."
+      },
+      {
+        question: "How long do I have to file a Texas slip-and-fall lawsuit?",
+        answer: "Many personal injury lawsuits are subject to a two-year limitations period under Section 16.003. Exceptions, accrual rules and special government notice requirements may affect the applicable deadlines."
+      },
+      {
+        question: "What if I was partly responsible for the fall?",
+        answer: "In cases governed by Texas Chapter 33, recovery may be reduced by the claimant's assigned responsibility and is generally barred if that share exceeds 50 percent. The facts and applicable rules determine the result."
+      }
+    ],
+    sources: [
+      {
+        name: "Texas Civil Practice and Remedies Code - Section 16.003 (limitations)",
+        url: "https://statutes.capitol.texas.gov/docviewer/?docName=CP.16.htm"
+      },
+      {
+        name: "Texas Civil Practice and Remedies Code - Chapter 33 (proportionate responsibility)",
+        url: "https://statutes.capitol.texas.gov/GetStatute.aspx?Code=CP&Value=33.001"
+      },
+      {
+        name: "Texas Civil Practice and Remedies Code - Chapter 101 (government claims and notice)",
+        url: "https://statutes.capitol.texas.gov/?artSec=101.055&chapter=CP.101&code=CP&tab=1"
+      },
+      {
+        name: "Supreme Court of Texas - Albertsons, LLC v. Mohammadi (2024)",
+        url: "https://www.txcourts.gov/media/1458326/230041pc.pdf"
+      }
+    ]
+  },
 ];
 
 export const getArticleBySlug = (slug: string | undefined) =>

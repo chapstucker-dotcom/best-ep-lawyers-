@@ -644,7 +644,10 @@ export default function PersonalInjury() {
 
         <p className="mt-4 max-w-3xl leading-7 text-slate-300">
           Understand practical next steps, important records,
-          and insurance issues before speaking with an attorney.
+          and insurance issues before speaking with an attorney.{" "}
+          <Link to="/guides/what-to-do-after-slip-and-fall-el-paso/" className="font-semibold text-amber-400 hover:underline">
+            Read our guide on what to do after a slip and fall in El Paso.
+          </Link>
         </p>
 
         <div className="mt-8 grid gap-5 md:grid-cols-3">

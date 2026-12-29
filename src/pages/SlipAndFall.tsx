@@ -88,7 +88,10 @@ const slipAndFallDirectoryPage: PracticeAreaPageData = {
     { label: "Brain Injury", path: "/el-paso-brain-injury-lawyers" },
     { label: "Wrongful Death", path: "/el-paso-wrongful-death-lawyers" },
   ],
-  resourceLinks: [{ label: "El Paso Legal Guides", path: "/guides" }],
+  resourceLinks: [
+    { label: "What to Do After a Slip and Fall in El Paso, Texas", path: "/guides/what-to-do-after-slip-and-fall-el-paso/" },
+    { label: "El Paso Legal Guides", path: "/guides/" },
+  ],
   lastUpdated: "August 30, 2026",
 };
 
@@ -330,7 +333,13 @@ export default function SlipAndFall() {
               </Link>
             ))}
             <Link
-              to="/guides"
+              to="/guides/what-to-do-after-slip-and-fall-el-paso/"
+              style={{ display: "inline-block", border: "1px solid #fbbf24", color: "#fbbf24", padding: "15px 20px", borderRadius: "12px", textDecoration: "none", fontWeight: "bold" }}
+            >
+              What to Do After a Slip and Fall in El Paso, Texas
+            </Link>
+            <Link
+              to="/guides/"
               style={{ display: "inline-block", border: "1px solid #64748b", color: "#e2e8f0", padding: "15px 20px", borderRadius: "12px", textDecoration: "none", fontWeight: "bold" }}
             >
               El Paso Legal Guides

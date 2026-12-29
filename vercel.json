@@ -420,6 +420,11 @@
       "permanent": true
     },
     {
+      "source": "/guides/what-to-do-after-slip-and-fall-el-paso",
+      "destination": "/guides/what-to-do-after-slip-and-fall-el-paso/",
+      "permanent": true
+    },
+    {
       "source": "/pricing",
       "destination": "/pricing/",
       "permanent": true
@@ -1127,6 +1132,10 @@
     {
       "source": "/guides/unpaid-wages-el-paso-texas",
       "destination": "/guides/unpaid-wages-el-paso-texas/index.html"
+    },
+    {
+      "source": "/guides/what-to-do-after-slip-and-fall-el-paso",
+      "destination": "/guides/what-to-do-after-slip-and-fall-el-paso/index.html"
     },
     {
       "source": "/guides/what-to-do-after-arrest-el-paso",

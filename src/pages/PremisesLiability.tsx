@@ -107,7 +107,8 @@ const premisesLiabilityPage: PracticeAreaPageData = {
   ],
 
   resourceLinks: [
-    { label: "El Paso Legal Guides", path: "/guides" },
+    { label: "What to Do After a Slip and Fall in El Paso, Texas", path: "/guides/what-to-do-after-slip-and-fall-el-paso/" },
+    { label: "El Paso Legal Guides", path: "/guides/" },
   ],
 
   lastUpdated: "August 19, 2026",
