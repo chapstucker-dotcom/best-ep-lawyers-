@@ -655,9 +655,48 @@ function DashboardContent() {
           </Alert>
         )}
 
-        {activeTab ===
-          "profile" && (
-          <ProfileEditor />
+        {activeTab === "profile" && (
+          <>
+            {isLoadingFirm && (
+              <div role="status" className="rounded-lg border bg-white p-6">
+                Connecting your firm profile...
+              </div>
+            )}
+            {!isLoadingFirm && firmId && !firmLoadError && (
+              <>
+                <section aria-labelledby="firm-setup-heading" className="mb-6 rounded-2xl border border-slate-200 bg-white p-5 sm:p-7">
+                  <h2 id="firm-setup-heading" className="text-xl font-bold text-[#0F2A43]">Set up your firm profile</h2>
+                  <p className="mt-2 text-sm leading-6 text-slate-600">
+                    Complete your firm description, public contact details and practice areas below. Save your changes before moving to another section.
+                  </p>
+                  <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                    {planLimit > 0 && (
+                      <button type="button" onClick={() => setActiveTab("attorneys")} className="rounded-xl border border-slate-200 p-4 text-left text-sm hover:border-teal-600 focus-visible:ring-2 focus-visible:ring-teal-600">
+                        <span className="block font-semibold text-[#0F2A43]">Add your attorneys</span>
+                        <span className="mt-1 block text-slate-600">Introduce your team and professional experience.</span>
+                      </button>
+                    )}
+                    <button type="button" onClick={() => setActiveTab("media-community")} className="rounded-xl border border-slate-200 p-4 text-left text-sm hover:border-teal-600 focus-visible:ring-2 focus-visible:ring-teal-600">
+                      <span className="block font-semibold text-[#0F2A43]">Media &amp; Community</span>
+                      <span className="mt-1 block text-slate-600">Explore opportunities to share articles, interviews and community initiatives.</span>
+                    </button>
+                    <button type="button" onClick={() => setActiveTab("subscription")} className="rounded-xl border border-slate-200 p-4 text-left text-sm hover:border-teal-600 focus-visible:ring-2 focus-visible:ring-teal-600">
+                      <span className="block font-semibold text-[#0F2A43]">Review membership</span>
+                      <span className="mt-1 block text-slate-600">View your current plan and eligible features.</span>
+                    </button>
+                  </div>
+                  <p className="mt-4 text-xs leading-5 text-slate-500">Profile publication, media contributions and premium placements remain subject to the applicable review and membership requirements.</p>
+                </section>
+
+                <ProfileEditor key={firmId} />
+              </>
+            )}
+            {!isLoadingFirm && !firmId && !firmLoadError && (
+              <div className="rounded-lg border bg-white p-6">
+                No firm profile is connected to this account. <a className="font-semibold text-teal-800 underline" href="mailto:support@elpasosbestlawyers.com">Contact support</a> for assistance.
+              </div>
+            )}
+          </>
         )}
 
         {activeTab ===

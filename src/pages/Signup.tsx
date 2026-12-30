@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import {
   Link,
   useSearchParams,
@@ -188,6 +188,22 @@ export default function Signup() {
 
   const [loading, setLoading] =
     useState(false);
+
+  const registrationLock = useRef(false);
+
+  const runRegistration = async (action: () => Promise<void>) => {
+    if (registrationLock.current) return;
+    registrationLock.current = true;
+    try {
+      await action();
+    } catch (error) {
+      console.error("Registration could not finish:", error);
+      setFormError("We could not complete registration. Please try again or contact support.");
+      setLoading(false);
+    } finally {
+      registrationLock.current = false;
+    }
+  };
 
   const [
     formError,
@@ -832,6 +848,14 @@ export default function Signup() {
               ) : null}
             </div>
 
+            <div className="mb-6 rounded-xl border border-teal-100 bg-teal-50 p-4 text-sm leading-6 text-slate-700">
+              <p className="font-semibold text-[#0F2A43]">Already have a listing on EPBL?</p>
+              <p>Request verified ownership instead of creating a duplicate firm profile.</p>
+              <a href="mailto:support@elpasosbestlawyers.com?subject=Existing%20firm%20profile%20access" className="font-semibold text-teal-800 underline">
+                Contact EPBL support
+              </a>
+            </div>
+
             {!isConfigured && (
               <Alert
                 variant="destructive"
@@ -925,43 +949,11 @@ export default function Signup() {
               )}
             </div>
 
-            <p className="mb-3 text-sm leading-6 text-slate-600">
-              Registering with Google? Enter your firm name and Google
-              account email below, then continue with Google.
-            </p>
-
-            <Button
-              type="button"
-              variant="outline"
-              className="h-12 w-full rounded-xl border-slate-300 font-bold"
-              onClick={handleGoogle}
-              disabled={
-                loading ||
-                !isConfigured ||
-                !formData.practiceArea
-              }
-            >
-              {loading
-                ? "Checking availability..."
-                : "Continue with Google"}
-            </Button>
-
-            <div className="relative my-6">
-              <div className="absolute inset-0 flex items-center">
-                <span className="w-full border-t border-slate-200" />
-              </div>
-
-              <div className="relative flex justify-center text-xs uppercase">
-                <span className="bg-white px-3 font-semibold tracking-wide text-slate-400">
-                  or use email
-                </span>
-              </div>
-            </div>
-
             <form
-              onSubmit={
-                handleSubmit
-              }
+              onSubmit={(event) => {
+                event.preventDefault();
+                void runRegistration(() => handleSubmit(event));
+              }}
               className="space-y-4"
               noValidate
             >
@@ -973,6 +965,7 @@ export default function Signup() {
 
                   <Input
                     id="firmName"
+                    autoComplete="organization"
                     className="h-11"
                     value={
                       formData.firmName
@@ -994,6 +987,7 @@ export default function Signup() {
 
                   <Input
                     id="contactName"
+                    autoComplete="name"
                     className="h-11"
                     value={
                       formData.contactName
@@ -1016,6 +1010,7 @@ export default function Signup() {
 
                 <Input
                   id="phone"
+                  autoComplete="tel"
                   className="h-11"
                   type="tel"
                   value={
@@ -1038,6 +1033,7 @@ export default function Signup() {
 
                 <Input
                   id="email"
+                  autoComplete="email"
                   className="h-11"
                   type="email"
                   value={
@@ -1053,6 +1049,39 @@ export default function Signup() {
                 />
               </div>
 
+              <p className="mb-3 text-sm leading-6 text-slate-600">
+                Use Google after entering your firm name, primary legal market and
+                Google account email above. You can complete additional profile details later.
+              </p>
+
+              <Button
+                type="button"
+                variant="outline"
+                className="h-12 w-full rounded-xl border-slate-300 font-bold"
+                onClick={() => void runRegistration(handleGoogle)}
+                disabled={
+                  loading ||
+                  !isConfigured ||
+                  !formData.practiceArea
+                }
+              >
+                {loading
+                  ? "Processing registration..."
+                  : "Continue with Google"}
+              </Button>
+
+              <div className="relative my-6">
+                <div className="absolute inset-0 flex items-center">
+                  <span className="w-full border-t border-slate-200" />
+                </div>
+
+                <div className="relative flex justify-center text-xs uppercase">
+                  <span className="bg-white px-3 font-semibold tracking-wide text-slate-400">
+                    or create a password
+                  </span>
+                </div>
+              </div>
+
               <div className="grid gap-4 sm:grid-cols-2">
                 <div className="space-y-2">
                   <Label htmlFor="password">
@@ -1061,6 +1090,7 @@ export default function Signup() {
 
                   <Input
                     id="password"
+                    autoComplete="new-password"
                     className="h-11"
                     type="password"
                     minLength={
@@ -1094,6 +1124,7 @@ export default function Signup() {
 
                   <Input
                     id="confirmPassword"
+                    autoComplete="new-password"
                     className="h-11"
                     type="password"
                     minLength={
