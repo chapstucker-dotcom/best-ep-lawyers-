@@ -69,6 +69,53 @@ export default function WageHour() {
           </div>
         </section>
 
+        <section id="unpaid-commissions" className="mt-14">
+          <h2 className="text-3xl font-medium">Unpaid Commissions and Bonuses in El Paso</h2>
+          <div className="mt-5 max-w-5xl space-y-5 leading-7 text-slate-300">
+            <p>
+              If an employer has withheld sales commissions, bonuses or other
+              promised compensation, an El Paso wage and hour lawyer can help
+              evaluate the compensation agreement, payment records and applicable
+              employment law.
+            </p>
+            <p>
+              Under Texas Payday Law rules, whether an employee has earned a
+              commission and when it becomes payable generally depend on the
+              applicable agreement. Disputes may involve completed sales,
+              payment conditions, commission calculations, changes to compensation
+              plans or payments following separation from employment.
+            </p>
+            <h3 className="text-xl font-semibold text-amber-400">
+              Records to Preserve for a Commission Dispute
+            </h3>
+            <ul className="list-disc space-y-3 pl-6">
+              <li>Commission agreements and compensation plans.</li>
+              <li>Authorized records of completed sales and transactions.</li>
+              <li>Commission statements and payroll records.</li>
+              <li>Written notices of changes to commission terms.</li>
+              <li>Emails regarding disputed or delayed payments.</li>
+              <li>Employment separation and final payment records.</li>
+            </ul>
+            <p>
+              Employment classification, contractual terms and filing deadlines
+              may affect available options. A qualified attorney can help
+              determine which procedures may apply.
+            </p>
+            <p>
+              Read our{" "}
+              <Link to="/guides/unpaid-wages-el-paso-texas/" className="font-semibold text-amber-400 hover:underline">
+                guide to unpaid wages in El Paso
+              </Link>{" "}
+              or review the{" "}
+              <a href="https://www.twc.texas.gov/sites/default/files/ogc/docs/rules-chapter-821-payday-twc.pdf#page=11"
+                target="_blank" rel="noopener noreferrer"
+                className="font-semibold text-amber-400 underline">
+                Texas Payday Law rules on commissions and bonuses
+              </a>.
+            </p>
+          </div>
+        </section>
+
         <section className="mt-14">
           <h2 className="text-3xl font-medium">Frequently Asked Questions</h2>
           <div className="mt-6 space-y-4">
