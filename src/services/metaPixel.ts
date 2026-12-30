@@ -59,12 +59,20 @@ export function initializeMetaPixel(): void {
   initialized = true;
 }
 
+function trackMeta(event: 'PageView' | 'Lead'): void {
+  if (typeof window === 'undefined') return;
+  try {
+    initializeMetaPixel();
+    window.fbq?.('track', event);
+  } catch {
+    // Tracking is best effort and must not interrupt navigation or inquiries.
+  }
+}
+
 export function trackMetaPageView(): void {
-  initializeMetaPixel();
-  window.fbq?.('track', 'PageView');
+  trackMeta('PageView');
 }
 
 export function trackMetaLead(): void {
-  initializeMetaPixel();
-  window.fbq?.('track', 'Lead');
+  trackMeta('Lead');
 }

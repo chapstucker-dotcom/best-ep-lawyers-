@@ -271,6 +271,11 @@ export const trackEvent = async (
   eventType: EventType,
   context?: AttributionContext
 ): Promise<{ error: unknown }> => {
+  // Consultation conversions are created only by the trusted inquiry API.
+  if (eventType === "consultation_submit") {
+    return { error: new Error("Consultation conversion requires a trusted server submission.") };
+  }
+
   if (
     !isSupabaseConfigured ||
     !supabase
@@ -287,37 +292,41 @@ export const trackEvent = async (
   let legacyError: unknown = null;
 
   if (isAttributionAction(eventType)) {
-    const { error } = await supabase
-      .from("attribution_events")
-      .insert([
-        {
-          firm_id: firmId,
-          action: eventType,
-          market: normalized.market,
-          specialty: normalized.specialty,
-          page: normalized.page,
-          source: normalized.source,
-          medium: normalized.medium,
-          campaign: normalized.campaign,
-          referrer: normalized.referrer,
+    try {
+      const { error } = await supabase
+        .from("attribution_events")
+        .insert([
+          {
+            firm_id: firmId,
+            action: eventType,
+            market: normalized.market,
+            specialty: normalized.specialty,
+            page: normalized.page,
+            source: normalized.source,
+            medium: normalized.medium,
+            campaign: normalized.campaign,
+            referrer: normalized.referrer,
 
-          /*
-           * Required by attribution_events_public_insert.
-           * Browser clients may not attach arbitrary leads
-           * to attribution events.
-           */
-          lead_id: null,
+            /*
+             * Required by attribution_events_public_insert.
+             * Browser clients may not attach arbitrary leads
+             * to attribution events.
+             */
+            lead_id: null,
 
-          occurred_at: normalized.occurredAt,
-        },
-      ]);
+            occurred_at: normalized.occurredAt,
+          },
+        ]);
 
-    attributionError = error;
+      attributionError = error;
+    } catch (error) {
+      attributionError = error;
+    }
 
-    if (error) {
+    if (attributionError) {
       console.error(
         "Attribution tracking failed:",
-        error
+        attributionError
       );
     }
   }
@@ -331,24 +340,28 @@ export const trackEvent = async (
   // The legacy analytics table requires UUID firm IDs.
   // Text-based firm IDs remain supported by attribution_events.
   if (legacyEventType && isLegacyCompatibleFirmId) {
-    const { error } = await supabase
-      .from("analytics")
-      .insert([
-        {
-          firm_id: firmId,
-          event_type: legacyEventType,
-          referrer: normalized.referrer,
-          user_agent:
-            getBrowserUserAgent(),
-        },
-      ]);
+    try {
+      const { error } = await supabase
+        .from("analytics")
+        .insert([
+          {
+            firm_id: firmId,
+            event_type: legacyEventType,
+            referrer: normalized.referrer,
+            user_agent:
+              getBrowserUserAgent(),
+          },
+        ]);
 
-    legacyError = error;
+      legacyError = error;
+    } catch (error) {
+      legacyError = error;
+    }
 
-    if (error) {
+    if (legacyError) {
       console.error(
         "Legacy analytics tracking failed:",
-        error
+        legacyError
       );
     }
   }

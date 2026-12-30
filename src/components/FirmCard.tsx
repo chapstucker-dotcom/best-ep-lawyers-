@@ -125,49 +125,39 @@ export default function FirmCard({
     .filter(Boolean)
     .join(', ');
 
-  const handlePhoneClick = async (
+  const handlePhoneClick = (
     event: MouseEvent<HTMLButtonElement>
   ) => {
     event.stopPropagation();
 
     if (!firm.phone) return;
 
-    try {
-      await trackEvent(
-        firm.id,
-        'click_phone',
-        { market: resolveAttributionMarket(attributionMarket)?.key, specialty: attributionSpecialty }
-      );
-    } catch (error) {
-      console.error(
-        'Unable to track phone click:',
-        error
-      );
-    }
+    void trackEvent(
+      firm.id,
+      'click_phone',
+      { market: resolveAttributionMarket(attributionMarket)?.key, specialty: attributionSpecialty }
+    ).catch((error) => {
+      console.error('Unable to track phone click:', error);
+    });
 
     window.location.href =
       `tel:${firm.phone}`;
   };
 
-  const handleWebsiteClick = async (
+  const handleWebsiteClick = (
     event: MouseEvent<HTMLButtonElement>
   ) => {
     event.stopPropagation();
 
     if (!firm.website) return;
 
-    try {
-      await trackEvent(
-        firm.id,
-        'click_website',
-        { market: resolveAttributionMarket(attributionMarket)?.key, specialty: attributionSpecialty }
-      );
-    } catch (error) {
-      console.error(
-        'Unable to track website click:',
-        error
-      );
-    }
+    void trackEvent(
+      firm.id,
+      'click_website',
+      { market: resolveAttributionMarket(attributionMarket)?.key, specialty: attributionSpecialty }
+    ).catch((error) => {
+      console.error('Unable to track website click:', error);
+    });
 
     const websiteUrl =
       /^https?:\/\//i.test(
@@ -183,18 +173,10 @@ export default function FirmCard({
     );
   };
 
-  const handleCardClick = async () => {
-    try {
-      await trackEvent(
-        firm.id,
-        'view'
-      );
-    } catch (error) {
-      console.error(
-        'Unable to track profile view:',
-        error
-      );
-    }
+  const handleCardClick = () => {
+    void trackEvent(firm.id, 'view').catch((error) => {
+      console.error('Unable to track profile view:', error);
+    });
 
     onClick();
   };
