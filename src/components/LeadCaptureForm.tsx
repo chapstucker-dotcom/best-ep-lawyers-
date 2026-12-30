@@ -155,6 +155,8 @@ export default function LeadCaptureForm({
 
   const [loading, setLoading] =
     useState(false);
+  const submissionInFlight = useRef(false);
+  const feedbackRef = useRef<HTMLDivElement>(null);
   const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
   const [turnstileResetKey, setTurnstileResetKey] = useState(0);
 
@@ -163,6 +165,12 @@ export default function LeadCaptureForm({
 
   const [errorMessage, setErrorMessage] =
     useState('');
+
+  useEffect(() => {
+    if (successMessage || errorMessage) {
+      feedbackRef.current?.focus();
+    }
+  }, [successMessage, errorMessage]);
   const [chosenArea, setChosenArea] = useState('');
   const suggestedAreas = variant === 'homepage' ? suggestPracticeAreas(form.legalIssue) : [];
   const chosenPracticeArea = getPracticeAreaByValue(chosenArea);
@@ -390,6 +398,7 @@ export default function LeadCaptureForm({
     event: FormEvent<HTMLFormElement>
   ) => {
     event.preventDefault();
+    if (submissionInFlight.current) return;
 
     setSuccessMessage('');
     setErrorMessage('');
@@ -412,43 +421,47 @@ export default function LeadCaptureForm({
       return;
     }
 
+    submissionInFlight.current = true;
     setLoading(true);
 
     try {
-      const leadId = crypto.randomUUID();
-      await sendLeadNotification(leadId, turnstileToken);
-      trackGa4Lead();
-      trackMetaLead();
-
-      setTurnstileResetKey((value) => value + 1);
+      try {
+        const leadId = crypto.randomUUID();
+        await sendLeadNotification(leadId, turnstileToken);
+      } catch (error) {
+        setTurnstileResetKey((value) => value + 1);
+        console.error('Lead submission failed:', error);
+        setErrorMessage(
+          error instanceof Error
+            ? error.message
+            : (es ? 'No se pudo enviar su solicitud. Inténtelo de nuevo.' : 'Your request could not be submitted. Please try again.')
+        );
+        return;
+      }
 
       /*
-       * Do not claim that a specific firm has
-       * received the inquiry. The platform captures
-       * the lead first.
+       * The server accepted the inquiry. UI callbacks and analytics
+       * must never turn that acceptance into a submission failure.
        */
       setSuccessMessage(
         (es ? "Su solicitud se envió correctamente. El Paso's Best Lawyers recibió su solicitud." : "Your consultation request was submitted successfully. El Paso's Best Lawyers has received your request.")
       );
-
+      setTurnstileResetKey((value) => value + 1);
       setForm(EMPTY_FORM);
       setChosenArea('');
       selectRecipients([]);
 
-      onSuccess?.();
-    } catch (error) {
-      setTurnstileResetKey((value) => value + 1);
-      console.error(
-        'Lead submission failed:',
-        error
-      );
-
-      setErrorMessage(
-        error instanceof Error
-          ? error.message
-          : (es ? 'No se pudo enviar su solicitud. Inténtelo de nuevo.' : 'Your request could not be submitted. Please try again.')
-      );
+      try { trackGa4Lead(); } catch {
+        // Best-effort conversion measurement; no inquiry data is sent.
+      }
+      try { trackMetaLead(); } catch {
+        // A blocked or unavailable pixel cannot invalidate an accepted inquiry.
+      }
+      try { onSuccess?.(); } catch {
+        console.warn('Accepted inquiry callback failed.');
+      }
     } finally {
+      submissionInFlight.current = false;
       setLoading(false);
     }
   };
@@ -515,7 +528,7 @@ export default function LeadCaptureForm({
 
           <div className="bg-white p-6 text-[#0F2A43] sm:p-10">
             {successMessage && (
-              <Alert className="mb-6 border-green-300 bg-green-50 text-green-800">
+              <Alert ref={feedbackRef} tabIndex={-1} className="mb-6 border-green-300 bg-green-50 text-green-800">
                 <CheckCircle2 className="h-4 w-4" />
                 <AlertDescription>
                   {successMessage}
@@ -525,6 +538,8 @@ export default function LeadCaptureForm({
 
             {errorMessage && (
               <Alert
+                ref={feedbackRef}
+                tabIndex={-1}
                 variant="destructive"
                 className="mb-6"
               >
@@ -756,7 +771,7 @@ export default function LeadCaptureForm({
 
       <div className="min-w-0 p-4 sm:p-8">
         {successMessage && (
-          <Alert className="mb-6 border-green-300 bg-green-50 text-green-800">
+          <Alert ref={feedbackRef} tabIndex={-1} className="mb-6 border-green-300 bg-green-50 text-green-800">
             <CheckCircle2 className="h-4 w-4" />
 
             <AlertDescription>
@@ -767,6 +782,8 @@ export default function LeadCaptureForm({
 
         {errorMessage && (
           <Alert
+            ref={feedbackRef}
+            tabIndex={-1}
             variant="destructive"
             className="mb-6"
           >
