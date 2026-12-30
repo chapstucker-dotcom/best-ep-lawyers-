@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { ArrowLeft, BookOpen } from "lucide-react";
+import { ArrowLeft, ArrowRight, BookOpen } from "lucide-react";
 import ArticleCard from "@/components/ArticleCard";
 import Footer from "@/components/Footer";
 import { articles } from "@/data/articles";
@@ -56,6 +56,12 @@ export default function Guides() {
               Practical, plain-English information connected to the lawyer
               categories people search for most in El Paso.
             </p>
+            <Link
+              to="/legal-media/"
+              className="mt-6 inline-flex items-center gap-2 rounded-lg border border-white/40 px-5 py-3 font-semibold text-white hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-white"
+            >
+              Explore EPBL Legal Media <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
           </div>
         </section>
 

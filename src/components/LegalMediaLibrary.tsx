@@ -21,7 +21,8 @@ const categories = [
   ["video_interview", "Video & Interviews"],
 ] as const;
 
-type Category = typeof categories[number][0];
+export type LegalMediaCategory = typeof categories[number][0];
+type Category = LegalMediaCategory;
 
 type Story = {
   id: string;
@@ -261,13 +262,13 @@ function StoryResults({
 
           <h3 className="mt-4 font-serif text-2xl font-semibold text-[#0F2A43]">
             {page === 0
-              ? "More Stories Are Coming"
+              ? category === "all" ? "No Published Stories Yet" : `No Published Stories in ${categoryLabel(category)} Yet`
               : "No More Stories"}
           </h3>
 
           <p className="mx-auto mt-3 max-w-lg text-sm leading-7 text-slate-600">
             {page === 0
-              ? "Explore our legal education resources while new editorial content is being prepared."
+              ? "Explore another topic or read EPBL's legal education resources."
               : "Return to an earlier page to explore published stories."}
           </p>
 
@@ -323,9 +324,17 @@ function StoryResults({
   );
 }
 
-export default function LegalMediaLibrary() {
-  const [category, setCategory] = useState<Category>("all");
-  const [page, setPage] = useState(0);
+export default function LegalMediaLibrary({
+  category,
+  page,
+  setPage,
+  onCategoryChange,
+}: {
+  category: Category;
+  page: number;
+  setPage: (page: number) => void;
+  onCategoryChange: (category: Category) => void;
+}) {
 
   return (
     <section
@@ -340,7 +349,8 @@ export default function LegalMediaLibrary() {
 
         <h2
           id="published-media-heading"
-          className="mt-3 font-serif text-4xl font-semibold text-[#0F2A43]"
+          tabIndex={-1}
+          className="mt-3 scroll-mt-6 font-serif text-4xl font-semibold text-[#0F2A43] focus-visible:outline focus-visible:outline-2 focus-visible:outline-teal-700"
         >
           Latest from EPBL Legal Media
         </h2>
@@ -359,10 +369,7 @@ export default function LegalMediaLibrary() {
               key={value}
               type="button"
               aria-pressed={category === value}
-              onClick={() => {
-                setCategory(value);
-                setPage(0);
-              }}
+              onClick={() => onCategoryChange(value)}
               className={`rounded-full border px-4 py-2 text-sm font-semibold transition ${
                 category === value
                   ? "border-[#0F2A43] bg-[#0F2A43] text-white"
