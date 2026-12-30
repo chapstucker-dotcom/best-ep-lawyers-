@@ -34,6 +34,10 @@ export default function WageHour() {
         <p className="mt-7 max-w-5xl text-xl leading-8 text-slate-100">Compare El Paso wage and hour lawyers and employment attorneys handling minimum wage, unpaid wages, overtime, off-the-clock work, misclassification, payroll deductions, commissions, final pay, and retaliation connected to wage complaints.</p>
         <p className="mt-5 max-w-5xl leading-7 text-slate-300">Wage and hour disputes can involve how time is recorded, how workers are classified, what compensation was promised or required, and whether all wages were paid. This directory helps users compare participating El Paso employment attorneys for wage-related matters.</p>
 
+        <div className="mt-7 flex flex-wrap gap-3">
+          <a href="#lead-form" className="inline-flex items-center justify-center rounded-xl bg-amber-400 px-6 py-3 text-center font-bold text-slate-950 transition hover:bg-amber-300 focus-visible:ring-2 focus-visible:ring-white">Request Legal Assistance</a>
+        </div>
+
         <section className="mt-14">
           <h2 className="text-3xl font-medium">Common Wage & Hour Issues</h2>
           <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">

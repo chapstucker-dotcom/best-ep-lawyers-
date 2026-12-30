@@ -227,26 +227,21 @@ export default function PracticeAreaTemplate({ page }: Props) {
             )}
 
             <div className="mt-8 flex flex-wrap gap-4">
-              <button
-                type="button"
-                onClick={() =>
-                  document.getElementById(firmsId)?.scrollIntoView({
-                    behavior: "smooth",
-                    block: "start",
-                  })
-                }
+              <a
+                href={`#${firmsId}`}
                 className="inline-flex items-center gap-2 rounded-lg bg-[#d6a928] px-6 py-3 font-bold text-[#07162f] transition hover:bg-[#e5bb46]"
               >
                 Browse {page.shortTitle} Firms
-                <ArrowRight className="h-5 w-5" />
-              </button>
+                <ArrowRight className="h-5 w-5" aria-hidden="true" />
+              </a>
 
-              <Link
-                to="/pricing"
-                className="inline-flex items-center rounded-lg border border-white/30 px-6 py-3 font-bold text-white transition hover:bg-white/10"
+              <a
+                href="#lead-form"
+                className="inline-flex items-center justify-center gap-2 rounded-lg border border-[#d6a928] px-6 py-3 text-center font-bold text-[#f0ca62] transition hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-[#f0ca62]"
               >
-                Claim Your Law Firm
-              </Link>
+                Request Legal Assistance
+                <ArrowRight className="h-5 w-5" aria-hidden="true" />
+              </a>
             </div>
           </div>
 

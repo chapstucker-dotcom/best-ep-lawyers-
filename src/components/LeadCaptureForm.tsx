@@ -480,7 +480,8 @@ export default function LeadCaptureForm({
     return (
       <section
         id="lead-form"
-        className="overflow-hidden rounded-[28px] border border-slate-200 bg-white shadow-2xl"
+        tabIndex={-1}
+        className="scroll-mt-6 overflow-hidden rounded-[28px] border border-slate-200 bg-white shadow-2xl"
       >
         <div className="grid lg:grid-cols-[0.85fr_1.15fr]">
           <div className="border-b border-white/10 bg-gradient-to-br from-[#071D2F] via-[#0F2A43] to-[#176B78] p-8 text-white sm:p-12 lg:border-b-0 lg:border-r">
@@ -753,7 +754,8 @@ export default function LeadCaptureForm({
   return (
     <section
       id="lead-form"
-      className="overflow-hidden rounded-2xl border bg-white shadow-sm"
+      tabIndex={-1}
+      className="scroll-mt-6 overflow-hidden rounded-2xl border bg-white shadow-sm"
     >
       <div className="bg-gradient-to-r from-[#0F2A43] to-[#176B78] px-6 py-6 text-white sm:px-8">
         <p className="text-sm font-bold uppercase tracking-widest text-[#F5B800]">

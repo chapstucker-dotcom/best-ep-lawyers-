@@ -103,7 +103,7 @@ export default function Hero({ onSearch, searchValue, onSearchValueChange }: Her
           </p>
         </div>
 
-        <div className="mb-10 flex justify-center">
+        <div className="mb-10 flex flex-wrap justify-center gap-3">
           <button
             type="button"
             onClick={() => scrollToSection("categories")}
@@ -111,6 +111,12 @@ export default function Hero({ onSearch, searchValue, onSearchValueChange }: Her
           >
             Explore <ArrowRight className="h-5 w-5" />
           </button>
+          <a
+            href="#lead-form"
+            className="inline-flex items-center justify-center gap-2 rounded-lg border border-[#F6CB66] bg-[#071b30]/70 px-6 py-4 text-center text-base font-bold text-[#F6CB66] transition hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-white"
+          >
+            Request Legal Assistance <ArrowRight className="h-5 w-5" aria-hidden="true" />
+          </a>
         </div>
 
         <form onSubmit={handleSubmit} role="search" className="relative z-30 mx-auto max-w-[1150px]">
