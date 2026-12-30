@@ -1,0 +1,34 @@
+import { readFileSync, existsSync } from 'node:fs';
+import { gzipSync } from 'node:zlib';
+import assert from 'node:assert/strict';
+
+const html = readFileSync('dist/index.html', 'utf8');
+const initial = [...new Set([...html.matchAll(/(?:src|href)="\/assets\/([^"]+\.js)"/g)].map(m => m[1]))];
+assert(initial.length > 0, 'No initial JavaScript assets found');
+
+const buffers = initial.map(name => readFileSync('dist/assets/' + name));
+const raw = buffers.reduce((sum, data) => sum + data.length, 0) / 1024;
+const gzip = buffers.reduce((sum, data) => sum + gzipSync(data).length, 0) / 1024;
+const summarySource = readFileSync('src/data/homepageGuideSummaries.ts', 'utf8');
+const summaryMatch = summarySource.match(/export const homepageGuideSummaries = ([\s\S]+?);\s*$/);
+assert(summaryMatch, 'Missing generated guide summaries');
+const summaries = JSON.parse(summaryMatch[1]);
+assert(summaries.length === 6, 'Expected six homepage guides');
+for (const guide of summaries) {
+  assert(html.includes('href="/guides/' + guide.slug + '/"'), 'Missing homepage guide: ' + guide.slug);
+  assert(existsSync('dist/guides/' + guide.slug + '/index.html'), 'Missing guide HTML: ' + guide.slug);
+}
+const hero = [...html.matchAll(/<img\b[^>]*>/gi)].find(m => m[0].includes('data-epbl-hero="true"'))?.[0];
+assert(hero && /fetchpriority="high"/i.test(hero), 'Homepage hero is not prioritized');
+const signup = readFileSync('dist/signup/index.html', 'utf8');
+assert(!signup.includes('data-epbl-hero="true"') && signup.includes('Loading secure registration...'), 'Signup shell contains unrelated homepage content');
+const heroSrc = hero.match(/\bsrc="([^"]+)"/)?.[1];
+assert(heroSrc && heroSrc.startsWith('/assets/') && existsSync('dist' + heroSrc), 'Missing hero asset');
+assert(!buffers.some(data => data.toString('utf8').includes('After a collision, move out of active traffic')), 'Full legal article payload still in initial homepage JavaScript');
+
+console.log('Homepage initial JS: ' + raw.toFixed(1) + ' KiB (baseline: 1134.5 KiB)');
+console.log('Homepage initial JS gzip: ' + gzip.toFixed(1) + ' KiB (baseline: 311.8 KiB)');
+console.log('Raw reduction: ' + (100*(1-raw/1134.5)).toFixed(1) + '%');
+console.log('Gzip reduction: ' + (100*(1-gzip/311.8)).toFixed(1) + '%');
+assert(raw <= 1050 && gzip <= 300, 'Homepage JavaScript budget exceeded (1050 KiB raw / 300 KiB gzip)');
+console.log('PASS: HOMEPAGE PERFORMANCE BUDGET, GUIDE LINKS AND HERO PRIORITY');

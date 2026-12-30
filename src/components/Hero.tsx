@@ -45,10 +45,16 @@ export default function Hero({ onSearch, searchValue, onSearchValueChange }: Her
 
   return (
     <section className="relative isolate overflow-hidden bg-[#071b30] text-white">
-      <div
+      <img
+        data-epbl-hero="true"
         aria-hidden="true"
-        className="absolute inset-0 -z-20 bg-cover bg-center"
-        style={{ backgroundImage: `url(${heroImage})`, backgroundPosition: "center 46%" }}
+        alt=""
+        src={heroImage}
+        loading="eager"
+        fetchPriority="high"
+        decoding="async"
+        className="absolute inset-0 -z-20 h-full w-full object-cover"
+        style={{ objectPosition: "center 46%" }}
       />
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-b from-[#06172b]/90 via-[#06172b]/50 to-[#06172b]/95" />
 

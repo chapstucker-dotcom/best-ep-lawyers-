@@ -3,6 +3,7 @@ import {
   Suspense,
   type ComponentType,
 } from "react";
+import { matchPath } from "react-router-dom";
 
 type PageModule = { default: ComponentType };
 type PageLoader = () => Promise<PageModule>;
@@ -67,6 +68,10 @@ export function deferPracticeAreaPage(
 }
 
 export async function preparePracticeAreaPage(path: string) {
-  const prepare = preloaders.get(normalizePath(path));
+  const normalized = normalizePath(path);
+  const prepare = preloaders.get(normalized) ??
+    [...preloaders.entries()].find(([route]) =>
+      route.includes("/:") && matchPath({ path: route, end: true }, normalized)
+    )?.[1];
   if (prepare) await prepare();
 }

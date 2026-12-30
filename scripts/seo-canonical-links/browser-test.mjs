@@ -6,7 +6,8 @@ import { sitemapUrls, publicPaths, normalizeLink } from './policy.mjs';
 
 const paths = new Set(publicPaths(sitemapUrls(readFileSync('public/sitemap.xml','utf8'))));
 const samples = [
-  '/', '/guides/what-to-do-after-car-accident-el-paso/',
+  '/', '/guides/', '/legal-media/', '/pricing/', '/for-law-firms/',
+  '/community-legal-resources/', '/signup/', '/guides/what-to-do-after-car-accident-el-paso/',
   '/guides/what-to-do-after-uber-lyft-accident-el-paso/',
   '/el-paso-business-lawyers/', '/el-paso-green-card-lawyers/',
   '/el-paso-rollover-accident-lawyers/', '/el-paso-probate-lawyers/',
@@ -39,6 +40,8 @@ try {
   const base = 'http://127.0.0.1:'+server.address().port;
   for (const path of samples) {
     const page = await browser.newPage();
+    // Local route regression only: never send test impressions or auth requests to production.
+    await page.route('**/*', route => route.request().url().startsWith(base + '/') ? route.continue() : route.abort());
     const errors = [];
     page.on('pageerror', e => errors.push(e.message));
     page.on('console', m => {if(m.type()==='error') errors.push(m.text());});

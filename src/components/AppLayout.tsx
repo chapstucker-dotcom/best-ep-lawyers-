@@ -24,7 +24,7 @@ import {
   categories,
   getPracticeAreaTitle,
 } from '../data/categories';
-import { articles } from '../data/articles';
+import { homepageGuideSummaries } from '../data/homepageGuideSummaries';
 import {
   getMarketByKey,
   getMarketByName,
@@ -1517,7 +1517,7 @@ const visibleFeaturedFirms = useMemo(() => {
           </p>
 
           <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-            {articles.slice(0, 6).map((article) => (
+            {homepageGuideSummaries.map((article) => (
               <ArticleCard key={article.id} article={article} />
             ))}
           </div>

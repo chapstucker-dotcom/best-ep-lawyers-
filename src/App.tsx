@@ -3,21 +3,12 @@ import { Route, Routes, useLocation } from "react-router-dom";
 import SocialLinks from "./components/SocialLinks";
 
 import Index from "./pages/Index";
-import Login from "./pages/Login";
-import Signup from "./pages/Signup";
 
-import Pricing from "./pages/Pricing";
-import ForLawFirms from "./pages/ForLawFirms";
-import AuthCallback from "./pages/AuthCallback";
-import ResetPassword from "./pages/ResetPassword";
 import NotFound from "./pages/NotFound";
 
 import { AdminRoute } from "./components/AdminRoute";
-import AttorneyDetails from "./pages/AttorneyDetails";
-import FirmProfilePage from "./pages/FirmProfilePage";
 
 
-import InjuryHelp from "./pages/InjuryHelp";
 
 
 
@@ -66,17 +57,27 @@ import SpanishLegalPage from "./pages/SpanishLegalPage";
 
 
 
-import Guides from "./pages/Guides";
-import LegalMedia from "./pages/LegalMedia";
-import CommunityLegalResources from "./pages/CommunityLegalResources";
-import SupportRecovery from "./pages/SupportRecovery";
-import GuideArticle from "./pages/GuideArticle";
-import FeaturedBadge from "./pages/FeaturedBadge";
-import Privacy from "./pages/Privacy";
-import Terms from "./pages/Terms";
 
 import { practiceAreaPaths } from "./data/practiceAreaPaths";
 import { deferPracticeAreaPage } from "./routes/deferredPracticeAreaPages";
+const Login = deferPracticeAreaPage(["/login"], () => import("./pages/Login"));
+const Signup = deferPracticeAreaPage(["/signup"], () => import("./pages/Signup"));
+const Pricing = deferPracticeAreaPage(["/pricing"], () => import("./pages/Pricing"));
+const ForLawFirms = deferPracticeAreaPage(["/for-law-firms"], () => import("./pages/ForLawFirms"));
+const AuthCallback = deferPracticeAreaPage(["/auth/callback"], () => import("./pages/AuthCallback"));
+const ResetPassword = deferPracticeAreaPage(["/reset-password"], () => import("./pages/ResetPassword"));
+const AttorneyDetails = deferPracticeAreaPage(["/attorney/:id"], () => import("./pages/AttorneyDetails"));
+const FirmProfilePage = deferPracticeAreaPage(["/firm/:id"], () => import("./pages/FirmProfilePage"));
+const InjuryHelp = deferPracticeAreaPage(["/injury-help"], () => import("./pages/InjuryHelp"));
+const Guides = deferPracticeAreaPage(["/guides"], () => import("./pages/Guides"));
+const LegalMedia = deferPracticeAreaPage(["/legal-media"], () => import("./pages/LegalMedia"));
+const CommunityLegalResources = deferPracticeAreaPage(["/community-legal-resources"], () => import("./pages/CommunityLegalResources"));
+const SupportRecovery = deferPracticeAreaPage(["/support-and-recovery"], () => import("./pages/SupportRecovery"));
+const GuideArticle = deferPracticeAreaPage(["/guides/:slug"], () => import("./pages/GuideArticle"));
+const FeaturedBadge = deferPracticeAreaPage(["/featured-on-el-pasos-best-lawyers"], () => import("./pages/FeaturedBadge"));
+const Privacy = deferPracticeAreaPage(["/privacy"], () => import("./pages/Privacy"));
+const Terms = deferPracticeAreaPage(["/terms"], () => import("./pages/Terms"));
+
 const practiceAreaPages = practiceAreaPaths.map(path => ({ path }));
 import { AuthProvider } from "./contexts/AuthContext";
 import {

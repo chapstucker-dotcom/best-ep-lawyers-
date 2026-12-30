@@ -3,7 +3,7 @@ import { BookOpen, ArrowRight } from 'lucide-react';
 import type { Article } from '../data/articles';
 
 interface ArticleCardProps {
-  article: Article;
+  article: Pick<Article, 'id' | 'slug' | 'title' | 'summary' | 'topic' | 'readTime'>;
 }
 
 export default function ArticleCard({ article }: ArticleCardProps) {
