@@ -658,6 +658,12 @@ export default function PersonalInjury() {
           </Link>
         </p>
 
+        <p className="mt-4 leading-7 text-slate-300">
+          <Link to="/es/abogados-de-accidentes-de-auto-el-paso/" lang="es" className="font-semibold text-amber-400 hover:underline">
+            Información en español: accidentes de auto y cómo comparar abogados en El Paso.
+          </Link>
+        </p>
+
         <div className="mt-8 grid gap-5 md:grid-cols-3">
           <Link
             to="/guides/what-to-do-after-car-accident-el-paso/"

@@ -34,6 +34,7 @@ import {
 
 type Props = {
   page: PracticeAreaPageData;
+  locale?: "en" | "es";
 };
 
 type PaidPlacement = {
@@ -381,7 +382,9 @@ function getPracticeAreaCardPresentation(
 
 export default function PracticeAreaFirmDirectory({
   page,
+  locale = "en",
 }: Props) {
+  const t = (english: string, spanish: string) => locale === "es" ? spanish : english;
 
   const impressionKeysRef = useRef<Set<string>>(new Set());
 
@@ -718,32 +721,22 @@ export default function PracticeAreaFirmDirectory({
         <div className="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
           <div>
             <p className="font-bold uppercase tracking-widest text-[#d6a928]">
-              Local Directory
+              {t("Local Directory", "Directorio local")}
             </p>
 
             <h2 className="mt-3 text-3xl font-bold sm:text-4xl">
-              El Paso{" "}
-              {page.shortTitle.replace(/\s+Law$/i, "")} Law Firms
+              {locale === "es" ? "Despachos de abogados en El Paso" : <>El Paso{" "}{page.shortTitle.replace(/\s+Law$/i, "")} Law Firms</>}
             </h2>
 
             <p className="mt-4 max-w-3xl leading-7 text-slate-300">
-              Compare local law firms
-              serving El Paso. Review
-              practice information,
-              contact details and firm
-              websites before deciding
-              which firm may fit your
-              legal needs.
+              {t("Compare local law firms serving El Paso. Review practice information, contact details and firm websites before deciding which firm may fit your legal needs.", "Compare despachos locales que prestan servicios en El Paso. Revise sus áreas de práctica, datos de contacto y sitios web antes de decidir qué despacho puede ajustarse a sus necesidades.")}
             </p>
 
             <p className="mt-3 max-w-3xl text-sm leading-6 text-slate-400">
               <strong className="font-semibold text-slate-300">
-                Advertising disclosure:
+                {t("Advertising disclosure:", "Aviso de publicidad:")}
               </strong>{" "}
-              Highlighted firms may include promotional showcases and paid placements. Promotional recognition does not establish paid category exclusivity.
-              Expert identifies an enhanced-profile subscription.
-              These designations are not rankings of legal ability or endorsements.
-              Compare each firm's qualifications and suitability independently.
+              {t("Highlighted firms may include promotional showcases and paid placements. Promotional recognition does not establish paid category exclusivity. Expert identifies an enhanced-profile subscription. These designations are not rankings of legal ability or endorsements. Compare each firm's qualifications and suitability independently.", "Los despachos destacados pueden incluir presentaciones promocionales y espacios pagados. El reconocimiento promocional no establece exclusividad pagada en una categoría. Expert identifica una suscripción con perfil ampliado. Estas designaciones no califican la capacidad profesional ni constituyen recomendaciones. Evalúe de manera independiente la idoneidad y las cualificaciones de cada despacho.")}
             </p>
           </div>
 
@@ -751,7 +744,7 @@ export default function PracticeAreaFirmDirectory({
             to="/pricing"
             className="inline-flex items-center justify-center gap-2 rounded-lg border border-[#d6a928]/50 px-6 py-3 font-bold text-[#d6a928] transition hover:bg-[#d6a928] hover:text-[#07162f]"
           >
-            For Law Firms
+            {t("For Law Firms", "Para despachos")}
             <ArrowRight className="h-5 w-5" />
           </Link>
         </div>
@@ -761,7 +754,7 @@ export default function PracticeAreaFirmDirectory({
             <Loader2 className="h-8 w-8 animate-spin text-[#d6a928]" />
 
             <span className="ml-3 font-semibold">
-              Loading local firms...
+              {t("Loading local firms...", "Cargando despachos locales...")}
             </span>
           </div>
         ) : matchingFirms.length > 0 ? (
@@ -904,7 +897,7 @@ const presentation = getPracticeAreaCardPresentation(
                   >
                     {isGoldPresentation && (
                       <div className="-mx-6 -mt-6 mb-6 flex items-center justify-center gap-2 bg-[#d6a928] px-4 py-3 text-sm font-extrabold uppercase tracking-wider text-[#07162f]">
-                        <Crown className="h-5 w-5 fill-current" aria-label="Gold showcase placement" />
+                        <Crown className="h-5 w-5 fill-current" aria-label={t("Gold showcase placement", "Presentación destacada dorada")} />
                       </div>
                     )}
 
@@ -917,7 +910,7 @@ const presentation = getPracticeAreaCardPresentation(
 
                     {isSilverPresentation && (
                       <div className="-mx-6 -mt-6 mb-6 flex items-center justify-center gap-2 bg-gradient-to-r from-slate-300 via-slate-100 to-slate-300 px-4 py-3 text-sm font-extrabold uppercase tracking-wider text-slate-900">
-                        <Award className="h-5 w-5 fill-current" aria-label="Silver showcase placement" />
+                        <Award className="h-5 w-5 fill-current" aria-label={t("Silver showcase placement", "Presentación destacada plateada")} />
                       </div>
                     )}
 
@@ -967,7 +960,7 @@ const presentation = getPracticeAreaCardPresentation(
                         {verified && (
                           <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-800">
                             <BadgeCheck className="h-3.5 w-3.5" />
-                            Verified
+                            {t("Verified", "Verificado")}
                           </span>
                         )}
                       </div>
@@ -990,7 +983,7 @@ const presentation = getPracticeAreaCardPresentation(
                     >
                       {firm.description ||
                         firm.bio ||
-                        `Local law firm listed for ${page.shortTitle.toLowerCase()} searches in El Paso.`}
+                        t(`Local law firm listed for ${page.shortTitle.toLowerCase()} searches in El Paso.`, "Despacho local incluido en este directorio de El Paso.")}
                     </p>
 
                     {piPublishedAreas && (
@@ -1002,7 +995,7 @@ const presentation = getPracticeAreaCardPresentation(
                         }`}
                       >
                         <summary className="cursor-pointer font-semibold">
-                          Practice areas published by the firm
+                          {t("Practice areas published by the firm", "Áreas de práctica publicadas por el despacho")}
                         </summary>
                         <ul className="mt-3 flex flex-wrap gap-1.5">
                           {piPublishedAreas.areas.map((area) => (
@@ -1021,8 +1014,7 @@ const presentation = getPracticeAreaCardPresentation(
                         <p className={`mt-3 text-xs leading-5 ${
                           isGoldPresentation ? "text-slate-200" : "text-slate-600"
                         }`}>
-                          Firm-published examples, not independently
-                          verified specialties, rankings, or endorsements.
+                          {t("Firm-published examples, not independently verified specialties, rankings, or endorsements.", "Ejemplos publicados por el despacho; no son especialidades verificadas de forma independiente, clasificaciones ni recomendaciones.")}
                         </p>
                         <a
                           href={piPublishedAreas.sourceUrl}
@@ -1032,7 +1024,7 @@ const presentation = getPracticeAreaCardPresentation(
                             isGoldPresentation ? "text-amber-300" : "text-blue-900"
                           }`}
                         >
-                          Review source on firm website
+                          {t("Review source on firm website", "Consultar fuente en el sitio del despacho")}
                         </a>
                       </details>
                     )}
@@ -1051,17 +1043,13 @@ const presentation = getPracticeAreaCardPresentation(
                               : "text-sm font-bold text-[#7a5800]"
                           }
                         >
-                          Enhanced Firm Profile
+                          {t("Enhanced Firm Profile", "Perfil ampliado del despacho")}
                         </p>
 
                         <p
                           className={`mt-1 text-sm leading-6 ${bodyClass}`}
                         >
-                          Expanded firm
-                          presentation and
-                          enhanced visibility
-                          for El Pasoans comparing
-                          El Paso lawyers.
+                          {t("Expanded firm presentation and enhanced visibility for El Pasoans comparing El Paso lawyers.", "Presentación ampliada del despacho y mayor visibilidad para quienes comparan abogados en El Paso.")}
                         </p>
                       </div>
                     )}
@@ -1069,21 +1057,21 @@ const presentation = getPracticeAreaCardPresentation(
                     {isPremierPresentation && (
                       <div className="mt-4 flex items-center gap-2 text-sm font-bold text-[#7a5800]">
                         <Sparkles className="h-4 w-4" />
-                        Premier market placement
+                        {t("Premier market placement", "Espacio de categoría Premier")}
                       </div>
                     )}
 
                     {isSilverPresentation && (
                       <div className="mt-4 flex items-center gap-2 text-sm font-bold text-[#7a5800]">
                         <Star className="h-4 w-4 fill-current" />
-                        {hasVerifiedMarketPlacement ? "Premium category placement" : "Promotional firm showcase"}
+                        {hasVerifiedMarketPlacement ? t("Premium category placement", "Espacio premium de categoría") : t("Promotional firm showcase", "Presentación promocional del despacho")}
                       </div>
                     )}
 
                     {isGoldPresentation && (
                       <div className="mt-4 flex items-center gap-2 text-sm font-bold text-[#d6a928]">
                         <Crown className="h-4 w-4" />
-                        {hasVerifiedMarketPlacement ? "Sponsored category placement" : "Promotional firm showcase"}
+                        {hasVerifiedMarketPlacement ? t("Sponsored category placement", "Espacio patrocinado de categoría") : t("Promotional firm showcase", "Presentación promocional del despacho")}
                       </div>
                     )}
 
@@ -1138,7 +1126,7 @@ const presentation = getPracticeAreaCardPresentation(
                           }
                         >
                           <Globe2 className="h-4 w-4" />
-                          Firm Website
+                          {t("Firm Website", "Sitio del despacho")}
                         </a>
                       )}
 
@@ -1158,7 +1146,7 @@ const presentation = getPracticeAreaCardPresentation(
                           }
                         >
                           <Phone className="h-4 w-4" />
-                          Call
+                          {t("Call", "Llamar")}
                         </a>
                       )}
 
@@ -1178,7 +1166,7 @@ const presentation = getPracticeAreaCardPresentation(
                           }
                         >
                           <Mail className="h-4 w-4" />
-                          Email
+                          {t("Email", "Correo")}
                         </a>
                       )}
 
@@ -1196,7 +1184,7 @@ const presentation = getPracticeAreaCardPresentation(
                             : "inline-flex items-center gap-2 rounded-lg border border-slate-300 px-4 py-2.5 font-bold text-[#07162f] transition hover:border-[#d6a928]"
                         }
                       >
-                        View Profile
+                        {t("View Profile", "Ver perfil")}
                       </Link>
                     </div>
                   </article>
@@ -1209,23 +1197,18 @@ const presentation = getPracticeAreaCardPresentation(
             <Scale className="mx-auto h-10 w-10 text-[#d6a928]" />
 
             <h3 className="mt-4 text-2xl font-bold">
-              More local firms coming soon
+              {t("More local firms coming soon", "Próximamente más despachos locales")}
             </h3>
 
             <p className="mx-auto mt-3 max-w-2xl leading-7 text-slate-300">
-              We are continuing to
-              expand this El Paso legal
-              directory. Browse other
-              practice areas to find
-              additional local legal
-              resources and law firms.
+              {t("We are continuing to expand this El Paso legal directory. Browse other practice areas to find additional local legal resources and law firms.", "Seguimos ampliando este directorio de El Paso. Explore otras áreas de práctica para encontrar recursos legales y despachos locales.")}
             </p>
 
             <Link
               to="/"
               className="mt-6 inline-flex items-center gap-2 rounded-lg bg-[#d6a928] px-6 py-3 font-bold text-[#07162f]"
             >
-              Browse Practice Areas
+              {t("Browse Practice Areas", "Explorar áreas de práctica")}
               <ArrowRight className="h-5 w-5" />
             </Link>
           </div>

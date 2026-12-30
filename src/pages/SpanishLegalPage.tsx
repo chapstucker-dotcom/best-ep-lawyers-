@@ -21,8 +21,8 @@ const config = {
   car: {
     path: "/el-paso-car-accident-lawyers", shortTitle: "Car Accident", practiceArea: "car-accidents",
     english: "/el-paso-car-accident-lawyers/", heading: "Abogados de accidentes de auto en El Paso, Texas",
-    intro: "Compare abogados que atienden reclamaciones por choques de automóviles, lesiones y disputas con aseguradoras en El Paso. Revise los perfiles de los despachos participantes y sus opciones de contacto.",
-    context: "Después de un choque, la atención médica, la documentación y la conservación de pruebas pueden ser importantes. La responsabilidad y las opciones de indemnización dependen de los hechos, las pólizas y las leyes aplicables.",
+    intro: "¿Tuvo un choque en El Paso? Conozca sus opciones, aprenda a reunir documentación y compare abogados de accidentes de auto que atienden reclamaciones por lesiones y disputas con aseguradoras. Revise los perfiles, la experiencia y las opciones de contacto de los despachos participantes.",
+    context: "Un accidente automovilístico puede afectar su salud, su trabajo y sus finanzas. Esta página ofrece información en español para ayudarle a preparar sus próximos pasos, organizar sus preguntas y entender cuándo puede ser útil una consulta legal. La responsabilidad y las opciones de recuperación dependen de los hechos, las pólizas y las leyes aplicables.",
     services: ["Choques con lesiones y gastos médicos", "Reclamaciones y disputas con aseguradoras", "Accidentes con conductores sin seguro", "Choques por alcance e intersecciones", "Accidentes con responsabilidad disputada"],
     questions: [
       ["¿Cuánto cobra un abogado de accidentes de auto?", "Los honorarios varían según el despacho y el caso. Pregunte si ofrece un acuerdo de honorarios contingentes, cómo se calculan los honorarios y quién paga los gastos relacionados con la reclamación."],
@@ -30,9 +30,59 @@ const config = {
       ["¿Qué debo hacer después de un accidente?", "Busque atención médica cuando sea necesaria, reporte el choque cuando corresponda y conserve fotos, información de testigos, informes y documentos del seguro."],
       ["¿Qué pasa si el otro conductor no tiene seguro?", "Las opciones dependen de la cobertura disponible y de las circunstancias. Un abogado puede revisar pólizas y posibles fuentes de recuperación."],
       ["¿Cuándo conviene consultar a un abogado?", "Considere una consulta cuando hay lesiones importantes, desacuerdo sobre la culpa, problemas con el seguro o pruebas que podrían perderse."],
+      ["¿Qué hago si la aseguradora rechaza mi reclamación?", "Pida la explicación por escrito, conserve la correspondencia y reúna los documentos relacionados con la decisión. Puede consultar los recursos del Departamento de Seguros de Texas y preguntar a un abogado qué opciones se ajustan a su caso."],
+      ["¿Puedo solicitar ayuda si no hablo inglés?", "Pregunte directamente al despacho si puede atenderle en español o si dispone de intérprete. Antes de contratar, confirme cómo se comunicará con usted y en qué idioma recibirá los documentos importantes."],
+      ["¿Qué debo preguntar antes de contratar a un abogado de accidentes?", "Pregunte quién llevará su caso, qué experiencia tiene con situaciones similares, cómo se calculan los honorarios y gastos, qué documentos necesita y cómo recibirá información sobre el progreso del asunto."],
     ],
   },
 } as const;
+
+const carEducation = [
+  {
+    heading: "Qué hacer después de un accidente de auto en El Paso",
+    paragraphs: [
+      "Priorice la seguridad. Si hay personas lesionadas, una emergencia o peligro inmediato, llame al 911 y siga las instrucciones de los servicios de emergencia. Busque atención médica cuando la necesite.",
+      "Cuando sea seguro, registre la ubicación del choque, los datos de los vehículos y conductores, la información del seguro y los contactos de posibles testigos. Anote el número de incidente si se lo proporciona un agente. Evite exponerse al tránsito para tomar fotografías.",
+      "Notifique a su aseguradora y conserve el número de reclamación. Organice las fotografías, la correspondencia, los presupuestos de reparación y los documentos de atención médica. No publique documentos privados ni información personal de otras personas en redes sociales.",
+    ],
+  },
+  {
+    heading: "Cómo obtener el reporte de un accidente en El Paso",
+    paragraphs: [
+      "Identifique qué agencia investigó el choque: puede ser la policía municipal, una agencia del condado u otra autoridad, según el lugar de los hechos. Anote la fecha, la ubicación y el número de reporte si lo tiene.",
+      "El Departamento de Transporte de Texas (TxDOT) ofrece un sistema oficial para solicitar informes policiales de accidentes. La disponibilidad y el acceso dependen del informe y de los requisitos aplicables. Un reporte puede ser útil, pero por sí solo no garantiza una determinación de responsabilidad.",
+    ],
+  },
+  {
+    heading: "Reclamaciones de seguros, lesiones y daños",
+    paragraphs: [
+      "Guarde por separado los documentos de reparación del vehículo, los gastos relacionados con las lesiones y los comprobantes de ausencias laborales o ingresos perdidos. Mantenga un registro de llamadas, correos y propuestas de la aseguradora.",
+      "Si existe desacuerdo sobre la responsabilidad, solicite que le expliquen por escrito las razones de una reducción o negativa de pago. Si el otro conductor huyó o no tiene seguro suficiente, revise con su aseguradora o un abogado las coberturas que podrían corresponder a su situación.",
+      "Antes de aceptar una propuesta de indemnización o firmar un documento que no comprenda, pida una explicación de sus términos y considere una revisión legal. La compensación no está garantizada y cada situación merece una evaluación individual.",
+    ],
+  },
+  {
+    heading: "Cómo elegir un abogado de accidentes automovilísticos",
+    paragraphs: [
+      "Compare la experiencia pertinente al tipo de choque, las lesiones y las disputas que enfrenta. Por ejemplo, un choque por alcance, una colisión en una intersección o un accidente con un vehículo comercial pueden plantear preguntas diferentes.",
+      "Confirme el idioma de atención, quién estará a cargo de su asunto, qué servicios comprende el acuerdo y cómo se calculan los honorarios y gastos. Pregunte cómo se conservarán los documentos y cómo recibirá actualizaciones.",
+      "Prepare una cronología breve de lo ocurrido y una lista de preguntas. No es necesario compartir archivos médicos, identificaciones ni información confidencial en un formulario público para comenzar a explorar sus opciones.",
+    ],
+  },
+] as const;
+
+const carRelatedGuides = [
+  { label: "Qué hacer después de un accidente de auto", path: "/guides/what-to-do-after-car-accident-el-paso/" },
+  { label: "Cómo obtener un reporte de accidente en Texas", path: "/guides/how-to-get-texas-crash-report-el-paso/" },
+  { label: "Accidentes con conductores sin seguro", path: "/guides/uninsured-driver-accident-texas/" },
+  { label: "Cómo elegir un abogado en El Paso", path: "/guides/how-to-choose-a-lawyer-el-paso/" },
+] as const;
+
+const carOfficialResources = [
+  { label: "Departamento de Seguros de Texas: qué hacer después de un choque (en español)", path: "https://www.tdi.texas.gov/tips/spanish/what-to-do-after-a-wreck-sp.html" },
+  { label: "Departamento de Seguros de Texas: cómo tratar con el seguro del otro conductor (en español)", path: "https://www.tdi.texas.gov/tips/spanish/how-to-deal-with-the-other-drivers-insurance-sp.html" },
+  { label: "TxDOT: informes de accidentes y requisitos de acceso (en inglés)", path: "https://www.txdot.gov/data-maps/crash-reports-records.html" },
+] as const;
 
 export default function SpanishLegalPage({ topic }: { topic: Topic }) {
   const data = config[topic];
@@ -49,7 +99,7 @@ export default function SpanishLegalPage({ topic }: { topic: Topic }) {
           <span aria-hidden="true" style={{ margin: "0 12px" }}>|</span>
           <span aria-current="page">Español</span>
         </nav>
-        <p style={{ color: "#fbbf24", fontWeight: 700 }}>El Paso's Best Lawyers · Directorio legal</p>
+        <p style={{ color: "#fbbf24", fontWeight: 700 }}>El Paso's Best Lawyers · Información y recursos legales</p>
         <h1 style={{ color: "#fbbf24", fontSize: "clamp(2rem, 5vw, 3.4rem)", lineHeight: 1.15 }}>{data.heading}</h1>
         <p style={{ fontSize: 20, lineHeight: 1.7 }}>{data.intro}</p>
         <p style={{ lineHeight: 1.7, color: "#cbd5e1" }}>{data.context}</p>
@@ -79,10 +129,46 @@ export default function SpanishLegalPage({ topic }: { topic: Topic }) {
           <h2 style={{ fontSize: 29 }}>Asuntos legales frecuentes</h2>
           <ul style={{ lineHeight: 2, paddingLeft: 25 }}>{data.services.map(item => <li key={item}>{item}</li>)}</ul>
         </section>
+        {topic === "car" && (
+          <>
+            <section aria-labelledby="pasos-accidente-es" className="my-11 space-y-7">
+              <h2 id="pasos-accidente-es" className="text-3xl font-bold">Información para personas afectadas por un choque</h2>
+              {carEducation.map(({ heading, paragraphs }) => (
+                <div key={heading} className="rounded-2xl border border-slate-700 bg-slate-900 p-5 sm:p-7">
+                  <h3 className="mb-4 text-xl font-bold text-amber-300">{heading}</h3>
+                  <div className="space-y-4 leading-7 text-slate-200">
+                    {paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
+                  </div>
+                </div>
+              ))}
+            </section>
+            <section aria-labelledby="recursos-accidente-es" className="my-11">
+              <h2 id="recursos-accidente-es" className="text-3xl font-bold">Guías y recursos para accidentes en El Paso</h2>
+              <p className="mt-3 leading-7 text-slate-300">Las guías de EPBL que aparecen a continuación están disponibles en inglés. Los recursos oficiales del seguro incluyen información en español.</p>
+              <ul className="mt-5 grid gap-3 sm:grid-cols-2">
+                {carRelatedGuides.map(guide => (
+                  <li key={guide.path}>
+                    <a href={guide.path} className="block h-full rounded-xl border border-slate-700 p-4 font-semibold text-amber-300 hover:border-amber-400">
+                      {guide.label} <span className="block text-sm font-normal text-slate-300">(en inglés)</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              <h3 className="mt-7 text-xl font-bold">Fuentes oficiales</h3>
+              <ul className="mt-3 space-y-3">
+                {carOfficialResources.map(resource => (
+                  <li key={resource.path}>
+                    <a href={resource.path} target="_blank" rel="noopener noreferrer" className="font-semibold text-amber-300 underline underline-offset-4">{resource.label}</a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          </>
+        )}
         <section id="despachos-es" className="scroll-mt-24" style={{ margin: "44px 0" }}>
           <h2 style={{ fontSize: 29 }}>Compare despachos de abogados en El Paso</h2>
           <p style={{ color: "#cbd5e1" }}>Los perfiles y las categorías de los despachos pueden contener información en inglés. Confirme directamente si ofrecen atención en español.</p>
-          <PracticeAreaFirmDirectory page={directoryPage} />
+          <PracticeAreaFirmDirectory page={directoryPage} locale="es" />
         </section>
         <section style={{ margin: "44px 0" }}>
           <h2 style={{ fontSize: 29 }}>Preguntas frecuentes</h2>

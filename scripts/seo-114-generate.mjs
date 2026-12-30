@@ -9,7 +9,7 @@ const one=(s,re,label)=>{const a=[...s.matchAll(new RegExp(re.source,re.flags.in
 const val=(s,key)=>{const m=s.match(new RegExp(`\\b${key}\\s*:\\s*["']([^"'\\r\\n]+)["']`));return m?.[1]};
 const spanishMeta = {
   "/es/abogados-de-inmigracion-el-paso": { title: "Abogados de inmigración en El Paso, Texas | Compare opciones", description: "Compare abogados de inmigración en El Paso para visas, residencia permanente, ciudadanía, peticiones familiares y defensa en procesos de deportación." },
-  "/es/abogados-de-accidentes-de-auto-el-paso": { title: "Abogados de accidentes de auto en El Paso, Texas", description: "Compare abogados de accidentes automovilísticos en El Paso para lesiones, reclamaciones de seguros, responsabilidad y choques con conductores sin seguro." },
+  "/es/abogados-de-accidentes-de-auto-el-paso": { title: "Abogados de accidentes de auto en El Paso, Texas", description: "Qué hacer después de un choque en El Paso, cómo obtener el reporte, preparar una consulta y comparar abogados de accidentes de auto y lesiones." },
 };
 function metadata(route){
  if (route.source_type === "spanish") {

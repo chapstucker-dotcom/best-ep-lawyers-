@@ -159,6 +159,14 @@ export default function GuideArticle() {
             {article.summary}
           </p>
 
+          {["what-to-do-after-car-accident-el-paso", "how-to-get-texas-crash-report-el-paso", "uninsured-driver-accident-texas"].includes(article.slug) && (
+            <p className="mt-4">
+              <Link to="/es/abogados-de-accidentes-de-auto-el-paso/" lang="es" className="font-semibold text-[#0F2A43] underline underline-offset-4 hover:text-[#1FA8A1]">
+                Información en español: accidentes de auto y opciones de ayuda legal en El Paso
+              </Link>
+            </p>
+          )}
+
           <p className="mt-3 text-sm text-gray-500">
             Updated{' '}
             {new Date(
