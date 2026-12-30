@@ -180,6 +180,7 @@ export default function GuideArticle() {
             outcomes depend on the facts.
           </div>
 
+          {article.slug !== "el-paso-traffic-crash-statistics" && (
           <div className="mb-8 rounded-xl border border-slate-200 bg-slate-50 p-5">
             <h2 className="text-xl font-bold text-[#0F2A43]">
               Find legal help in El Paso
@@ -213,6 +214,16 @@ export default function GuideArticle() {
               the attorney.
             </p>
           </div>
+          )}
+
+          {["what-to-do-after-car-accident-el-paso", "how-to-get-texas-crash-report-el-paso", "what-to-do-after-motorcycle-accident-el-paso"].includes(article.slug) && (
+            <p className="mb-8 rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm leading-6 text-slate-700">
+              For local context, read our{" "}
+              <Link to="/guides/el-paso-traffic-crash-statistics/" className="font-semibold text-[#0F2A43] underline underline-offset-4">
+                El Paso Traffic Crash Statistics: 2023–2025
+              </Link>{" "}report using official TxDOT city data.
+            </p>
+          )}
 
           <div className="space-y-9">
             {article.sections.map((section) => (
@@ -226,6 +237,32 @@ export default function GuideArticle() {
                     <p key={paragraph}>{paragraph}</p>
                   ))}
                 </div>
+
+                {section.table && (
+                  <div className="mt-5 overflow-x-auto rounded-xl border border-slate-200" tabIndex={0} role="region" aria-label={section.table.caption}>
+                    <table className="w-full min-w-[520px] border-collapse text-left text-sm text-slate-700">
+                      <caption className="caption-top bg-slate-50 p-3 text-left text-sm text-slate-600">{section.table.caption}</caption>
+                      <thead className="bg-[#0F2A43] text-white">
+                        <tr>
+                          {section.table.headers.map((header) => (
+                            <th key={header} scope="col" className="px-3 py-3 font-semibold">{header}</th>
+                          ))}
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {section.table.rows.map((row) => (
+                          <tr key={row[0]} className="border-t border-slate-200">
+                            {row.map((value, index) => index === 0 ? (
+                              <th key={index} scope="row" className="px-3 py-3 font-semibold">{value}</th>
+                            ) : (
+                              <td key={index} className="px-3 py-3 tabular-nums">{value}</td>
+                            ))}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
 
                 {section.bullets && (
                   <ul className="mt-4 list-disc space-y-2 pl-6 leading-7 text-gray-700">

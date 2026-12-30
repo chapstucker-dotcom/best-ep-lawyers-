@@ -580,6 +580,11 @@
       "permanent": true
     },
     {
+      "source": "/guides/el-paso-traffic-crash-statistics",
+      "destination": "/guides/el-paso-traffic-crash-statistics/",
+      "permanent": true
+    },
+    {
       "source": "/guides/uninsured-driver-texas-car-accident",
       "destination": "/guides/uninsured-driver-accident-texas/",
       "permanent": true
@@ -1219,6 +1224,10 @@
     {
       "source": "/guides/how-to-get-protective-order-texas-el-paso",
       "destination": "/guides/how-to-get-protective-order-texas-el-paso/index.html"
+    },
+    {
+      "source": "/guides/el-paso-traffic-crash-statistics",
+      "destination": "/guides/el-paso-traffic-crash-statistics/index.html"
     },
     {
       "source": "/guides/how-does-probate-work-texas-el-paso",

@@ -7,6 +7,7 @@ export type ArticleSection = {
   heading: string;
   paragraphs: string[];
   bullets?: string[];
+  table?: { caption: string; headers: string[]; rows: string[][] };
 };
 
 export type ArticleSource = {
@@ -2480,6 +2481,130 @@ export const articles: Article[] = [
       {
         name: "State Bar of Texas - Preparing to Meet a Lawyer",
         url: "https://www.texasbar.com/Content/NavigationMenu/ForThePublic/DoYouNeedaLawyer/LRISBePreparedandSaveMoney/default.htm"
+      }
+    ]
+  },
+  {
+    id: "el-paso-traffic-crash-statistics",
+    slug: "el-paso-traffic-crash-statistics",
+    title: "El Paso Traffic Crash Statistics: 2023–2025",
+    seoTitle: "El Paso Traffic Crash Statistics (2023–2025) | TxDOT Data",
+    metaDescription: "Compare El Paso city traffic crashes, fatalities and suspected serious injuries in 2023, 2024 and 2025, using official Texas Department of Transportation data.",
+    summary: "An independent, source-linked look at three years of reported motor vehicle traffic crashes in the city of El Paso, Texas. Total crashes fell from 15,966 in 2023 to 14,725 in 2025.",
+    topic: "Car Accidents",
+    readTime: "4 min read",
+    publishedAt: "2026-12-29",
+    updatedAt: "2026-12-29",
+    relatedPracticeArea: {
+      label: "Compare El Paso Car Accident Lawyers",
+      path: "/el-paso-car-accident-lawyers/"
+    },
+    relatedGuideSlugs: [
+      "what-to-do-after-car-accident-el-paso",
+      "how-to-get-texas-crash-report-el-paso",
+      "what-to-do-after-motorcycle-accident-el-paso",
+      "truck-accident-evidence-texas"
+    ],
+    sections: [
+      {
+        heading: "El Paso reported 14,725 traffic crashes in 2025",
+        paragraphs: [
+          "TxDOT's annual city and town crash tables report 14,725 motor vehicle traffic crashes within El Paso in 2025, compared with 15,253 in 2024 and 15,966 in 2023. That is 528 fewer reported crashes than in 2024 (a 3.5% decline), and 1,241 fewer than in 2023 (a 7.8% decline).",
+          "The 2025 total is roughly 40 reported crashes per day when divided by the number of days in the year. This is an annual average, not a prediction for any particular day."
+        ]
+      },
+      {
+        heading: "Three-year city traffic crash data",
+        paragraphs: [
+          "The figures below are from the EL PASO row in TxDOT's annual Crashes and Injuries by Cities and Towns tables. Crash counts and counts of people are separate measures."
+        ],
+        table: {
+          caption: "Reported motor vehicle traffic crashes and selected injury outcomes, city of El Paso, 2023–2025. Source: TxDOT.",
+          headers: [
+            "Year",
+            "Total crashes",
+            "Fatal crashes",
+            "Fatalities",
+            "Suspected serious injuries"
+          ],
+          rows: [
+            [
+              "2023",
+              "15,966",
+              "73",
+              "83",
+              "294"
+            ],
+            [
+              "2024",
+              "15,253",
+              "66",
+              "69",
+              "243"
+            ],
+            [
+              "2025",
+              "14,725",
+              "52",
+              "54",
+              "248"
+            ]
+          ]
+        }
+      },
+      {
+        heading: "What changed from 2023 to 2025?",
+        paragraphs: [
+          "The total number of reported crashes declined in both year-to-year comparisons. Reported fatalities also declined, from 83 in 2023 to 69 in 2024 and 54 in 2025. However, suspected serious injuries rose from 243 in 2024 to 248 in 2025 despite the decline in total crashes.",
+          "These numbers describe observed outcomes, not the underlying causes. The tables do not establish whether changes were attributable to enforcement, roadway design, travel volumes, weather, reporting practices or other factors."
+        ]
+      },
+      {
+        heading: "How to interpret the figures",
+        paragraphs: [
+          "The geographic scope is the City of El Paso as listed in the source tables, not El Paso County, the El Paso metropolitan area, or the jurisdiction of a single law enforcement agency. These totals cover reportable motor vehicle traffic crashes received by TxDOT, not just collisions involving passenger cars.",
+          "A single crash may injure or kill more than one person, which is why fatalities are not the same measure as fatal crashes. Suspected serious injuries are a report classification rather than an independent medical diagnosis. Official records may be revised as additional information becomes available.",
+          "The data are counts, not rates adjusted for population or miles driven. They do not identify the most dangerous intersections, determine driver fault, or establish the value of an individual legal claim."
+        ]
+      },
+      {
+        heading: "Use and share this local resource",
+        paragraphs: [
+          "Readers, journalists and community organizations can use these comparisons with attribution to TxDOT and a link to the underlying annual reports. El Paso's Best Lawyers compiled the comparison and calculated the percentage changes using the published totals.",
+          "For individual crash records or questions after a collision, use the official TxDOT crash-report resources and the related educational guides below. This report is informational, not individualized legal advice."
+        ]
+      }
+    ],
+    faqs: [
+      {
+        question: "How many traffic crashes were reported in El Paso in 2025?",
+        answer: "TxDOT's 2025 cities and towns table lists 14,725 reported motor vehicle traffic crashes for the City of El Paso."
+      },
+      {
+        question: "Did reported El Paso traffic crashes decline between 2023 and 2025?",
+        answer: "Yes. The published city total fell from 15,966 to 14,725, a decrease of approximately 7.8%. That comparison alone does not explain why the change occurred."
+      },
+      {
+        question: "Is this the total for all of El Paso County?",
+        answer: "No. The figures are for the EL PASO city row, not the county or metropolitan area. Refer to TxDOT's separate county tables for county-level figures."
+      }
+    ],
+    sources: [
+      {
+        name: "TxDOT — 2025 Crashes and Injuries, Cities and Towns",
+        url: "https://www.txdot.gov/content/dam/docs/division/trf/crash-records/2025/2025-crashes-injuries-cities-towns.pdf"
+      },
+      {
+        name: "TxDOT — 2024 Crashes and Injuries, Cities and Towns",
+        url: "https://www.txdot.gov/content/dam/docs/division/trf/crash-records/2024/14.pdf"
+      },
+      {
+        name: "TxDOT — 2023 Crashes and Injuries, Cities and Towns",
+        url: "https://www.txdot.gov/content/dam/docs/division/trf/crash-records/2023/14.pdf"
+      },
+      {
+        name: "TxDOT — Crash data analysis and statistics",
+        url: "https://www.txdot.gov/data-maps/crash-reports-records/crash-data-analysis-statistics.html"
       }
     ]
   },

@@ -275,6 +275,12 @@ export default function CarAccidentLawyers() {
           >
             Información en español
           </a>
+          <p style={{ color: "#cbd5e1", fontSize: "15px", marginTop: "16px", lineHeight: 1.6 }}>
+            Explore local data:{" "}
+            <a href="/guides/el-paso-traffic-crash-statistics/" style={{ color: "#fbbf24", fontWeight: 700, textDecoration: "underline" }}>
+              El Paso Traffic Crash Statistics: 2023–2025
+            </a>
+          </p>
           <p style={{ color: "#cbd5e1", fontSize: "14px", lineHeight: 1.6, marginTop: "12px" }}>
             El Paso&apos;s Best Lawyers receives and reviews inquiries. A referral to a participating law firm is not guaranteed.
           </p>

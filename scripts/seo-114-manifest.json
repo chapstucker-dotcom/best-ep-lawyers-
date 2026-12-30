@@ -887,5 +887,12 @@
     "source_type": "component",
     "source_file": "pages/LegalMedia.tsx",
     "component": "LegalMedia"
+  },
+  {
+    "path": "/guides/el-paso-traffic-crash-statistics",
+    "existing_html": false,
+    "source_type": "guide-article",
+    "source_file": "data/articles.ts",
+    "component": null
   }
 ]
