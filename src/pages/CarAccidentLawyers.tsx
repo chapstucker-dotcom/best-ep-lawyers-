@@ -532,6 +532,7 @@ export default function CarAccidentLawyers() {
             </p>
             <div style={{ display: "flex", flexWrap: "wrap", gap: "12px 18px", marginTop: "12px" }}>
               {[
+                ["T-Bone and Side-Impact Accidents", "/el-paso-t-bone-accident-lawyers/"],
                 ["Wrong-Way Accidents", "/el-paso-wrong-way-accident-lawyers"],
                 ["Sideswipe Accidents", "/el-paso-sideswipe-accident-lawyers"],
                 ["Lane-Change Accidents", "/el-paso-lane-change-accident-lawyers"],

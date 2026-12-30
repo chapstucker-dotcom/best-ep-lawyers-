@@ -107,6 +107,10 @@ const tBoneAccidentPage: PracticeAreaPageData = {
 
   relatedPages: [
     {
+      label: "Car Accident",
+      path: "/el-paso-car-accident-lawyers/",
+    },
+    {
       label: "Intersection Accident",
       path: "/el-paso-intersection-accident-lawyers",
     },
