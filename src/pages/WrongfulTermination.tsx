@@ -179,6 +179,7 @@ export default function WrongfulTermination() {
           </h2>
 
           <div className="mt-5 flex flex-wrap gap-3">
+            <Link to="/es/abogados-de-derecho-laboral-el-paso/" lang="es" className="rounded-lg border border-amber-400/50 px-4 py-3 text-amber-300 hover:border-amber-400">Información en español: derecho laboral en El Paso</Link>
             <Link
               to="/el-paso-workplace-discrimination-lawyers"
               className="rounded-lg border border-slate-600 px-4 py-3 hover:border-amber-400"

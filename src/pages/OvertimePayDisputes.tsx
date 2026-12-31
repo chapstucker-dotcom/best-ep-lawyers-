@@ -238,6 +238,7 @@ export default function OvertimePayDisputes() {
           </h2>
 
           <div className="mt-5 flex flex-wrap gap-3">
+            <Link to="/es/abogados-de-derecho-laboral-el-paso/" lang="es" className="rounded-lg border border-amber-400/50 px-4 py-3 text-amber-300 hover:border-amber-400">Información en español: derecho laboral en El Paso</Link>
             <Link to="/guides/unpaid-wages-el-paso-texas/" className="rounded-lg border border-amber-400/50 px-4 py-3 text-amber-300 hover:border-amber-400">Read: What to Do About Unpaid Wages in El Paso</Link>
             <Link
               to="/el-paso-employment-lawyers"

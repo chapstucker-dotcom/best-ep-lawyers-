@@ -188,6 +188,11 @@ export default function WorkplaceDiscrimination() {
               </a>
             </li>
             <li>
+              <a href="/es/abogados-de-derecho-laboral-el-paso/" lang="es" className="font-semibold text-amber-400 underline">
+                Información en español: derechos laborales en El Paso
+              </a>
+            </li>
+            <li>
               <a href="/el-paso-employment-lawyers/" className="font-semibold text-amber-400 underline">
                 Compare participating El Paso employment law firms
               </a>

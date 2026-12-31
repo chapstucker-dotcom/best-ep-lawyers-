@@ -2,7 +2,7 @@ import PracticeAreaFirmDirectory from "../components/PracticeAreaFirmDirectory";
 import LeadCaptureForm from "../components/LeadCaptureForm";
 import type { PracticeAreaPageData } from "../data/practiceAreaPages";
 
-type Topic = "immigration" | "car" | "criminal" | "family";
+type Topic = "immigration" | "car" | "criminal" | "family" | "employment";
 const config = {
   immigration: {
     path: "/el-paso-immigration-lawyers", shortTitle: "Immigration", practiceArea: "Immigration",
@@ -16,6 +16,31 @@ const config = {
       ["¿Cómo elegir un abogado de inmigración?", "Compare experiencia con el trámite específico, comunicación, honorarios y disponibilidad de atención en español. Pregunte quién llevará su caso y qué servicios incluye la consulta."],
       ["¿Puede un abogado ayudar con una residencia permanente?", "Un abogado puede revisar las vías de elegibilidad, preparar solicitudes y explicar posibles obstáculos. La aprobación depende de las circunstancias y de las autoridades correspondientes."],
       ["¿Qué hago si recibí una notificación de audiencia?", "Revise la fecha y el lugar de la audiencia y busque orientación legal cuanto antes. Los plazos y las consecuencias dependen del documento y de su situación."],
+    ],
+  },
+  employment: {
+    path: "/el-paso-employment-lawyers",
+    shortTitle: "Employment Law",
+    practiceArea: "Employment Law",
+    english: "/el-paso-employment-lawyers/",
+    heading: "Abogados de derecho laboral en El Paso, Texas",
+    intro: "Conozca sus derechos laborales y compare abogados en El Paso para asuntos de salarios no pagados, comisiones, horas extras, discriminación, despido injustificado y represalias en el trabajo.",
+    context: "Los trabajadores de El Paso pueden enfrentar problemas relacionados con su remuneración, condiciones de empleo y trato en el lugar de trabajo. Las protecciones legales dependen del tipo de empleo, los hechos, la cobertura de las leyes aplicables y los plazos correspondientes.",
+    services: [
+      "Salarios y comisiones no pagados",
+      "Horas extras y disputas salariales",
+      "Discriminación y acoso en el trabajo",
+      "Despido presuntamente ilegal",
+      "Represalias laborales",
+      "Contratos y acuerdos de separación laboral"
+    ],
+    questions: [
+      ["¿Qué hago si mi empleador no me paga?", "Conserve sus registros de trabajo, comprobantes de pago y acuerdos de remuneración. Consulte los procedimientos de reclamo salarial de Texas y solicite orientación legal si corresponde."],
+      ["¿Tengo derecho al pago de horas extras?", "La respuesta depende de su clasificación laboral, cobertura legal y horas trabajadas. El Departamento de Trabajo ofrece información sobre los requisitos federales."],
+      ["¿Puedo reclamar comisiones no pagadas?", "Las condiciones del acuerdo de remuneración y la legislación aplicable pueden determinar sus opciones. Conserve los registros que esté autorizado a poseer."],
+      ["¿Dónde puedo denunciar discriminación laboral?", "La Comisión para la Igualdad de Oportunidades en el Empleo y las autoridades estatales ofrecen información sobre sus procedimientos. La cobertura y los plazos dependen del caso."],
+      ["¿Todo despido injusto es ilegal?", "No necesariamente. Un abogado puede evaluar si la terminación pudo infringir alguna protección legal o contractual."],
+      ["¿Puedo consultar con un abogado en español?", "Confirme directamente si el despacho ofrece servicios en español o interpretación, y pregunte por sus honorarios y experiencia en el asunto."]
     ],
   },
   family: {
@@ -87,6 +112,50 @@ const config = {
     ],
   },
 } as const;
+
+const employmentEducation = [
+  {
+    heading: "Salarios y comisiones no pagados en El Paso",
+    text: "Si existen diferencias entre la remuneración acordada y lo que recibió, organice sus comprobantes salariales, registros de horarios y acuerdos de comisiones. La Comisión de la Fuerza Laboral de Texas ofrece procedimientos para determinados reclamos salariales."
+  },
+  {
+    heading: "Horas extras y clasificación laboral",
+    text: "La legislación federal establece requisitos de remuneración para trabajadores cubiertos y no exentos. Las funciones laborales, la forma de pago y la clasificación pueden ser relevantes. Conserve sus registros de horas y consulte los recursos oficiales."
+  },
+  {
+    heading: "Discriminación y acoso en el lugar de trabajo",
+    text: "La discriminación relacionada con características protegidas puede plantear cuestiones legales. Documente los hechos, las fechas y las comunicaciones que esté autorizado a conservar. Los requisitos de cobertura y presentación de cargos varían según las circunstancias."
+  },
+  {
+    heading: "Despido injustificado y acuerdos laborales",
+    text: "Un despido puede plantear preguntas sobre discriminación, represalias, contratos o derechos protegidos. Conserve los avisos de terminación y las propuestas de separación. Consulte a un abogado si necesita entender las condiciones de un documento antes de firmarlo."
+  },
+  {
+    heading: "Represalias por ejercer derechos laborales",
+    text: "Algunas leyes protegen a los trabajadores frente a represalias por determinadas actividades protegidas. Organice una cronología de las comunicaciones y decisiones laborales relevantes. Un abogado puede ayudarle a evaluar las protecciones aplicables."
+  },
+  {
+    heading: "Preparación para una consulta de derecho laboral",
+    text: "Prepare sus preguntas, acuerdos de trabajo, comprobantes de remuneración y fechas importantes. No comparta contraseñas, documentos de terceros ni datos privados en formularios públicos. Consulte oportunamente los procedimientos aplicables porque pueden existir plazos estrictos."
+  }
+] as const;
+
+const employmentOfficialResources = [
+  ["Comisión de la Fuerza Laboral de Texas: reclamos salariales (en inglés)", "https://www.twc.texas.gov/programs/wage-and-hour/texas-payday-law"],
+  ["Formulario de reclamo salarial de Texas en español", "https://www.twc.texas.gov/sites/default/files/fdcm/docs/wh-1s-wage-claim-spanish-twc.pdf"],
+  ["Departamento de Trabajo de Estados Unidos: normas laborales en español", "https://www.dol.gov/agencies/whd/compliance-assistance/handy-reference-guide-flsa/espanol"],
+  ["EEOC: derechos de empleados y solicitantes de empleo en español", "https://www.eeoc.gov/es/empleados-y-solicitantes-de-empleo"],
+  ["EEOC: presentación de cargos de discriminación en español", "https://www.eeoc.gov/es/presentacion-de-cargos-de-discriminacion-con-la-eeoc"]
+] as const;
+
+const employmentRelatedGuides = [
+  ["Información sobre salarios no pagados en El Paso", "/guides/unpaid-wages-el-paso-texas/"],
+  ["Abogados de salarios y horas laborales", "/el-paso-wage-hour-lawyers/"],
+  ["Abogados de horas extras", "/el-paso-overtime-pay-disputes-lawyers/"],
+  ["Abogados de discriminación laboral", "/el-paso-workplace-discrimination-lawyers/"],
+  ["Abogados de despido injustificado", "/el-paso-wrongful-termination-lawyers/"],
+  ["Abogados de represalias laborales", "/el-paso-retaliation-lawyers/"]
+] as const;
 
 const familyEducation = [
   {
@@ -400,6 +469,44 @@ export default function SpanishLegalPage({ topic }: { topic: Topic }) {
               <p className="mt-3 text-slate-300">Los siguientes recursos están disponibles en inglés.</p>
               <ul className="mt-5 grid gap-3 sm:grid-cols-2">
                 {immigrationRelatedGuides.map(([label,path]) => (
+                  <li key={path}>
+                    <a href={path} className="block rounded-xl border border-slate-700 p-4 font-semibold text-amber-300 hover:border-amber-400">
+                      {label} (en inglés)
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          </>
+        )}
+        {topic === "employment" && (
+          <>
+            <section id="derecho-laboral-educacion-es" className="my-11 space-y-7">
+              <h2 className="text-3xl font-bold">
+                Información de derecho laboral para la comunidad de El Paso
+              </h2>
+              {employmentEducation.map(item => (
+                <div key={item.heading} className="rounded-2xl border border-slate-700 bg-slate-900 p-5 sm:p-7">
+                  <h3 className="mb-4 text-xl font-bold text-amber-300">{item.heading}</h3>
+                  <p className="leading-7 text-slate-200">{item.text}</p>
+                </div>
+              ))}
+            </section>
+            <section id="derecho-laboral-recursos-es" className="my-11">
+              <h2 className="text-3xl font-bold">Recursos oficiales y de orientación sobre derecho laboral</h2>
+              <ul className="mt-5 space-y-3">
+                {employmentOfficialResources.map(([label,path]) => (
+                  <li key={path}>
+                    <a href={path} target="_blank" rel="noopener noreferrer" className="font-semibold text-amber-300 underline">
+                      {label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              <h3 className="mt-8 text-xl font-bold">Información legal adicional de EPBL</h3>
+              <p className="mt-3 text-slate-300">Los siguientes recursos están disponibles en inglés.</p>
+              <ul className="mt-5 grid gap-3 sm:grid-cols-2">
+                {employmentRelatedGuides.map(([label,path]) => (
                   <li key={path}>
                     <a href={path} className="block rounded-xl border border-slate-700 p-4 font-semibold text-amber-300 hover:border-amber-400">
                       {label} (en inglés)
