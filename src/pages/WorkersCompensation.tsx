@@ -4,11 +4,11 @@ import type { PracticeAreaPageData } from "../data/practiceAreaPages";
 const workersCompensationPage: PracticeAreaPageData = {
   path: "/el-paso-workers-compensation-lawyers",
   shortTitle: "Workers' Compensation",
-  title: "Best Workers' Compensation Lawyers in El Paso, Texas",
+  title: "Workers' Compensation Lawyers in El Paso, TX",
   description:
     "Compare El Paso workers' compensation attorneys handling workplace injuries, denied benefits, wage-loss disputes, medical treatment issues, occupational injuries, and related work injury claims.",
   metaDescription:
-    "Compare workers' compensation lawyers in El Paso for workplace injuries, denied benefits, wage-loss disputes, medical treatment issues, and work injury claims.",
+    "Injured at work in El Paso? Learn about Texas workers' compensation benefits, denied claims, filing deadlines and how to compare local attorneys.",
   heroText:
     "Compare El Paso workers' compensation attorneys helping injured employees understand benefits, treatment issues, wage-loss disputes, denied claims, and related workplace injury matters.",
   topics: [
@@ -37,12 +37,30 @@ const workersCompensationPage: PracticeAreaPageData = {
     "A third party may have contributed to your work-related injury.",
   ],
   localContent: [
+    "Reporting an injury to your employer and filing a workers' compensation claim with the Texas Division of Workers' Compensation (DWC) are separate steps. Obtain appropriate medical care, document the injury, verify insurance coverage and keep copies of all submitted forms.",
+    "Workers receiving a denial or dispute notice should identify the issue being contested and preserve the written decision. Organize medical records, work restrictions, wage statements, claim numbers and correspondence before discussing the dispute with an attorney or qualified ombudsman.",
+    "A workers' compensation consultation may be especially useful when an insurance carrier disputes whether an injury is work-related, challenges an impairment rating, denies treatment or disagrees with the wages used to calculate benefits.",
     "Workers in El Paso may be injured in construction, transportation, warehousing, manufacturing, retail, healthcare, government, hospitality, and other industries throughout El Paso County.",
     "Workplace injury options in Texas can depend in part on whether the employer carries workers' compensation insurance. Texas employers do not all participate in the workers' compensation system, so the available claims and procedures may differ when an employer is a nonsubscriber.",
     "A workplace accident may also involve a separate third-party claim when someone other than the employer or a co-worker contributed to the injury. Depending on the facts, that could include a contractor, property owner, equipment manufacturer, maintenance company, or negligent driver.",
     "An El Paso workers' compensation attorney can help review coverage, medical records, wage information, benefit disputes, deadlines, and whether a separate third-party injury claim should be evaluated.",
   ],
   faqs: [
+    {
+      question: "What is DWC Form-041?",
+      answer:
+        "DWC Form-041 is the form used by injured employees to file a work-related injury or occupational disease compensation claim with the Texas Division of Workers' Compensation. Reporting an injury only to an employer is not the same as filing the claim.",
+    },
+    {
+      question: "Is free help available for a workers' compensation dispute?",
+      answer:
+        "The Texas Office of Injured Employee Counsel offers free ombudsman assistance to unrepresented injured employees and eligible beneficiaries. An ombudsman can help explain the dispute process and assist with preparation, but does not act as your attorney.",
+    },
+    {
+      question: "What should I bring to a workers' compensation consultation?",
+      answer:
+        "Bring your incident report, medical records, work restrictions, wage statements, insurance notices, claim number, employer coverage information and a timeline of communications.",
+    },
     {
       question: "What does workers' compensation cover?",
       answer:
@@ -51,7 +69,7 @@ const workersCompensationPage: PracticeAreaPageData = {
     {
       question: "What if my workers' compensation claim is denied?",
       answer:
-        "A denial may be challenged through the applicable dispute process, and deadlines may apply. Prompt legal review can help identify the reason for denial and available options.",
+        "Review the written reason for denial and discuss the dispute with the insurance carrier and your attorney or ombudsman, if you have one. If the issue cannot be resolved, the DWC process may include a benefit review conference, a contested case hearing and an appeal. Different disputes have different procedures and deadlines.",
     },
     {
       question: "Can I choose my own doctor?",
@@ -86,7 +104,7 @@ const workersCompensationPage: PracticeAreaPageData = {
     {
       question: "How long do I have to act?",
       answer:
-        "Notice and filing deadlines may apply, so it is important to address a work injury promptly.",
+        "Texas workers' compensation rules generally require employer notification within 30 days and submission of DWC Form-041 within one year. Occupational disease rules, statutory exceptions and other claim deadlines may affect these requirements. Seek timely, case-specific guidance.",
     },
     {
       question: "When should I contact a workers' compensation lawyer?",
@@ -98,14 +116,20 @@ const workersCompensationPage: PracticeAreaPageData = {
     { label: "Construction Accident", path: "/el-paso-construction-accident-lawyers" },
     { label: "Personal Injury", path: "/el-paso-personal-injury-lawyers" },
     { label: "Employment Law", path: "/el-paso-employment-lawyers" },
-    { label: "Wrongful Death", path: "/el-paso-wrongful-death-lawyers" },
+    { label: "Wrongful Death", path: "/el-paso-wrongful-death-lawyers/" },
+    { label: "Catastrophic Injury", path: "/el-paso-catastrophic-injury-lawyers/" },
   ],
 
   resourceLinks: [
-    { label: "El Paso Legal Guides", path: "/guides" },
+    { label: "El Paso Legal Guides", path: "/guides/" },
+    { label: "Texas DWC: Injured employee FAQ", path: "https://tdi.texas.gov/wc/employee/iefaqe.html" },
+    { label: "Texas DWC: Employee claim form", path: "https://tdi.texas.gov/forms/dwc/dwc041firstrpt.pdf" },
+    { label: "Texas DWC: Resolving benefit disputes", path: "https://tdi.texas.gov/WC/employee/dispute.html" },
+    { label: "Texas OIEC: Free ombudsman assistance", path: "https://oiec.texas.gov/employee/ombudsman.html" },
+    { label: "Texas DWC: Verify employer coverage", path: "https://tdi.texas.gov/WC/employer/coverage.html" },
   ],
 
-  lastUpdated: "August 30, 2026",
+  lastUpdated: "December 31, 2026",
 };
 
 export default function WorkersCompensation() {

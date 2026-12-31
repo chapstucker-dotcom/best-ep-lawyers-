@@ -59,7 +59,7 @@ try {
         root.querySelector('h1') && root.querySelector('a[href]');
     },{},{timeout:20000});
     await page.waitForTimeout(400);
-    if (['/el-paso-construction-accident-lawyers/', '/el-paso-bicycle-accident-lawyers/', '/el-paso-workplace-discrimination-lawyers/', '/es/abogados-de-defensa-penal-el-paso/', '/es/abogados-de-derecho-familiar-el-paso/', '/es/abogados-de-derecho-laboral-el-paso/'].includes(path)) {
+    if (['/el-paso-workers-compensation-lawyers/', '/el-paso-construction-accident-lawyers/', '/el-paso-bicycle-accident-lawyers/', '/el-paso-workplace-discrimination-lawyers/', '/es/abogados-de-defensa-penal-el-paso/', '/es/abogados-de-derecho-familiar-el-paso/', '/es/abogados-de-derecho-laboral-el-paso/'].includes(path)) {
       const expected = 'https://www.elpasosbestlawyers.com' + path;
       const canonical = page.locator('link[rel="canonical"]');
       if (await canonical.count() !== 1 ||
@@ -71,6 +71,21 @@ try {
       }
     }
     const links = await page.locator('a[href]').evaluateAll(anchors=>anchors.map(a=>a.getAttribute('href')));
+    if (path === '/el-paso-workers-compensation-lawyers/') {
+      const required = [
+        '/el-paso-construction-accident-lawyers/',
+        '/el-paso-catastrophic-injury-lawyers/',
+        'https://tdi.texas.gov/wc/employee/iefaqe.html',
+        'https://tdi.texas.gov/forms/dwc/dwc041firstrpt.pdf',
+        'https://tdi.texas.gov/WC/employee/dispute.html',
+        'https://oiec.texas.gov/employee/ombudsman.html',
+      ];
+      for (const href of required) {
+        if (!links.includes(href)) {
+          throw Error('Missing workers compensation resource: ' + href);
+        }
+      }
+    }
     if (path === '/el-paso-construction-accident-lawyers/') {
       const required = [
         '/el-paso-workers-compensation-lawyers/',
