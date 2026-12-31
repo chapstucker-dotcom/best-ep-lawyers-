@@ -4,11 +4,11 @@ import type { PracticeAreaPageData } from "../data/practiceAreaPages";
 const constructionAccidentPage: PracticeAreaPageData = {
   path: "/el-paso-construction-accident-lawyers",
   shortTitle: "Construction Accident",
-  title: "Best Construction Accident Lawyers in El Paso, Texas",
+  title: "Construction Accident Lawyers in El Paso, TX",
   description:
     "Compare El Paso construction accident attorneys handling falls, equipment injuries, electrocution, unsafe worksites, contractor negligence, serious injuries, and wrongful death claims.",
   metaDescription:
-    "Compare construction accident lawyers in El Paso for falls, equipment injuries, unsafe worksites, contractor negligence, and wrongful death claims.",
+    "Injured on an El Paso construction site? Learn about workers' compensation, third-party claims, evidence and how to compare local construction accident lawyers.",
   heroText:
     "Compare El Paso construction accident attorneys for falls, equipment injuries, unsafe worksites, serious injuries, and wrongful death claims.",
 
@@ -23,6 +23,7 @@ const constructionAccidentPage: PracticeAreaPageData = {
     "Crane Accidents",
     "Serious Injuries",
     "Wrongful Death",
+    "Workers' Compensation and Third-Party Claims",
   ],
 
   overview: [
@@ -42,6 +43,8 @@ const constructionAccidentPage: PracticeAreaPageData = {
   ],
 
   localContent: [
+    "After a construction injury, seek appropriate medical care and report the injury to your employer promptly. Keep copies of incident reports, medical instructions, work restrictions, pay records and written notices. Identify witnesses and companies involved without entering an unsafe worksite or removing equipment.",
+    "Most Texas private employers are not required to carry workers' compensation insurance. Verify the employer's coverage on the date of injury. Covered employment, nonsubscriber situations and claims against other companies can involve different legal procedures.",
     "Construction accident claims in El Paso may arise from residential developments, commercial projects, highway and roadway work, warehouses, industrial sites, utility projects, and other construction activity throughout El Paso County.",
     "Projects near Interstate 10, Loop 375, U.S. Highway 54, major commercial corridors, expanding residential areas, and industrial or logistics facilities may involve multiple contractors and layers of responsibility. The location of the project and the entities controlling the work can affect what records and insurance policies should be investigated.",
     "Construction accidents can involve falls from roofs or scaffolds, falling materials, forklifts and heavy equipment, cranes, electrical hazards, trench or excavation incidents, defective tools, unsafe walking surfaces, and collisions involving work vehicles.",
@@ -51,9 +54,19 @@ const constructionAccidentPage: PracticeAreaPageData = {
 
   faqs: [
     {
+      question: "What if my construction employer does not carry workers' compensation?",
+      answer:
+        "Different procedures may apply to employees of nonsubscribing employers. Verify coverage through the Texas Department of Insurance, Division of Workers' Compensation, and discuss your employment arrangement and potential options with a qualified attorney.",
+    },
+    {
+      question: "Can an OSHA complaint substitute for a workers' compensation claim?",
+      answer:
+        "No. OSHA addresses workplace safety and complaints. A safety complaint does not file a Texas workers' compensation claim. Separate reporting, filing and legal deadlines may apply.",
+    },
+    {
       question: "Can I bring a claim if I receive workers' compensation?",
       answer:
-        "You may still have a claim against a responsible third party depending on the facts.",
+        "Texas Labor Code Chapter 417 permits qualifying third-party claims alongside workers' compensation benefits. Insurer reimbursement and credits against future benefits may affect recovery. An attorney can evaluate whether a separate claim is available.",
     },
     {
       question: "Who may be responsible for a construction accident?",
@@ -83,7 +96,7 @@ const constructionAccidentPage: PracticeAreaPageData = {
     {
       question: "How long do I have to file?",
       answer:
-        "Texas deadlines and notice requirements may apply, so prompt legal review is important.",
+        "For covered Texas workers' compensation claims, the usual rules require notice to the employer within 30 days and filing DWC Form-041 within one year. Exceptions and different deadlines for other claims may apply. Seek case-specific legal guidance promptly.",
     },
     {
       question: "Can a family bring a wrongful death claim?",
@@ -108,7 +121,9 @@ const constructionAccidentPage: PracticeAreaPageData = {
     { label: "Wrongful Death", path: "/el-paso-wrongful-death-lawyers" },
     { label: "Slip and Fall", path: "/el-paso-slip-and-fall-lawyers" },
     { label: "Product Liability", path: "/el-paso-product-liability-lawyers" },
-    { label: "Workers' Compensation", path: "/el-paso-workers-compensation-lawyers" },
+    { label: "Workers' Compensation", path: "/el-paso-workers-compensation-lawyers/" },
+    { label: "Premises Liability", path: "/el-paso-premises-liability-lawyers/" },
+    { label: "Catastrophic Injury", path: "/el-paso-catastrophic-injury-lawyers/" },
   ],
 
   resourceLinks: [
@@ -116,13 +131,14 @@ const constructionAccidentPage: PracticeAreaPageData = {
       label: "El Paso Legal Guides",
       path: "/guides",
     },
-    {
-      label: "What Evidence Matters After a Truck Accident in Texas?",
-      path: "/guides/truck-accident-evidence-texas",
-    },
+    { label: "Texas DWC: Injured employee FAQ", path: "https://tdi.texas.gov/wc/employee/iefaqe.html" },
+    { label: "Texas DWC: Verify employer coverage", path: "https://tdi.texas.gov/WC/employer/coverage.html" },
+    { label: "Texas Labor Code: Third-party liability", path: "https://statutes.capitol.texas.gov/GetStatute.aspx?Code=LA&Value=417.002" },
+    { label: "OSHA: File a workplace safety complaint", path: "https://www.osha.gov/workers/file-complaint" },
+    { label: "Catastrophic injury and future care", path: "/guides/catastrophic-injury-future-care-lost-income-el-paso/" },
   ],
 
-  lastUpdated: "August 29, 2026",
+  lastUpdated: "December 31, 2026",
 };
 
 export default function ConstructionAccident() {
