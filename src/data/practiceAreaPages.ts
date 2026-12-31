@@ -778,6 +778,7 @@ export const practiceAreaPages: PracticeAreaPageData[] = [
       { label: "Estate Planning", path: "/el-paso-estate-planning-lawyers/" },
     ],
     resourceLinks: [
+      { label: "Family law information in Spanish", path: "/es/abogados-de-derecho-familiar-el-paso/" },
       {
         label:
           "Texas Child Custody: Conservatorship, Possession, and Access Basics",
@@ -896,6 +897,7 @@ export const practiceAreaPages: PracticeAreaPageData[] = [
     { label: "Estate Planning", path: "/el-paso-estate-planning-lawyers/" },
   ],
   resourceLinks: [
+    { label: "Family law information in Spanish", path: "/es/abogados-de-derecho-familiar-el-paso/" },
     {
       label:
         "Texas Child Custody: Conservatorship, Possession, and Access Basics",
@@ -1872,6 +1874,7 @@ export const practiceAreaPages: PracticeAreaPageData[] = [
       { label: "Spousal Support", path: "/el-paso-spousal-support-lawyers/" },
     ],
     resourceLinks: [
+      { label: "Family law information in Spanish", path: "/es/abogados-de-derecho-familiar-el-paso/" },
       { label: "Browse All Texas Law Guides", path: "/guides/" },
     ],
     lastUpdated: "August 30, 2026",

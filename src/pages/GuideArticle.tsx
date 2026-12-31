@@ -167,6 +167,19 @@ export default function GuideArticle() {
             </p>
           )}
 
+          {[
+            "prepare-first-family-law-consultation-el-paso",
+            "texas-child-custody-conservatorship-basics",
+            "how-to-file-for-divorce-texas-el-paso",
+            "how-to-modify-child-custody-child-support-texas-el-paso"
+          ].includes(article.slug) && (
+            <p className="mt-4">
+              <Link to="/es/abogados-de-derecho-familiar-el-paso/" lang="es" className="font-semibold underline">
+                Información en español: derecho familiar y opciones legales en El Paso
+              </Link>
+            </p>
+          )}
+
           {["how-to-choose-a-criminal-defense-lawyer-el-paso", "what-to-do-after-arrest-el-paso"].includes(article.slug) && (
             <p className="mt-4">
               <Link to="/es/abogados-de-defensa-penal-el-paso/" lang="es" className="font-semibold underline">

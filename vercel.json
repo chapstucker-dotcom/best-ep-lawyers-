@@ -470,6 +470,11 @@
       "permanent": true
     },
     {
+      "source": "/es/abogados-de-derecho-familiar-el-paso",
+      "destination": "/es/abogados-de-derecho-familiar-el-paso/",
+      "permanent": true
+    },
+    {
       "source": "/es/abogados-de-defensa-penal-el-paso",
       "destination": "/es/abogados-de-defensa-penal-el-paso/",
       "permanent": true
@@ -759,6 +764,10 @@
       "destination": "/es/abogados-de-inmigracion-el-paso/index.html"
     },
     {
+      "source": "/es/abogados-de-derecho-familiar-el-paso/",
+      "destination": "/es/abogados-de-derecho-familiar-el-paso/index.html"
+    },
+    {
       "source": "/es/abogados-de-defensa-penal-el-paso/",
       "destination": "/es/abogados-de-defensa-penal-el-paso/index.html"
     },
@@ -769,6 +778,10 @@
     {
       "source": "/es/abogados-de-inmigracion-el-paso",
       "destination": "/es/abogados-de-inmigracion-el-paso/index.html"
+    },
+    {
+      "source": "/es/abogados-de-derecho-familiar-el-paso",
+      "destination": "/es/abogados-de-derecho-familiar-el-paso/index.html"
     },
     {
       "source": "/es/abogados-de-defensa-penal-el-paso",

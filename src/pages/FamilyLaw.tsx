@@ -53,6 +53,7 @@ const familyLawPage: PracticeAreaPageData = {
     { label: "Civil Litigation", path: "/el-paso-civil-litigation-lawyers" },
   ],
   resourceLinks: [
+    { label: "Family law information in Spanish", path: "/es/abogados-de-derecho-familiar-el-paso/" },
     { label: "Prepare for Your First Family Law Consultation", path: "/guides/prepare-first-family-law-consultation-el-paso/" },
     { label: "Texas Child Custody: Conservatorship, Possession, and Access Basics", path: "/guides/texas-child-custody-conservatorship-basics" },
     { label: "Browse All Texas Law Guides", path: "/guides" },

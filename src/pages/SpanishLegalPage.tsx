@@ -2,7 +2,7 @@ import PracticeAreaFirmDirectory from "../components/PracticeAreaFirmDirectory";
 import LeadCaptureForm from "../components/LeadCaptureForm";
 import type { PracticeAreaPageData } from "../data/practiceAreaPages";
 
-type Topic = "immigration" | "car" | "criminal";
+type Topic = "immigration" | "car" | "criminal" | "family";
 const config = {
   immigration: {
     path: "/el-paso-immigration-lawyers", shortTitle: "Immigration", practiceArea: "Immigration",
@@ -16,6 +16,32 @@ const config = {
       ["¿Cómo elegir un abogado de inmigración?", "Compare experiencia con el trámite específico, comunicación, honorarios y disponibilidad de atención en español. Pregunte quién llevará su caso y qué servicios incluye la consulta."],
       ["¿Puede un abogado ayudar con una residencia permanente?", "Un abogado puede revisar las vías de elegibilidad, preparar solicitudes y explicar posibles obstáculos. La aprobación depende de las circunstancias y de las autoridades correspondientes."],
       ["¿Qué hago si recibí una notificación de audiencia?", "Revise la fecha y el lugar de la audiencia y busque orientación legal cuanto antes. Los plazos y las consecuencias dependen del documento y de su situación."],
+    ],
+  },
+  family: {
+    path: "/el-paso-family-lawyers",
+    shortTitle: "Family Law",
+    practiceArea: "Family Law",
+    english: "/el-paso-family-lawyers/",
+    heading: "Abogados de derecho familiar en El Paso, Texas",
+    intro: "Conozca sus opciones legales y compare abogados de derecho familiar en El Paso para asuntos de divorcio, custodia de hijos, manutención, adopción y modificaciones de órdenes judiciales.",
+    context: "Las familias de El Paso pueden enfrentar situaciones complejas relacionadas con la separación, los hijos, las finanzas y los cambios de residencia. Las familias con vínculos a Fort Bliss, Ciudad Juárez y otras jurisdicciones pueden tener preguntas adicionales que requieren una evaluación individual.",
+    services: [
+      "Divorcio y división de bienes",
+      "Custodia de hijos y tiempo de convivencia",
+      "Manutención de hijos",
+      "Modificación y cumplimiento de órdenes judiciales",
+      "Paternidad y adopción",
+      "Órdenes de protección",
+      "Derecho familiar para familias militares"
+    ],
+    questions: [
+      ["¿Cuánto cuesta contratar un abogado de familia?", "Los honorarios dependen del asunto y de los servicios contratados. Pregunte por la consulta, los honorarios, los gastos judiciales y las condiciones del acuerdo de representación."],
+      ["¿Cómo se determina la custodia de los hijos en Texas?", "El interés superior del menor es la consideración principal en las decisiones de custodia y convivencia. Cada situación requiere una evaluación de sus circunstancias."],
+      ["¿Se puede modificar una orden de manutención o custodia?", "Existen procedimientos para solicitar modificaciones cuando se cumplen los requisitos legales. Un abogado puede revisar la orden vigente y los cambios relevantes."],
+      ["¿Qué documentos debo preparar para una consulta?", "Reúna las órdenes judiciales, los avisos del tribunal, los registros financieros pertinentes, las fechas importantes y una lista de preguntas."],
+      ["¿Qué pasa si mi familia tiene vínculos con México?", "La residencia, los viajes internacionales y las órdenes de otras jurisdicciones pueden generar preguntas adicionales. Consulte a un abogado con experiencia pertinente."],
+      ["¿Puedo recibir atención legal en español?", "Confirme directamente con el despacho si ofrece servicios en español o interpretación y cómo le explicarán los documentos legales."]
     ],
   },
   criminal: {
@@ -61,6 +87,51 @@ const config = {
     ],
   },
 } as const;
+
+const familyEducation = [
+  {
+    heading: "Divorcio y separación en El Paso",
+    text: "Un divorcio puede involucrar bienes, deudas, responsabilidades familiares y decisiones sobre los hijos. Organice los documentos relacionados con el matrimonio, las finanzas y las obligaciones existentes. Un abogado puede explicar los requisitos y las opciones que correspondan a su situación."
+  },
+  {
+    heading: "Custodia de hijos y convivencia familiar",
+    text: "En Texas, los asuntos de custodia pueden incluir los derechos y deberes de los padres, los horarios de convivencia y las decisiones relacionadas con los hijos. El interés superior del menor es fundamental. Revise cuidadosamente los términos de cualquier orden existente."
+  },
+  {
+    heading: "Manutención de hijos en Texas",
+    text: "Las obligaciones de manutención pueden depender de los ingresos, las circunstancias familiares y las órdenes judiciales. La Procuraduría General de Texas ofrece información y servicios relacionados con la manutención infantil."
+  },
+  {
+    heading: "Modificación y cumplimiento de órdenes judiciales",
+    text: "Los cambios de empleo, residencia o necesidades familiares pueden generar preguntas sobre una orden vigente. Conserve copias de las órdenes y registros pertinentes. Consulte a un abogado antes de tomar decisiones que puedan afectar sus obligaciones legales."
+  },
+  {
+    heading: "Familias militares y asuntos transfronterizos",
+    text: "Las familias vinculadas a Fort Bliss, Nuevo México y Ciudad Juárez pueden enfrentar preguntas sobre residencia, viajes, despliegues y jurisdicción. Un abogado puede evaluar la interacción de las normas y órdenes aplicables."
+  },
+  {
+    heading: "Seguridad familiar y preparación para una consulta",
+    text: "Si existe peligro inmediato, llame al 911. Para asuntos de violencia familiar, consulte recursos especializados y opciones de protección. Prepare sus preguntas y documentos para una consulta privada, sin compartir información confidencial ni datos de menores en formularios públicos."
+  }
+] as const;
+
+const familyOfficialResources = [
+  ["Procuraduría General de Texas: manutención de hijos en español", "https://www.texasattorneygeneral.gov/es/manutencion-ninos"],
+  ["Condado de El Paso: oficina de relaciones familiares (en inglés)", "https://www.epcounty.com/212/Domestic-Relations"],
+  ["TexasLawHelp: información sobre divorcio en español", "https://es.texaslawhelp.org/article/divorce-in-texas"],
+  ["Código de Familia de Texas: capítulo 153 (en inglés)", "https://statutes.capitol.texas.gov/?artSec=153.252&chapter=FA.153&code=FA&tab=1"]
+] as const;
+
+const familyRelatedGuides = [
+  ["Preparación para una consulta de derecho familiar", "/guides/prepare-first-family-law-consultation-el-paso/"],
+  ["Información sobre custodia de hijos en Texas", "/guides/texas-child-custody-conservatorship-basics/"],
+  ["Información sobre divorcio en Texas", "/guides/how-to-file-for-divorce-texas-el-paso/"],
+  ["Modificación de custodia y manutención", "/guides/how-to-modify-child-custody-child-support-texas-el-paso/"],
+  ["Abogados de divorcio", "/el-paso-divorce-lawyers/"],
+  ["Abogados de custodia de hijos", "/el-paso-child-custody-lawyers/"],
+  ["Abogados de manutención infantil", "/el-paso-child-support-lawyers/"],
+  ["Órdenes de protección", "/el-paso-protective-order-lawyers/"]
+] as const;
 
 const criminalEducation = [
   {
@@ -329,6 +400,44 @@ export default function SpanishLegalPage({ topic }: { topic: Topic }) {
               <p className="mt-3 text-slate-300">Los siguientes recursos están disponibles en inglés.</p>
               <ul className="mt-5 grid gap-3 sm:grid-cols-2">
                 {immigrationRelatedGuides.map(([label,path]) => (
+                  <li key={path}>
+                    <a href={path} className="block rounded-xl border border-slate-700 p-4 font-semibold text-amber-300 hover:border-amber-400">
+                      {label} (en inglés)
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          </>
+        )}
+        {topic === "family" && (
+          <>
+            <section id="derecho-familiar-educacion-es" className="my-11 space-y-7">
+              <h2 className="text-3xl font-bold">
+                Información de derecho familiar para la comunidad de El Paso
+              </h2>
+              {familyEducation.map(item => (
+                <div key={item.heading} className="rounded-2xl border border-slate-700 bg-slate-900 p-5 sm:p-7">
+                  <h3 className="mb-4 text-xl font-bold text-amber-300">{item.heading}</h3>
+                  <p className="leading-7 text-slate-200">{item.text}</p>
+                </div>
+              ))}
+            </section>
+            <section id="derecho-familiar-recursos-es" className="my-11">
+              <h2 className="text-3xl font-bold">Recursos oficiales y de orientación sobre derecho familiar</h2>
+              <ul className="mt-5 space-y-3">
+                {familyOfficialResources.map(([label,path]) => (
+                  <li key={path}>
+                    <a href={path} target="_blank" rel="noopener noreferrer" className="font-semibold text-amber-300 underline">
+                      {label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              <h3 className="mt-8 text-xl font-bold">Información legal adicional de EPBL</h3>
+              <p className="mt-3 text-slate-300">Los siguientes recursos están disponibles en inglés.</p>
+              <ul className="mt-5 grid gap-3 sm:grid-cols-2">
+                {familyRelatedGuides.map(([label,path]) => (
                   <li key={path}>
                     <a href={path} className="block rounded-xl border border-slate-700 p-4 font-semibold text-amber-300 hover:border-amber-400">
                       {label} (en inglés)

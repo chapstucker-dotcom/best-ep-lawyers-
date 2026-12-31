@@ -875,6 +875,13 @@
     "component": "SpanishLegalPage"
   },
   {
+    "path": "/es/abogados-de-derecho-familiar-el-paso",
+    "existing_html": false,
+    "source_type": "spanish",
+    "source_file": "pages/SpanishLegalPage.tsx",
+    "component": "SpanishLegalPage"
+  },
+  {
     "path": "/es/abogados-de-defensa-penal-el-paso",
     "existing_html": false,
     "source_type": "spanish",
