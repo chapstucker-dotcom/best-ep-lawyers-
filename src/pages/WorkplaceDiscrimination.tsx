@@ -57,7 +57,7 @@ export default function WorkplaceDiscrimination() {
       "Best Workplace Discrimination Lawyers in El Paso, TX | Compare Attorneys",
     description:
       "Compare workplace discrimination lawyers in El Paso, TX for age, sex, pregnancy, race, national origin, disability discrimination, retaliation, and other employment claims.",
-    path: "/el-paso-workplace-discrimination-lawyers",
+    path: "/el-paso-workplace-discrimination-lawyers/",
   });
 
   const box = {
@@ -161,6 +161,51 @@ export default function WorkplaceDiscrimination() {
           </p>
         </section>
 
+        <section id="workplace-discrimination-resources" style={{ marginTop: "52px", ...box, padding: "30px" }}>
+          <h2 style={{ fontSize: "30px", marginTop: 0 }}>
+            Where to Get Help With Workplace Discrimination in El Paso
+          </h2>
+          <p style={{ color: "#cbd5e1", lineHeight: 1.75 }}>
+            If you are concerned about discrimination at work, start by reviewing
+            the official complaint procedures and organizing relevant records:
+            dates, employer communications, written complaints, and employment
+            decisions. Keep only records you are permitted to access.
+          </p>
+          <ul style={{ color: "#cbd5e1", lineHeight: 1.75, listStyleType: "disc", paddingLeft: "24px" }}>
+            <li>
+              <a href="https://www.twc.texas.gov/programs/civil-rights/employment-discrimination" target="_blank" rel="noopener noreferrer" className="font-semibold text-amber-400 underline">
+                Texas Workforce Commission: employment discrimination resources
+              </a>
+            </li>
+            <li>
+              <a href="https://www.eeoc.gov/filing-charge-discrimination" target="_blank" rel="noopener noreferrer" className="font-semibold text-amber-400 underline">
+                EEOC: filing a discrimination charge
+              </a>
+            </li>
+            <li>
+              <a href="https://www.eeoc.gov/field-office/elpaso/location" target="_blank" rel="noopener noreferrer" className="font-semibold text-amber-400 underline">
+                EEOC El Paso Area Office
+              </a>
+            </li>
+            <li>
+              <a href="/el-paso-employment-lawyers/" className="font-semibold text-amber-400 underline">
+                Compare participating El Paso employment law firms
+              </a>
+            </li>
+            <li>
+              <a href="/community-legal-resources/" className="font-semibold text-amber-400 underline">
+                Explore El Paso community legal resources
+              </a>
+            </li>
+          </ul>
+          <p style={{ color: "#cbd5e1", lineHeight: 1.75 }}>
+            Filing procedures and deadlines vary by situation. The EPBL inquiry
+            form is not an EEOC or TWC complaint, and submitting it does not
+            satisfy an agency filing deadline. Contact the appropriate agency
+            or a qualified attorney promptly for guidance on your circumstances.
+          </p>
+        </section>
+
         <section style={{ marginTop: "52px" }}>
           <h2 style={{ fontSize: "32px" }}>Related Employment Law Topics</h2>
 
@@ -173,6 +218,8 @@ export default function WorkplaceDiscrimination() {
           >
             {[
               ["Employment Law", "/el-paso-employment-lawyers"],
+              ["Age Discrimination", "/el-paso-age-discrimination-lawyers/"],
+              ["Sex Discrimination", "/el-paso-sex-discrimination-lawyers/"],
               ["Wrongful Termination", "/el-paso-wrongful-termination-lawyers"],
               ["Workplace Retaliation", "/el-paso-retaliation-lawyers"],
               ["Sexual Harassment", "/el-paso-sexual-harassment-lawyers"],
