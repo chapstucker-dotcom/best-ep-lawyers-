@@ -615,6 +615,15 @@ export default function CriminalDefense() {
             Explore our legal guides and prepare questions
             for your criminal defense consultation.
           </p>
+          <p className="mt-4 max-w-3xl leading-7 text-slate-300">
+            If you cannot afford legal representation, review the{" "}
+            <a href="https://www.epcounty.com/877/I-Need-a-Lawyer"
+              target="_blank" rel="noopener noreferrer"
+              className="font-semibold text-amber-400 underline">
+              El Paso County court-appointed attorney information
+            </a>.
+            Eligibility and appointments are determined through the court process.
+          </p>
 
           <div className="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
             <a

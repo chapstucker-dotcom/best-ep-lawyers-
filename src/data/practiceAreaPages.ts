@@ -1445,11 +1445,11 @@ export const practiceAreaPages: PracticeAreaPageData[] = [
   {
     path: "/el-paso-drug-crimes-lawyers",
     shortTitle: "Drug Crimes",
-    title: "Best Drug Crime Lawyers in El Paso, TX | Compare Defense Attorneys",
+    title: "Drug Crime Defense Lawyers in El Paso, TX",
     description:
       "Compare El Paso drug crime lawyers defending possession, delivery, manufacture, controlled-substance, prescription-drug, and related state or federal criminal charges.",
     metaDescription:
-      "Compare drug crime lawyers in El Paso, TX for possession, delivery, manufacture, controlled substances, prescription-drug cases, searches, and criminal defense.",
+      "Facing drug charges in El Paso? Explore possession allegations, prescription-drug cases, Texas and federal law, and options for criminal defense.",
     heroText:
       "Compare El Paso drug crime defense attorneys handling possession, delivery, manufacture, controlled-substance allegations, prescription-drug cases, searches, and state or federal charges.",
     topics: [
@@ -1482,12 +1482,36 @@ export const practiceAreaPages: PracticeAreaPageData[] = [
       "You have prior convictions or other circumstances that could affect the seriousness of the case.",
     ],
     localContent: [
+      "Texas Health and Safety Code Chapter 481 governs many controlled-substance offenses. The applicable statute, alleged substance, conduct and other facts can affect the charge and potential consequences.",
+      "Drug possession charges and intoxication offenses are distinct legal matters. Texas Penal Code Chapter 49 addresses offenses including driving while intoxicated and public intoxication. Identifying the specific charge helps determine which type of criminal defense experience may be relevant.",
+      "Before a consultation, gather charging documents, release conditions, court notices, property receipts and any relevant prescription records. Preserve potentially relevant documents and communications without modifying or deleting them.",
+      "For El Paso County criminal cases, the District Clerk provides access to information about filed cases. Individuals who cannot afford legal representation can also review county information about applying for a court-appointed attorney.",
       "El Paso's location on the U.S.-Mexico border means some drug investigations may involve local police, the El Paso County Sheriff's Office, Texas agencies, or federal law-enforcement agencies depending on the allegations and circumstances.",
       "Drug cases arising from traffic stops can involve questions about why a vehicle was stopped, how long the detention lasted, whether consent was requested, whether officers had legal grounds for a search, and where the alleged controlled substance was found.",
       "Cases involving border crossings, interstate travel, larger alleged quantities, or coordinated investigations may receive federal attention. Determining whether a case is being investigated or prosecuted by state or federal authorities can materially affect defense strategy.",
       "An El Paso drug crime attorney can review the charging documents, agency reports, body-camera or other recordings when available, warrants, laboratory evidence, alleged statements, possession evidence, and court deadlines before advising a client about possible defenses and resolution options.",
     ],
     faqs: [
+      {
+        question: "How are drug possession and DWI charges different in Texas?",
+        answer:
+          "Controlled-substance possession allegations may fall under Chapter 481 of the Texas Health and Safety Code. DWI offenses fall under Chapter 49 of the Penal Code and involve different elements. A person can face more than one allegation depending on the circumstances.",
+      },
+      {
+        question: "Can prescription medication be relevant to a drug charge?",
+        answer:
+          "Yes. A valid prescription or authorization can be relevant under applicable controlled-substance laws. The substance, records, charged offense and circumstances should be reviewed by defense counsel.",
+      },
+      {
+        question: "What if I cannot afford a drug crime defense lawyer in El Paso?",
+        answer:
+          "El Paso County provides information about applying for court-appointed representation. Eligibility is determined through the applicable court process. Qualifying individuals may be assigned a public defender or another appointed attorney.",
+      },
+      {
+        question: "What documents should I bring to a drug defense consultation?",
+        answer:
+          "Bring available court notices, charging documents, bond conditions, property receipts, prescription records where relevant and a list of upcoming court obligations.",
+      },
       {
         question: "What does the prosecution have to prove in a drug possession case?",
         answer:
@@ -1547,9 +1571,15 @@ export const practiceAreaPages: PracticeAreaPageData[] = [
       { label: "Probation Violation", path: "/el-paso-probation-violation-lawyers/" },
     ],
     resourceLinks: [
+      { label: "What to do after an arrest in El Paso", path: "/guides/what-to-do-after-arrest-el-paso/" },
+      { label: "Choosing a criminal defense lawyer", path: "/guides/how-to-choose-a-criminal-defense-lawyer-el-paso/" },
+      { label: "Texas Health and Safety Code: Controlled substances", path: "https://statutes.capitol.texas.gov/?artSec=481.001&chapter=HS.481&code=HS&tab=1" },
+      { label: "Texas Penal Code: Intoxication offenses", path: "https://statutes.capitol.texas.gov/?artSec=49.04&chapter=PE.49&code=PE&tab=1" },
+      { label: "El Paso County: Criminal case information", path: "https://www.epcounty.com/1271/Criminal-Cases" },
+      { label: "El Paso County: Applying for an appointed attorney", path: "https://www.epcounty.com/877/I-Need-a-Lawyer" },
       { label: "Browse All Texas Law Guides", path: "/guides/" },
     ],
-    lastUpdated: "August 30, 2026",
+    lastUpdated: "December 31, 2026",
   },
 
   {

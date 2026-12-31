@@ -23,6 +23,8 @@ const samples = [
   '/el-paso-construction-accident-lawyers/',
   '/el-paso-drunk-driving-accident-lawyers/',
   '/el-paso-car-accident-lawyers/',
+  '/el-paso-drug-crimes-lawyers/',
+  '/el-paso-criminal-defense-lawyers/',
 ];
 const root = resolve('dist');
 const types = {'.html':'text/html', '.js':'application/javascript', '.css':'text/css',
@@ -61,7 +63,7 @@ try {
         root.querySelector('h1') && root.querySelector('a[href]');
     },{},{timeout:20000});
     await page.waitForTimeout(400);
-    if (['/el-paso-drunk-driving-accident-lawyers/', '/el-paso-workers-compensation-lawyers/', '/el-paso-construction-accident-lawyers/', '/el-paso-bicycle-accident-lawyers/', '/el-paso-workplace-discrimination-lawyers/', '/es/abogados-de-defensa-penal-el-paso/', '/es/abogados-de-derecho-familiar-el-paso/', '/es/abogados-de-derecho-laboral-el-paso/'].includes(path)) {
+    if (['/el-paso-drug-crimes-lawyers/', '/el-paso-drunk-driving-accident-lawyers/', '/el-paso-workers-compensation-lawyers/', '/el-paso-construction-accident-lawyers/', '/el-paso-bicycle-accident-lawyers/', '/el-paso-workplace-discrimination-lawyers/', '/es/abogados-de-defensa-penal-el-paso/', '/es/abogados-de-derecho-familiar-el-paso/', '/es/abogados-de-derecho-laboral-el-paso/'].includes(path)) {
       const expected = 'https://www.elpasosbestlawyers.com' + path;
       const canonical = page.locator('link[rel="canonical"]');
       if (await canonical.count() !== 1 ||
@@ -73,6 +75,28 @@ try {
       }
     }
     const links = await page.locator('a[href]').evaluateAll(anchors=>anchors.map(a=>a.getAttribute('href')));
+    if (path === '/el-paso-criminal-defense-lawyers/') {
+      if (!links.includes('/el-paso-drug-crimes-lawyers/') ||
+          !links.includes('https://www.epcounty.com/877/I-Need-a-Lawyer')) {
+        throw Error('Missing criminal defense resource links');
+      }
+    }
+    if (path === '/el-paso-drug-crimes-lawyers/') {
+      const required = [
+        '/el-paso-criminal-defense-lawyers/',
+        '/el-paso-federal-criminal-defense-lawyers/',
+        '/el-paso-dwi-lawyers/',
+        '/guides/what-to-do-after-arrest-el-paso/',
+        '/guides/how-to-choose-a-criminal-defense-lawyer-el-paso/',
+        'https://www.epcounty.com/1271/Criminal-Cases',
+        'https://www.epcounty.com/877/I-Need-a-Lawyer',
+      ];
+      for (const href of required) {
+        if (!links.includes(href)) {
+          throw Error('Missing drug crimes resource: ' + href);
+        }
+      }
+    }
     if (path === '/el-paso-car-accident-lawyers/') {
       if (!links.includes('/el-paso-drunk-driving-accident-lawyers/')) {
         throw Error('Missing drunk driving accident backlink');
