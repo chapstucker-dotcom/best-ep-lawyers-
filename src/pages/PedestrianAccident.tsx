@@ -104,6 +104,7 @@ const pedestrianAccidentPage: PracticeAreaPageData = {
     { label: "Personal Injury", path: "/el-paso-personal-injury-lawyers" },
     { label: "Car Accident", path: "/el-paso-car-accident-lawyers" },
     { label: "Truck Accident", path: "/el-paso-truck-accident-lawyers" },
+    { label: "Bicycle Accident", path: "/el-paso-bicycle-accident-lawyers/" },
     { label: "Brain Injury", path: "/el-paso-brain-injury-lawyers" },
     { label: "Wrongful Death", path: "/el-paso-wrongful-death-lawyers" },
   ],

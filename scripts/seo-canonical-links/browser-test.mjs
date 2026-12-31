@@ -14,7 +14,7 @@ const samples = [
   '/el-paso-visa-lawyers/', '/el-paso-citizenship-lawyers/',
   '/el-paso-workers-compensation-lawyers/', '/el-paso-slip-and-fall-lawyers/',
   '/el-paso-wrongful-termination-lawyers/', '/el-paso-protective-order-lawyers/',
-  '/el-paso-personal-injury-lawyers/',
+  '/el-paso-personal-injury-lawyers/', '/el-paso-bicycle-accident-lawyers/',
 ];
 const root = resolve('dist');
 const types = {'.html':'text/html', '.js':'application/javascript', '.css':'text/css',
@@ -53,6 +53,17 @@ try {
         root.querySelector('h1') && root.querySelector('a[href]');
     },{},{timeout:20000});
     await page.waitForTimeout(400);
+    if (path === '/el-paso-bicycle-accident-lawyers/') {
+      const expected = 'https://www.elpasosbestlawyers.com/el-paso-bicycle-accident-lawyers/';
+      const canonical = page.locator('link[rel="canonical"]');
+      if (await canonical.count() !== 1 ||
+          await canonical.getAttribute('href') !== expected) {
+        throw Error('Bicycle page has an incorrect browser canonical');
+      }
+      if (await page.locator('meta[property="og:url"]').getAttribute('content') !== expected) {
+        throw Error('Bicycle page has an incorrect browser og:url');
+      }
+    }
     const links = await page.locator('a[href]').evaluateAll(anchors=>anchors.map(a=>a.getAttribute('href')));
     const bad = links.filter(value=>normalizeLink(value,paths)!==value);
     if (bad.length) throw Error(path+': noncanonical rendered links '+JSON.stringify([...new Set(bad)]));

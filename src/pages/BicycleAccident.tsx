@@ -88,7 +88,7 @@ export default function BicycleAccident() {
     const description =
       "Compare El Paso bicycle accident lawyers and attorneys handling cyclist injuries, vehicle collisions, hit-and-runs, serious injuries, and wrongful death claims.";
     const canonical =
-      "https://www.elpasosbestlawyers.com/el-paso-bicycle-accident-lawyers";
+      "https://www.elpasosbestlawyers.com/el-paso-bicycle-accident-lawyers/";
 
     const previousTitle = document.title;
     document.title = title;
@@ -179,7 +179,7 @@ export default function BicycleAccident() {
               position: 2,
               name: "Personal Injury",
               item:
-                "https://www.elpasosbestlawyers.com/el-paso-personal-injury-lawyers",
+                "https://www.elpasosbestlawyers.com/el-paso-personal-injury-lawyers/",
             },
             {
               "@type": "ListItem",
@@ -308,6 +308,40 @@ export default function BicycleAccident() {
               and questions about responsibility.
             </p>
           </div>
+        </section>
+
+        <section id="bicycle-accident-resources" className="mt-14">
+          <h2 className="text-3xl font-medium">
+            Helpful Resources After a Bicycle Accident
+          </h2>
+          <p className="mt-4 max-w-5xl leading-7 text-slate-300">
+            Use these free guides to understand crash reports,
+            insurance questions, and local traffic crash data
+            before speaking with an attorney.
+          </p>
+          <ul className="mt-5 list-disc space-y-3 pl-6 text-slate-200">
+            <li>
+              <Link to="/guides/how-to-get-texas-crash-report-el-paso/" className="font-semibold text-amber-400 hover:underline">
+                How to get a Texas crash report in El Paso
+              </Link>
+            </li>
+            <li>
+              <Link to="/guides/uninsured-driver-accident-texas/" className="font-semibold text-amber-400 hover:underline">
+                Understanding uninsured-driver accident claims in Texas
+              </Link>
+            </li>
+            <li>
+              <Link to="/guides/el-paso-traffic-crash-statistics/" className="font-semibold text-amber-400 hover:underline">
+                El Paso traffic crash statistics: 2023-2025
+              </Link>
+              {" "}(all reported motor vehicle crashes, not bicycle-specific totals)
+            </li>
+            <li>
+              <Link to="/el-paso-pedestrian-accident-lawyers/" className="font-semibold text-amber-400 hover:underline">
+                Related information about pedestrian accidents
+              </Link>
+            </li>
+          </ul>
         </section>
 
         <section className="mt-14">
