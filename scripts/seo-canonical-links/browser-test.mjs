@@ -19,6 +19,7 @@ const samples = [
   '/es/abogados-de-derecho-familiar-el-paso/',
   '/es/abogados-de-defensa-penal-el-paso/',
   '/el-paso-workplace-discrimination-lawyers/',
+  '/el-paso-guardianship-lawyers/',
 ];
 const root = resolve('dist');
 const types = {'.html':'text/html', '.js':'application/javascript', '.css':'text/css',
@@ -69,6 +70,12 @@ try {
       }
     }
     const links = await page.locator('a[href]').evaluateAll(anchors=>anchors.map(a=>a.getAttribute('href')));
+    if (path === '/el-paso-guardianship-lawyers/') {
+      if (!links.includes('/el-paso-family-lawyers/') ||
+          links.some(value => value?.includes('/el-paso-family-law-lawyers'))) {
+        throw Error('Guardianship Family Law link regression');
+      }
+    }
     const bad = links.filter(value=>normalizeLink(value,paths)!==value);
     if (bad.length) throw Error(path+': noncanonical rendered links '+JSON.stringify([...new Set(bad)]));
     if (errors.some(e=>/hydration|hydrating|server[- ]rendered html|text content does not match|react error #(?:418|423|425)/i.test(e))) {

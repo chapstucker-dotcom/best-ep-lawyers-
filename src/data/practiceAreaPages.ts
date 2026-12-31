@@ -4220,7 +4220,7 @@ export const practiceAreaPages: PracticeAreaPageData[] = [
       { label: "Elder Law", path: "/el-paso-elder-law-lawyers/" },
       { label: "Probate", path: "/el-paso-probate-lawyers/" },
       { label: "Estate Planning", path: "/el-paso-estate-planning-lawyers/" },
-      { label: "Family Law", path: "/el-paso-family-law-lawyers" },
+      { label: "Family Law", path: "/el-paso-family-lawyers/" },
     ],
     resourceLinks: [
       { label: "Browse All Texas Law Guides", path: "/guides/" },

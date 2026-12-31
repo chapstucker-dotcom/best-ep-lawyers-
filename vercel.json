@@ -635,6 +635,16 @@
       "permanent": true
     },
     {
+      "source": "/el-paso-family-law-lawyers",
+      "destination": "/el-paso-family-lawyers/",
+      "permanent": true
+    },
+    {
+      "source": "/el-paso-family-law-lawyers/",
+      "destination": "/el-paso-family-lawyers/",
+      "permanent": true
+    },
+    {
       "source": "/el-paso-family-lawyers",
       "destination": "/el-paso-family-lawyers/",
       "permanent": true
