@@ -5,8 +5,9 @@ import { ArrowLeft, ArrowRight, BookOpen, ExternalLink, HandHeart, Landmark, Sea
 import Footer from "@/components/Footer";
 import { useSeo } from "../hooks/use-seo";
 import { supabase } from "../lib/supabase";
+import { elPasoDate, selectCommunityAnnouncements, type AnnouncementFilter } from "../data/communityAnnouncements";
 
-type Category = "Legal Aid" | "Immigration" | "Courts & Research" | "Dispute Resolution" | "Community Support";
+type Category = "Legal Aid" | "Immigration" | "Courts & Research" | "Dispute Resolution" | "Community Support" | "Housing" | "Work & Consumer Rights" | "Veterans & Military";
 type Resource = { name: string; category: Category; summary: string; url: string; note?: string };
 
 // Public resources, not formal partners. Confirm eligibility, hours, contact details and services with each organization.
@@ -16,13 +17,21 @@ const resources: Resource[] = [
   { name: "State Bar of Texas", category: "Legal Aid", summary: "Public information about finding legal assistance and understanding the attorney-client relationship.", url: "https://www.texasbar.com/" },
   { name: "Las Americas Immigrant Advocacy Center", category: "Immigration", summary: "El Paso-based nonprofit providing immigration-related legal assistance and advocacy.", url: "https://las-americas.org/" },
   { name: "Diocesan Migrant & Refugee Services", category: "Immigration", summary: "Nonprofit immigration legal services and support for migrants and refugees.", url: "https://www.dmrs-ep.org/" },
-  { name: "El Paso County — I Need a Lawyer", category: "Courts & Research", summary: "County information about legal representation and court-appointed counsel where applicable.", url: "https://www.epcounty.com/", note: "Use the county website to locate its current lawyer-assistance information." },
-  { name: "El Paso County Law Library", category: "Courts & Research", summary: "Public legal research resources and information about the county law library.", url: "https://www.epcounty.com/", note: "Find the Law Library section on the county website." },
+  { name: "El Paso County — I Need a Lawyer", category: "Courts & Research", summary: "County information about legal representation and court-appointed counsel where applicable.", url: "https://www.epcounty.com/877/I-Need-a-Lawyer", note: "The county explains court-appointed representation and eligibility." },
+  { name: "El Paso County Law Library", category: "Courts & Research", summary: "Public legal research resources and information about the county law library.", url: "https://epcounty.com/227/Law-Library", note: "Public research resources, not individual legal advice." },
   { name: "El Paso County Dispute Resolution Center", category: "Dispute Resolution", summary: "Information about mediation and dispute resolution services in El Paso County.", url: "https://www.epcounty.com/", note: "Confirm current programs and eligibility through official county resources." },
   { name: "El Paso Helps", category: "Community Support", summary: "Community assistance resources, including information about available legal and support services.", url: "https://www.elpasohelps.org/" },
+  { name: "TexasLawHelp.org - Eviction", category: "Housing", summary: "Information for renters facing eviction, including court procedures and sources of legal help.", url: "https://texaslawhelp.org/article/eviction", note: "Seek timely advice if you have received a notice or court papers." },
+  { name: "City of El Paso - Fair Housing", category: "Housing", summary: "Housing discrimination education and directions for contacting the appropriate complaint agency.", url: "https://www.elpasotexas.gov/community-and-human-development/neighborhood-development/fair-housing" },
+  { name: "Texas Workforce Commission - Wage Claims", category: "Work & Consumer Rights", summary: "State information on unpaid wages, commissions, and the Texas wage-claim process.", url: "https://efte.twc.texas.gov/wage_claims_in_texas.html", note: "Filing requirements and deadlines apply." },
+  { name: "Consumer Financial Protection Bureau", category: "Work & Consumer Rights", summary: "Federal information and complaint portal for financial products, debt collection, credit reports and related concerns.", url: "https://www.consumerfinance.gov/complaint/" },
+  { name: "El Paso County Veterans Assistance", category: "Veterans & Military", summary: "County assistance for veterans, eligible family members and surviving spouses with benefit-related questions and claims.", url: "https://www.epcounty.com/243/Veterans-Assistance" },
+  { name: "Texas Lawyers for Texas Veterans", category: "Veterans & Military", summary: "State Bar resources for finding civil legal clinics serving veterans and their families.", url: "https://www.texasbar.com/Content/NavigationMenu/AboutUs/StateBarPresident/TexasLawyersforTexasVeterans/Find_a_Legal_Clinic.htm", note: "Check clinic dates and eligibility directly." },
+  { name: "2-1-1 Texas", category: "Community Support", summary: "Statewide service navigation for food, housing, family assistance and other community needs.", url: "https://crcg.hhs.texas.gov/find-resources-near-me/" },
+  { name: "City of El Paso - Community and Homeless Assistance", category: "Community Support", summary: "Local information about housing stabilization and connecting people experiencing housing insecurity with community services.", url: "https://www.elpasotexas.gov/community-and-human-development/community-and-homeless-assistance" },
 ];
 
-const categories: Array<"All resources" | Category> = ["All resources", "Legal Aid", "Immigration", "Courts & Research", "Dispute Resolution", "Community Support"];
+const categories: Array<"All resources" | Category> = ["All resources", "Legal Aid", "Immigration", "Courts & Research", "Dispute Resolution", "Housing", "Work & Consumer Rights", "Veterans & Military", "Community Support"];
 
 type PublishedSubmission = {
   id: string;
@@ -48,6 +57,8 @@ export default function CommunityLegalResources() {
   const [published, setPublished] = useState<PublishedSubmission[]>([]);
   const [publishedLoading, setPublishedLoading] = useState(true);
   const [publishedError, setPublishedError] = useState(false);
+  const [announcementFilter, setAnnouncementFilter] = useState<AnnouncementFilter>("All");
+  const visiblePublished = selectCommunityAnnouncements(published, announcementFilter, elPasoDate());
 
   useEffect(() => {
     let active = true;
@@ -141,6 +152,8 @@ export default function CommunityLegalResources() {
             <div className="mt-8 flex flex-wrap gap-3">
               <a href="#find-resources" className="rounded-lg bg-amber-400 px-6 py-3 font-bold text-slate-950 hover:bg-amber-300">Explore resources</a>
               <Link to="/guides" className="inline-flex items-center gap-2 rounded-lg border border-white/40 px-6 py-3 font-semibold hover:bg-white/10"><BookOpen size={17} /> Read legal guides</Link>
+              <a href="#community-updates" className="rounded-lg border border-white/40 px-6 py-3 font-semibold hover:bg-white/10">Events and programs</a>
+              <a href="#community-submission" className="rounded-lg border border-white/40 px-6 py-3 font-semibold hover:bg-white/10">Submit a resource</a>
             </div>
           </div>
         </section>
@@ -153,7 +166,7 @@ export default function CommunityLegalResources() {
           </div>
         </section>
 
-        <section className="border-b border-amber-200 bg-amber-50 px-5 py-12"><div className="mx-auto flex max-w-6xl flex-col gap-5 md:flex-row md:items-center md:justify-between"><div><p className="text-sm font-bold uppercase tracking-widest text-teal-800">New community resource</p><h2 className="mt-2 text-3xl font-bold text-[#0F2A43]">Support &amp; Recovery in El Paso</h2><p className="mt-3 max-w-2xl text-slate-700">Find grief support, trauma recovery, family safety resources, advocacy and other community assistance. No attorney referral required.</p></div><Link to="/support-and-recovery" className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-[#0F2A43] px-6 py-3 font-bold text-white hover:bg-[#183b5c]">Explore support resources <ArrowRight size={18}/></Link></div></section>
+        <section className="border-b border-amber-200 bg-amber-50 px-5 py-12"><div className="mx-auto flex max-w-6xl flex-col gap-5 md:flex-row md:items-center md:justify-between"><div><p className="text-sm font-bold uppercase tracking-widest text-teal-800">Community support</p><h2 className="mt-2 text-3xl font-bold text-[#0F2A43]">Support &amp; Recovery in El Paso</h2><p className="mt-3 max-w-2xl text-slate-700">Find grief support, trauma recovery, family safety resources, advocacy and other community assistance. No attorney referral required.</p></div><Link to="/support-and-recovery/" className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-[#0F2A43] px-6 py-3 font-bold text-white hover:bg-[#183b5c]">Explore support resources <ArrowRight size={18}/></Link></div></section>
 
         <section id="find-resources" className="mx-auto max-w-7xl px-5 py-16">
           <p className="text-sm font-bold uppercase tracking-widest text-teal-700">Resource directory</p>
@@ -179,16 +192,19 @@ export default function CommunityLegalResources() {
           <p className="mt-6 text-sm leading-6 text-slate-500">Independent informational listings. Organizations shown here have not necessarily reviewed or approved their listings and are not represented as partners. Services and eligibility may change; confirm details directly with each provider.</p>
         </section>
 
-        <section aria-labelledby="community-updates-title" className="border-t border-slate-200 bg-slate-100 px-5 py-16">
+        <section id="community-updates" aria-labelledby="community-updates-title" className="border-t border-slate-200 bg-slate-100 px-5 py-16">
           <div className="mx-auto max-w-7xl">
             <p className="text-sm font-bold uppercase tracking-widest text-teal-700">Community announcements</p>
             <h2 id="community-updates-title" className="mt-2 text-3xl font-bold text-[#0F2A43] md:text-4xl">Community events, programs and updates</h2>
-            <p className="mt-3 max-w-3xl leading-7 text-slate-600">Submissions below have been reviewed for publication. Inclusion is informational, not an endorsement or partnership. Confirm details with the organizer.</p>
+            <p className="mt-3 max-w-3xl leading-7 text-slate-600">Submissions below have been reviewed for publication. Inclusion is informational, not an endorsement or partnership. Confirm details with the organizer. Upcoming events are shown by date; past events are not displayed here.</p>
+            {!publishedLoading && !publishedError && <div className="mt-5 flex flex-wrap gap-2" aria-label="Filter community announcements">
+              {(["All", "Event", "Program", "Resource"] as const).map(item => <button key={item} type="button" aria-pressed={announcementFilter === item} onClick={() => setAnnouncementFilter(item)} className={"rounded-full border px-4 py-2 text-sm font-semibold " + (announcementFilter === item ? "border-[#0F2A43] bg-[#0F2A43] text-white" : "border-slate-300 bg-white text-slate-700 hover:border-teal-600")}>{item === "All" ? "All updates" : item === "Event" ? "Upcoming events" : item === "Program" ? "Programs" : "Resources"}</button>)}
+            </div>}
             {publishedLoading ? <p role="status" className="mt-8 text-slate-600">Loading community updates…</p> :
               publishedError ? <p role="status" className="mt-8 text-slate-600">Community updates are temporarily unavailable. Please check back later.</p> :
-              published.length === 0 ? <p className="mt-8 rounded-xl border border-slate-200 bg-white p-6 text-slate-600">No community announcements have been published yet.</p> :
+              visiblePublished.length === 0 ? <p role="status" className="mt-8 rounded-xl border border-slate-200 bg-white p-6 text-slate-600">{announcementFilter === "Event" ? "No upcoming events are listed. Check back or submit a public event for review." : "No community updates match this selection yet."}</p> :
               <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-                {published.map((item) => {
+                {visiblePublished.map((item) => {
                   const externalUrl = safeExternalUrl(item.source_url);
                   return <article key={item.id} className="flex flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
                     <span className="text-xs font-bold uppercase tracking-wider text-teal-700">{item.submission_type}</span>
@@ -214,7 +230,7 @@ export default function CommunityLegalResources() {
         <section id="community-submission" className="bg-[#0F2A43] px-5 py-16 text-white">
           <div className="mx-auto max-w-5xl"><div className="flex items-center gap-3 text-amber-300"><Users size={28} /><span className="text-sm font-bold uppercase tracking-widest">Community collaboration</span></div><h2 className="mt-4 text-3xl font-bold md:text-4xl">Help keep El Paso connected to legal resources</h2><p className="mt-4 max-w-3xl leading-8 text-slate-200">We welcome corrections, updated program information and opportunities to collaborate on useful public legal education. Resource inclusion is free and does not require endorsements, referrals or reciprocal links.</p><div className="mt-8 max-w-3xl rounded-xl border border-white/20 bg-white/10 p-5 sm:p-7">
               <h3 className="text-xl font-bold">Submit a community resource, program or event</h3>
-              <p className="mt-2 text-sm leading-6 text-slate-200">Share a local resource, program or upcoming event for review. Submissions are not published automatically. Do not include confidential legal or case information.</p>
+              <p className="mt-2 text-sm leading-6 text-slate-200">Share a local resource, program or upcoming event for review. Submissions are not published automatically. Do not include private meeting addresses, personal case details, client names or other sensitive information. For events, provide only locations intended for public distribution.</p>
               {contactStatus === "success" ? (
                 <div role="status" className="mt-5 rounded-lg border border-emerald-300/50 bg-emerald-950/40 p-4 text-white">
                   Thank you. Your submission has been received and is pending review before publication.
@@ -232,7 +248,7 @@ export default function CommunityLegalResources() {
                   <label className="text-sm font-semibold sm:col-span-2">Organization *<input required maxLength={150} autoComplete="organization" value={contact.organization} onChange={(event) => setContact({ ...contact, organization: event.target.value })} className="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3 py-3 text-slate-900" /></label>
                   <label className="text-sm font-semibold sm:col-span-2">{contact.submission_type === "Event" ? "Event title" : contact.submission_type === "Program" ? "Program title" : "Resource title"} *<input required maxLength={180} value={contact.title} onChange={(event) => setContact({ ...contact, title: event.target.value })} className="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3 py-3 text-slate-900" /></label>
                   <label className="text-sm font-semibold sm:col-span-2">Description *<textarea required minLength={10} maxLength={1800} rows={5} value={contact.details} onChange={(event) => setContact({ ...contact, details: event.target.value })} className="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3 py-3 text-slate-900" /></label>
-                  {contact.submission_type === "Event" && <label className="text-sm font-semibold">Event date *<input required type="date" min={new Date().toLocaleDateString("en-CA", { timeZone: "America/Denver", year: "numeric", month: "2-digit", day: "2-digit" })} value={contact.event_date} onChange={(event) => setContact({ ...contact, event_date: event.target.value })} className="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3 py-3 text-slate-900" /></label>}
+                  {contact.submission_type === "Event" && <label className="text-sm font-semibold">Event date *<input required type="date" min={elPasoDate()} value={contact.event_date} onChange={(event) => setContact({ ...contact, event_date: event.target.value })} className="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3 py-3 text-slate-900" /></label>}
                   <label className={`text-sm font-semibold ${contact.submission_type !== "Event" ? "sm:col-span-2" : ""}`}>Location {contact.submission_type === "Event" ? "*" : "(optional)"}<input required={contact.submission_type === "Event"} maxLength={180} value={contact.location} onChange={(event) => setContact({ ...contact, location: event.target.value })} className="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3 py-3 text-slate-900" /></label>
                   <label className="text-sm font-semibold sm:col-span-2">Information link (optional)<input type="url" maxLength={500} placeholder="https://example.org" value={contact.source_url} onChange={(event) => setContact({ ...contact, source_url: event.target.value })} className="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3 py-3 text-slate-900" /></label>
                   <div aria-hidden="true" className="absolute -left-[10000px]" ><label>Leave this field blank<input tabIndex={-1} autoComplete="off" value={contact.website} onChange={(event) => setContact({ ...contact, website: event.target.value })} /></label></div>
@@ -253,7 +269,7 @@ export default function CommunityLegalResources() {
               )}
             </div></div>
         </section>
-        <section className="mx-auto max-w-6xl px-5 py-10 text-sm leading-7 text-slate-600"><strong>Information only.</strong> El Paso&apos;s Best Lawyers is an independent attorney directory, not a law firm or legal aid provider. This page does not provide legal advice, determine eligibility, or create an attorney-client relationship. Inclusion does not imply an endorsement, affiliation or partnership.</section>
+        <section className="mx-auto max-w-6xl px-5 py-10 text-sm leading-7 text-slate-600"><strong>Information only.</strong> El Paso&apos;s Best Lawyers is an independent legal education and attorney discovery platform, not a law firm or legal aid provider. This page does not provide legal advice, determine eligibility, or create an attorney-client relationship. Inclusion does not imply an endorsement, affiliation or partnership.</section>
       </main>
       <Footer />
     </div>
