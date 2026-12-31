@@ -23,6 +23,7 @@ const relatedPages = [
   ["Pedestrian Accident", "/el-paso-pedestrian-accident-lawyers"],
   ["Bicycle Accident", "/el-paso-bicycle-accident-lawyers"],
   ["Uber / Lyft Accident", "/el-paso-uber-lyft-accident-lawyers"],
+  ["Drunk Driving Accident", "/el-paso-drunk-driving-accident-lawyers/"],
   ["Wrongful Death", "/el-paso-wrongful-death-lawyers"],
 ];
 
