@@ -1330,6 +1330,22 @@
       "destination": "/firm/julie-aaron-law/index.html"
     },
     {
+      "source": "/firm/jm-munoz-law-firm",
+      "destination": "/firm/jm-munoz-law-firm/index.html"
+    },
+    {
+      "source": "/firm/dunham-jones",
+      "destination": "/firm/dunham-jones/index.html"
+    },
+    {
+      "source": "/firm/nava-law-texas",
+      "destination": "/firm/nava-law-texas/index.html"
+    },
+    {
+      "source": "/firm/bieganowski-law-group",
+      "destination": "/firm/bieganowski-law-group/index.html"
+    },
+    {
       "source": "/firm/:id",
       "destination": "/index.html"
     }

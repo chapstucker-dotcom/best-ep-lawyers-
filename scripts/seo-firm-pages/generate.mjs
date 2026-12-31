@@ -6,7 +6,14 @@ import { build } from 'esbuild';
 const cwd = process.cwd();
 const dist = join(cwd, 'dist');
 const exclusiveIds = ['bill-d-hicks','carter-law-firm','cesar-ornelas-injury-law','labinoti-law-firm','lozano-meza-law-firm','scherr-legate-pllc'];
-const professionalIds = ['julie-aaron-law'];
+const professionalProfiles = {
+  'julie-aaron-law': { path: '/el-paso-criminal-defense-lawyers/', label: 'El Paso Criminal Defense Lawyers' },
+  'jm-munoz-law-firm': { path: '/el-paso-civil-litigation-lawyers/', label: 'El Paso Civil Litigation Lawyers' },
+  'dunham-jones': { path: '/el-paso-criminal-defense-lawyers/', label: 'El Paso Criminal Defense Lawyers' },
+  'nava-law-texas': { path: '/el-paso-criminal-defense-lawyers/', label: 'El Paso Criminal Defense Lawyers' },
+  'bieganowski-law-group': { path: '/el-paso-personal-injury-lawyers/', label: 'El Paso Personal Injury Lawyers' }
+};
+const professionalIds = Object.keys(professionalProfiles);
 const ids = [...exclusiveIds, ...professionalIds];
 const professionalFirms = JSON.parse(readFileSync(join(cwd,'src/data/seoFirmSnapshot.json'),'utf8'));
 const bundle = join(cwd, '.seo-firm-pages-temp.mjs');
@@ -30,19 +37,19 @@ try {
       if (matches.length !== 1) throw new Error(`Professional profile missing or duplicated: ${id}`);
       const record = matches[0];
 
-      if (record.plan_key !== 'free' || record.featured || record.exclusive) {
+      const plan = record.plan_key ?? record.plan ?? 'free';
+      if (plan !== 'free' || record.featured || record.exclusive ||
+          (id !== 'julie-aaron-law' && record.verified !== true)) {
         throw new Error(`Unexpected professional profile placement: ${id}`);
       }
 
       firm = {
         ...record,
+        categories: record.categories?.length ? record.categories : [record.category].filter(Boolean),
         description: record.bio
       };
 
-      related = {
-        path: '/el-paso-criminal-defense-lawyers/',
-        label: 'El Paso Criminal Defense Lawyers'
-      };
+      related = professionalProfiles[id];
     } else {
       const showcase = getLocalExclusiveShowcase(id);
       if (!showcase || showcase.id !== id) throw new Error(`Showcase missing or mismatched: ${id}`);
