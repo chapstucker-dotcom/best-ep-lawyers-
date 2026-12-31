@@ -292,6 +292,12 @@ export default function CriminalDefense() {
             procedures and consequences involved.
           </p>
 
+          <p className="mt-5">
+            <a href="/es/abogados-de-defensa-penal-el-paso/" lang="es" className="font-semibold text-amber-400 underline">
+              Información en español: abogados de defensa penal en El Paso
+            </a>
+          </p>
+
           <div className="mt-8 flex flex-wrap gap-4">
             <a
               href="#criminal-defense-firms"

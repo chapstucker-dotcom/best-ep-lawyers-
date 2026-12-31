@@ -2,7 +2,7 @@ import PracticeAreaFirmDirectory from "../components/PracticeAreaFirmDirectory";
 import LeadCaptureForm from "../components/LeadCaptureForm";
 import type { PracticeAreaPageData } from "../data/practiceAreaPages";
 
-type Topic = "immigration" | "car";
+type Topic = "immigration" | "car" | "criminal";
 const config = {
   immigration: {
     path: "/el-paso-immigration-lawyers", shortTitle: "Immigration", practiceArea: "Immigration",
@@ -16,6 +16,31 @@ const config = {
       ["¿Cómo elegir un abogado de inmigración?", "Compare experiencia con el trámite específico, comunicación, honorarios y disponibilidad de atención en español. Pregunte quién llevará su caso y qué servicios incluye la consulta."],
       ["¿Puede un abogado ayudar con una residencia permanente?", "Un abogado puede revisar las vías de elegibilidad, preparar solicitudes y explicar posibles obstáculos. La aprobación depende de las circunstancias y de las autoridades correspondientes."],
       ["¿Qué hago si recibí una notificación de audiencia?", "Revise la fecha y el lugar de la audiencia y busque orientación legal cuanto antes. Los plazos y las consecuencias dependen del documento y de su situación."],
+    ],
+  },
+  criminal: {
+    path: "/el-paso-criminal-defense-lawyers",
+    shortTitle: "Criminal Defense",
+    practiceArea: "Criminal Defense",
+    english: "/el-paso-criminal-defense-lawyers/",
+    heading: "Abogados de defensa penal en El Paso, Texas",
+    intro: "Si enfrenta una investigación, una detención o cargos penales en El Paso, conozca sus opciones legales y compare abogados de defensa penal. Explore los perfiles de los despachos participantes y confirme si ofrecen atención en español.",
+    context: "Un asunto penal puede afectar a una persona, su familia, su empleo y su situación migratoria. Las decisiones dependen de los cargos, las circunstancias y el tribunal correspondiente. Esta página ofrece información general para ayudarle a preparar una consulta legal.",
+    services: [
+      "Detenciones y cargos penales",
+      "Conducir en estado de ebriedad (DWI)",
+      "Delitos menores y delitos graves",
+      "Acusaciones relacionadas con drogas",
+      "Casos de agresión y violencia familiar",
+      "Procedimientos penales estatales y federales",
+      "Incumplimiento de condiciones de libertad supervisada"
+    ],
+    questions: [
+      ["¿Cuánto cuesta un abogado de defensa penal?", "Los honorarios dependen de la complejidad del asunto y de los servicios incluidos. Solicite una explicación por escrito de los honorarios, gastos y condiciones de representación."],
+      ["¿Qué hago si recibo una citación?", "Conserve el documento, revise las fechas e instrucciones y consulte a un abogado cuanto antes. Confirme la información con el tribunal correspondiente."],
+      ["¿Puedo solicitar un abogado de oficio?", "Si no puede pagar un abogado, pregunte al tribunal sobre el procedimiento para solicitar representación designada por el tribunal. La elegibilidad requiere una evaluación."],
+      ["¿Puedo consultar a un abogado en español?", "Pregunte si el despacho ofrece atención en español o servicios de interpretación y cómo se comunicará con usted durante el proceso."],
+      ["¿Un caso penal puede afectar mi situación migratoria?", "Las consecuencias pueden depender de su situación migratoria y del asunto penal. Consulte a abogados con experiencia pertinente antes de tomar decisiones importantes."]
     ],
   },
   car: {
@@ -36,6 +61,42 @@ const config = {
     ],
   },
 } as const;
+
+const criminalEducation = [
+  {
+    heading: "Qué hacer después de una detención en El Paso",
+    text: "Conserve los documentos relacionados con la detención, las condiciones de liberación y las fechas de comparecencia. Solicite orientación de un abogado de defensa penal antes de tomar decisiones sobre su caso."
+  },
+  {
+    heading: "Cargos penales y procedimientos judiciales",
+    text: "Los procedimientos pueden variar según los cargos y si el asunto corresponde a un tribunal estatal o federal. Un abogado puede explicar las acusaciones, los documentos judiciales y las posibles opciones de defensa."
+  },
+  {
+    heading: "Acusaciones de DWI en Texas",
+    text: "Una acusación de DWI puede plantear asuntos penales y relacionados con la licencia de conducir. Organice los avisos y documentos recibidos y consulte oportunamente a un abogado con experiencia pertinente."
+  },
+  {
+    heading: "Opciones de representación legal",
+    text: "Compare abogados particulares y consulte los recursos oficiales del condado si existen dificultades económicas. El tribunal determina la elegibilidad para representación designada."
+  },
+  {
+    heading: "Preparación para una consulta de defensa penal",
+    text: "Prepare una cronología, los documentos judiciales disponibles, las fechas importantes y sus preguntas. No publique detalles confidenciales del caso en redes sociales ni los incluya en formularios públicos."
+  }
+] as const;
+
+const criminalOfficialResources = [
+  ["Defensoría Pública del Condado de El Paso (en inglés)", "https://epcounty.com/235/Public-Defender"],
+  ["Información sobre representación designada (en inglés)", "https://epcounty.com/858/About-Us"],
+  ["State Bar of Texas: servicio de referencia de abogados en español", "https://www.texasbar.com/Content/NavigationMenu/ForThePublic/InformacinenEspaol/ElServiciodeReferenciaparaAsesoriaLegalLRIS/default.htm"]
+] as const;
+
+const criminalRelatedGuides = [
+  ["Cómo elegir un abogado de defensa penal", "/guides/how-to-choose-a-criminal-defense-lawyer-el-paso/"],
+  ["Qué hacer después de una detención", "/guides/what-to-do-after-arrest-el-paso/"],
+  ["Abogados de DWI en El Paso", "/el-paso-dwi-lawyers/"],
+  ["Defensa penal federal", "/el-paso-federal-criminal-defense-lawyers/"]
+] as const;
 
 const carEducation = [
   {
@@ -268,6 +329,44 @@ export default function SpanishLegalPage({ topic }: { topic: Topic }) {
               <p className="mt-3 text-slate-300">Los siguientes recursos están disponibles en inglés.</p>
               <ul className="mt-5 grid gap-3 sm:grid-cols-2">
                 {immigrationRelatedGuides.map(([label,path]) => (
+                  <li key={path}>
+                    <a href={path} className="block rounded-xl border border-slate-700 p-4 font-semibold text-amber-300 hover:border-amber-400">
+                      {label} (en inglés)
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          </>
+        )}
+        {topic === "criminal" && (
+          <>
+            <section id="defensa-penal-educacion-es" className="my-11 space-y-7">
+              <h2 className="text-3xl font-bold">
+                Información de defensa penal para la comunidad de El Paso
+              </h2>
+              {criminalEducation.map(item => (
+                <div key={item.heading} className="rounded-2xl border border-slate-700 bg-slate-900 p-5 sm:p-7">
+                  <h3 className="mb-4 text-xl font-bold text-amber-300">{item.heading}</h3>
+                  <p className="leading-7 text-slate-200">{item.text}</p>
+                </div>
+              ))}
+            </section>
+            <section id="defensa-penal-recursos-es" className="my-11">
+              <h2 className="text-3xl font-bold">Recursos oficiales de defensa penal</h2>
+              <ul className="mt-5 space-y-3">
+                {criminalOfficialResources.map(([label,path]) => (
+                  <li key={path}>
+                    <a href={path} target="_blank" rel="noopener noreferrer" className="font-semibold text-amber-300 underline">
+                      {label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              <h3 className="mt-8 text-xl font-bold">Información legal adicional de EPBL</h3>
+              <p className="mt-3 text-slate-300">Los siguientes recursos están disponibles en inglés.</p>
+              <ul className="mt-5 grid gap-3 sm:grid-cols-2">
+                {criminalRelatedGuides.map(([label,path]) => (
                   <li key={path}>
                     <a href={path} className="block rounded-xl border border-slate-700 p-4 font-semibold text-amber-300 hover:border-amber-400">
                       {label} (en inglés)

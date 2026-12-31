@@ -167,6 +167,14 @@ export default function GuideArticle() {
             </p>
           )}
 
+          {["how-to-choose-a-criminal-defense-lawyer-el-paso", "what-to-do-after-arrest-el-paso"].includes(article.slug) && (
+            <p className="mt-4">
+              <Link to="/es/abogados-de-defensa-penal-el-paso/" lang="es" className="font-semibold underline">
+                Información en español: defensa penal y opciones legales en El Paso
+              </Link>
+            </p>
+          )}
+
           {article.slug === "how-to-choose-an-immigration-lawyer-el-paso" && (
             <p className="mt-4">
               <Link to="/es/abogados-de-inmigracion-el-paso/" lang="es" className="font-semibold underline">

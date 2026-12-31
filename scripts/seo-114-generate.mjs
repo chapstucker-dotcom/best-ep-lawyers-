@@ -8,6 +8,7 @@ const escape=v=>v.replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt
 const one=(s,re,label)=>{const a=[...s.matchAll(new RegExp(re.source,re.flags.includes("g")?re.flags:re.flags+"g"))];if(a.length!==1)throw Error(`${label}: expected one match, got ${a.length}`);return a[0][1]};
 const val=(s,key)=>{const m=s.match(new RegExp(`\\b${key}\\s*:\\s*["']([^"'\\r\\n]+)["']`));return m?.[1]};
 const spanishMeta = {
+  "/es/abogados-de-defensa-penal-el-paso": { title: "Abogados de defensa penal en El Paso, Texas | Compare opciones", description: "Conozca sus opciones ante cargos penales, detenciones y DWI. Compare abogados de defensa penal en El Paso y explore recursos legales en español." },
   "/es/abogados-de-inmigracion-el-paso": { title: "Abogados de inmigración en El Paso, Texas | Compare opciones", description: "Compare abogados de inmigración en El Paso para visas, residencia permanente, ciudadanía, peticiones familiares y defensa en procesos de deportación." },
   "/es/abogados-de-accidentes-de-auto-el-paso": { title: "Abogados de accidentes de auto en El Paso, Texas", description: "Qué hacer después de un choque en El Paso, cómo obtener el reporte, preparar una consulta y comparar abogados de accidentes de auto y lesiones." },
 };

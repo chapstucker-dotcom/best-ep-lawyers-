@@ -51,6 +51,7 @@ const personalInjurySchema = {
 };
 
 const languagePairs = [
+  ["/el-paso-criminal-defense-lawyers", "/es/abogados-de-defensa-penal-el-paso"],
   ["/el-paso-immigration-lawyers", "/es/abogados-de-inmigracion-el-paso"],
   ["/el-paso-car-accident-lawyers", "/es/abogados-de-accidentes-de-auto-el-paso"],
 ];

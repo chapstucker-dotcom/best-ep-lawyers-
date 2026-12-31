@@ -15,6 +15,7 @@ const samples = [
   '/el-paso-workers-compensation-lawyers/', '/el-paso-slip-and-fall-lawyers/',
   '/el-paso-wrongful-termination-lawyers/', '/el-paso-protective-order-lawyers/',
   '/el-paso-personal-injury-lawyers/', '/el-paso-bicycle-accident-lawyers/',
+  '/es/abogados-de-defensa-penal-el-paso/',
   '/el-paso-workplace-discrimination-lawyers/',
 ];
 const root = resolve('dist');
@@ -54,7 +55,7 @@ try {
         root.querySelector('h1') && root.querySelector('a[href]');
     },{},{timeout:20000});
     await page.waitForTimeout(400);
-    if (['/el-paso-bicycle-accident-lawyers/', '/el-paso-workplace-discrimination-lawyers/'].includes(path)) {
+    if (['/el-paso-bicycle-accident-lawyers/', '/el-paso-workplace-discrimination-lawyers/', '/es/abogados-de-defensa-penal-el-paso/'].includes(path)) {
       const expected = 'https://www.elpasosbestlawyers.com' + path;
       const canonical = page.locator('link[rel="canonical"]');
       if (await canonical.count() !== 1 ||

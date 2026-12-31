@@ -267,6 +267,7 @@ export default function App() {
       "/pricing",
       "/for-law-firms",
       "/es/abogados-de-inmigracion-el-paso",
+      "/es/abogados-de-defensa-penal-el-paso",
       "/es/abogados-de-accidentes-de-auto-el-paso",
     ].includes(publicPath) ||
     /^\/(firm|attorney)\/[^/]+$/.test(publicPath);
@@ -278,6 +279,7 @@ export default function App() {
         <Route path="/privacy" element={<Privacy />} />
         <Route path="/terms" element={<Terms />} />
         <Route path="/es/abogados-de-inmigracion-el-paso" element={<SpanishLegalPage topic="immigration" />} />
+        <Route path="/es/abogados-de-defensa-penal-el-paso" element={<SpanishLegalPage topic="criminal" />} />
         <Route path="/es/abogados-de-accidentes-de-auto-el-paso" element={<SpanishLegalPage topic="car" />} />
 
         <Route

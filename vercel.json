@@ -470,6 +470,11 @@
       "permanent": true
     },
     {
+      "source": "/es/abogados-de-defensa-penal-el-paso",
+      "destination": "/es/abogados-de-defensa-penal-el-paso/",
+      "permanent": true
+    },
+    {
       "source": "/es/abogados-de-accidentes-de-auto-el-paso",
       "destination": "/es/abogados-de-accidentes-de-auto-el-paso/",
       "permanent": true
@@ -754,12 +759,20 @@
       "destination": "/es/abogados-de-inmigracion-el-paso/index.html"
     },
     {
+      "source": "/es/abogados-de-defensa-penal-el-paso/",
+      "destination": "/es/abogados-de-defensa-penal-el-paso/index.html"
+    },
+    {
       "source": "/es/abogados-de-accidentes-de-auto-el-paso/",
       "destination": "/es/abogados-de-accidentes-de-auto-el-paso/index.html"
     },
     {
       "source": "/es/abogados-de-inmigracion-el-paso",
       "destination": "/es/abogados-de-inmigracion-el-paso/index.html"
+    },
+    {
+      "source": "/es/abogados-de-defensa-penal-el-paso",
+      "destination": "/es/abogados-de-defensa-penal-el-paso/index.html"
     },
     {
       "source": "/es/abogados-de-accidentes-de-auto-el-paso",
