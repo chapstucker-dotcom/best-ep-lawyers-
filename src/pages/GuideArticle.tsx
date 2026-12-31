@@ -167,6 +167,14 @@ export default function GuideArticle() {
             </p>
           )}
 
+          {article.slug === "how-to-choose-an-immigration-lawyer-el-paso" && (
+            <p className="mt-4">
+              <Link to="/es/abogados-de-inmigracion-el-paso/" lang="es" className="font-semibold underline">
+                Información en español: abogados y recursos de inmigración en El Paso
+              </Link>
+            </p>
+          )}
+
           <p className="mt-3 text-sm text-gray-500">
             Updated{' '}
             {new Date(

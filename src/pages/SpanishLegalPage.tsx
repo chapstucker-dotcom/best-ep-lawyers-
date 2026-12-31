@@ -84,6 +84,79 @@ const carOfficialResources = [
   { label: "TxDOT: informes de accidentes y requisitos de acceso (en inglés)", path: "https://www.txdot.gov/data-maps/crash-reports-records.html" },
 ] as const;
 
+const immigrationEducation = [
+  {
+    "heading": "Residencia permanente y peticiones familiares",
+    "text": "Reúna sus documentos y antecedentes migratorios. La elegibilidad y el procedimiento dependen de su situación individual. Consulte los requisitos oficiales de USCIS y sus opciones con un abogado."
+  },
+  {
+    "heading": "Ciudadanía y naturalización",
+    "text": "Revise los requisitos oficiales de naturalización y prepare sus documentos de residencia, historial de viajes y otros antecedentes pertinentes. Un abogado puede ayudarle a identificar posibles dificultades."
+  },
+  {
+    "heading": "Audiencias y procedimientos de deportación",
+    "text": "Conserve las notificaciones oficiales y revise las fechas e instrucciones. El sistema de EOIR ofrece información sobre determinados casos, pero no sustituye las notificaciones del tribunal. Busque orientación legal cuanto antes."
+  },
+  {
+    "heading": "Cómo elegir ayuda legal y evitar estafas",
+    "text": "Confirme las credenciales de quien ofrece servicios legales. En Estados Unidos, un notario público no está autorizado para ejercer la abogacía solo por ser notario. Desconfíe de promesas de aprobación garantizada."
+  },
+  {
+    "heading": "Cómo preparar una consulta de inmigración",
+    "text": "Organice sus avisos oficiales, fechas importantes y preguntas. Confirme si el despacho ofrece atención en español. No comparta identificaciones, contraseñas ni documentos confidenciales en formularios públicos."
+  }
+] as const;
+
+const immigrationOfficialResources = [
+  [
+    "USCIS: residencia permanente",
+    "https://www.uscis.gov/es/tarjeta-verde"
+  ],
+  [
+    "USCIS: ciudadanía y naturalización",
+    "https://www.uscis.gov/es/ciudadania/ciudadania-por-naturalizacion"
+  ],
+  [
+    "USCIS: encontrar servicios legales",
+    "https://www.uscis.gov/es/encuentre-servicios-legales"
+  ],
+  [
+    "USCIS: evitar estafas de inmigración",
+    "https://www.uscis.gov/es/eviteestafas"
+  ],
+  [
+    "USCIS: centro de contacto",
+    "https://www.uscis.gov/es/centrocontacto"
+  ],
+  [
+    "EOIR: información de casos",
+    "https://acis.eoir.justice.gov/es/caseinformation/"
+  ]
+] as const;
+
+const immigrationRelatedGuides = [
+  [
+    "Cómo elegir un abogado de inmigración",
+    "/guides/how-to-choose-an-immigration-lawyer-el-paso/"
+  ],
+  [
+    "Residencia permanente",
+    "/el-paso-green-card-lawyers/"
+  ],
+  [
+    "Ciudadanía",
+    "/el-paso-citizenship-lawyers/"
+  ],
+  [
+    "Visas",
+    "/el-paso-visa-lawyers/"
+  ],
+  [
+    "Defensa en procedimientos de deportación",
+    "/el-paso-deportation-defense-lawyers/"
+  ]
+] as const;
+
 export default function SpanishLegalPage({ topic }: { topic: Topic }) {
   const data = config[topic];
   const directoryPage: PracticeAreaPageData = {
@@ -159,6 +232,46 @@ export default function SpanishLegalPage({ topic }: { topic: Topic }) {
                 {carOfficialResources.map(resource => (
                   <li key={resource.path}>
                     <a href={resource.path} target="_blank" rel="noopener noreferrer" className="font-semibold text-amber-300 underline underline-offset-4">{resource.label}</a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          </>
+        )}
+        {topic === "immigration" && (
+          <>
+            <section id="inmigracion-educacion-es" className="my-11 space-y-7">
+              <h2 className="text-3xl font-bold">
+                Información de inmigración para la comunidad de El Paso
+              </h2>
+              {immigrationEducation.map(item => (
+                <div key={item.heading} className="rounded-2xl border border-slate-700 bg-slate-900 p-5 sm:p-7">
+                  <h3 className="mb-4 text-xl font-bold text-amber-300">{item.heading}</h3>
+                  <p className="leading-7 text-slate-200">{item.text}</p>
+                </div>
+              ))}
+            </section>
+            <section id="inmigracion-recursos-es" className="my-11">
+              <h2 className="text-3xl font-bold">
+                Recursos oficiales de inmigración en español
+              </h2>
+              <ul className="mt-5 space-y-3">
+                {immigrationOfficialResources.map(([label,path]) => (
+                  <li key={path}>
+                    <a href={path} target="_blank" rel="noopener noreferrer" className="font-semibold text-amber-300 underline">
+                      {label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              <h3 className="mt-8 text-xl font-bold">Información legal adicional de EPBL</h3>
+              <p className="mt-3 text-slate-300">Los siguientes recursos están disponibles en inglés.</p>
+              <ul className="mt-5 grid gap-3 sm:grid-cols-2">
+                {immigrationRelatedGuides.map(([label,path]) => (
+                  <li key={path}>
+                    <a href={path} className="block rounded-xl border border-slate-700 p-4 font-semibold text-amber-300 hover:border-amber-400">
+                      {label} (en inglés)
+                    </a>
                   </li>
                 ))}
               </ul>

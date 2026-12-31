@@ -1216,6 +1216,7 @@ export const practiceAreaPages: PracticeAreaPageData[] = [
       { label: "Family Law", path: "/el-paso-family-lawyers/" },
     ],
     resourceLinks: [
+      { label: "Immigration information in Spanish", path: "/es/abogados-de-inmigracion-el-paso/" },
       { label: "Browse All Texas Law Guides", path: "/guides/" },
     ],
     lastUpdated: "August 12, 2026",
@@ -1326,6 +1327,7 @@ export const practiceAreaPages: PracticeAreaPageData[] = [
       { label: "Family Law", path: "/el-paso-family-lawyers/" },
     ],
     resourceLinks: [
+      { label: "Immigration information in Spanish", path: "/es/abogados-de-inmigracion-el-paso/" },
       { label: "Browse All Texas Law Guides", path: "/guides/" },
     ],
     lastUpdated: "August 30, 2026",
@@ -3460,6 +3462,7 @@ export const practiceAreaPages: PracticeAreaPageData[] = [
       localContent: ["El Paso's border location means removal and detention matters may involve immigration courts, federal agencies, ports of entry, detention facilities, and families with ties to both the United States and Mexico.", "An El Paso immigration attorney can review court notices, immigration history, criminal records, family relationships, prior filings, and possible forms of relief."],
       faqs: [{ question: "What is removal or deportation?", answer: "Removal is the legal process through which the federal government seeks an order requiring a noncitizen to leave the United States." }, { question: "What is a Notice to Appear?", answer: "A Notice to Appear is a charging document used to begin removal proceedings in immigration court." }, { question: "Can someone fight deportation?", answer: "Depending on the facts, a person may have defenses or may qualify to apply for one or more forms of relief from removal." }, { question: "Can a criminal case affect immigration status?", answer: "Yes. Arrests, charges, pleas, and convictions can have serious immigration consequences depending on the offense and immigration status." }, { question: "When should I contact a deportation lawyer?", answer: "As soon as possible after detention, receipt of immigration-court papers, discovery of a removal order, or a criminal matter that may affect status." }],
       relatedPages: [{ label: "Immigration", path: "/el-paso-immigration-lawyers/" }, { label: "Green Card", path: "/el-paso-green-card-lawyers/" }, { label: "Citizenship", path: "/el-paso-citizenship-lawyers/" }, { label: "Criminal Defense", path: "/el-paso-criminal-defense-lawyers/" }],
+      resourceLinks: [{ label: "Immigration information in Spanish", path: "/es/abogados-de-inmigracion-el-paso/" }],
       lastUpdated: "August 13, 2026",
     },
   {
@@ -3475,6 +3478,7 @@ export const practiceAreaPages: PracticeAreaPageData[] = [
       localContent: ["El Paso visa matters frequently involve families, employers, students, professionals, and businesses with close ties to Mexico and other countries.", "Local immigration counsel can help evaluate how visa processing, ports of entry, consular procedures, family relationships, employment, and prior immigration history fit together."],
       faqs: [{ question: "What type of visa do I need?", answer: "The correct category depends on the purpose of travel or immigration, eligibility, sponsorship, intended duration, and other facts." }, { question: "What is the difference between an immigrant and nonimmigrant visa?", answer: "Immigrant visas are generally associated with permanent residence, while nonimmigrant visas generally authorize temporary entry for a specified purpose." }, { question: "Can a visa denial be challenged?", answer: "Options depend on the reason for the denial, the visa category, and whether a new application, waiver, additional evidence, or another procedure is available." }, { question: "What is consular processing?", answer: "Consular processing generally refers to completing an immigrant or nonimmigrant visa process through a U.S. embassy or consulate abroad." }, { question: "When should I contact a visa lawyer?", answer: "Before filing when eligibility is uncertain, the case is complex, prior immigration issues exist, or a denial or government request has already occurred." }],
       relatedPages: [{ label: "Immigration", path: "/el-paso-immigration-lawyers/" }, { label: "Green Card", path: "/el-paso-green-card-lawyers/" }, { label: "Citizenship", path: "/el-paso-citizenship-lawyers/" }, { label: "Deportation Defense", path: "/el-paso-deportation-defense-lawyers/" }],
+      resourceLinks: [{ label: "Immigration information in Spanish", path: "/es/abogados-de-inmigracion-el-paso/" }],
       lastUpdated: "August 13, 2026",
     },
   {
