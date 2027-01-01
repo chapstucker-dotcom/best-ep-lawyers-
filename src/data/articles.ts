@@ -326,7 +326,7 @@ export const articles: Article[] = [
       'A practical El Paso guide for passengers, drivers, pedestrians, cyclists, and other motorists involved in an Uber or Lyft crash.',
     topic: 'Uber & Lyft Accidents',
     readTime: '7 min read',
-    updatedAt: '2026-08-16',
+    updatedAt: '2026-12-31',
     relatedPracticeArea: {
       label: 'Compare El Paso Uber & Lyft Accident Lawyers',
       path: '/el-paso-uber-lyft-accident-lawyers',
@@ -356,6 +356,13 @@ export const articles: Article[] = [
         ],
       },
 
+      {
+        heading: 'Report the accident through the rideshare platform',
+        paragraphs: [
+          'After addressing immediate safety and medical needs, use the appropriate Uber or Lyft accident-reporting resource. The official reporting pages are linked in the sources below.',
+          'Keep copies of available report confirmations, messages and claim reference numbers. Platform reporting is separate from emergency assistance, police reporting and evaluating applicable insurance or legal claim requirements.',
+        ],
+      },
       {
         heading: 'Document the crash like any other serious collision',
         paragraphs: [
@@ -447,6 +454,14 @@ export const articles: Article[] = [
     ],
 
     sources: [
+      {
+        name: 'Uber Help - Report an accident',
+        url: 'https://help.uber.com/riders/article/i-was-involved-in-an-accident?nodeId=0363b5df-3ed9-4e8f-81b0-bf333f16b98a',
+      },
+      {
+        name: 'Lyft Help - Report an accident or collision',
+        url: 'https://help.lyft.com/hc/en-us/all/articles/360018628473-Report-an-accident-or-collision',
+      },
       {
         name: 'Texas Department of Insurance — Ride sharing: 3 questions to ask',
         url: 'https://www.tdi.texas.gov/tips/ride-sharing.html',

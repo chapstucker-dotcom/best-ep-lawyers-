@@ -1050,11 +1050,11 @@ export const practiceAreaPages: PracticeAreaPageData[] = [
   },  {
     path: "/el-paso-uber-lyft-accident-lawyers",
     shortTitle: "Uber & Lyft Accident",
-    title: "Uber & Lyft Accident Lawyers in El Paso, TX | Compare Local Attorneys",
+    title: "Uber & Lyft Accident Lawyers in El Paso, TX",
     description:
-      "Compare El Paso Uber and Lyft accident lawyers for passenger injuries, rideshare crashes, driver claims, insurance disputes, uninsured motorists, and serious injury cases.",
+      "Compare El Paso Uber and Lyft accident lawyers. Learn how trip records, app status, insurance disputes and platform accident reporting may affect a claim.",
     metaDescription:
-      "Compare Uber and Lyft accident attorneys in El Paso, TX for passenger injuries, rideshare crashes, app-status disputes, insurance claims, and uninsured motorists.",
+      "Compare El Paso Uber and Lyft accident lawyers. Learn how trip records, app status, insurance disputes and platform accident reporting may affect a claim.",
     heroText:
       "Compare El Paso rideshare lawyers handling Uber and Lyft crashes involving passengers, drivers, pedestrians, cyclists, serious injuries, and disputed insurance coverage.",
     topics: [
@@ -1070,7 +1070,7 @@ export const practiceAreaPages: PracticeAreaPageData[] = [
       "Serious Injuries and Wrongful Death",
     ],
     overview: [
-      "A rideshare accident lawyer represents people injured in crashes involving Uber, Lyft, or another transportation network company. The injured person may be a passenger, rideshare driver, pedestrian, cyclist, or occupant of another vehicle.",
+      "An El Paso Uber or Lyft accident attorney can evaluate claims involving a specific app-based trip, including passenger injuries, driver claims and injuries to people outside the rideshare vehicle. Identifying the trip, reporting history, available insurance and responsible parties can help organize an initial consultation.",
       "Rideshare cases can be more complicated than ordinary car-accident claims because responsibility and insurance may depend on what each driver was doing, whether the rideshare app was active, whether a ride had been accepted, whether a passenger was being transported, and which personal or commercial policies apply.",
       "Investigation may require police reports, photographs, witness statements, app records, trip receipts, pickup and drop-off information, driver status, vehicle damage, medical records, mobile-phone evidence, surveillance footage, and communications with multiple insurers.",
     ],
@@ -1091,7 +1091,7 @@ export const practiceAreaPages: PracticeAreaPageData[] = [
       "Save rideshare receipts, screenshots, driver details, timestamps, route information, support messages, and trip-history information as soon as possible. Electronic records can become important in establishing the driver's status at the time of the crash.",
     ],
     faqs: [
-      { question: "What should I do if my Uber or Lyft crashes in El Paso?", answer: "Seek medical care, report the crash when appropriate, save screenshots and trip information, preserve photos and witness information, and keep medical, insurance, and expense records." },
+      { question: "What should I bring to an Uber or Lyft accident lawyer?", answer: "Bring available trip receipts, app screenshots, support messages, accident report confirmations, crash reports, insurance correspondence, medical documentation and a timeline of the collision." },
       { question: "Who may be responsible for a rideshare accident?", answer: "Responsibility may involve the rideshare driver, another motorist, a vehicle owner, or another party. Insurance coverage and the driver's app status may also affect the claim." },
       { question: "Why does the driver's app status matter?", answer: "The driver's status can affect which insurance provisions may apply. Whether the driver was offline, waiting for a request, heading to a pickup, or transporting a passenger should be documented." },
       { question: "What if I was injured as a passenger?", answer: "A passenger may have claims involving one or more responsible drivers and potentially applicable insurance policies. Trip records, app information, police reports, and medical documentation can be important." },
@@ -1101,6 +1101,7 @@ export const practiceAreaPages: PracticeAreaPageData[] = [
       { question: "When should I contact an Uber or Lyft accident lawyer?", answer: "Consider legal advice promptly when injuries are serious, fault is disputed, multiple insurers are involved, app status is unclear, or trip and electronic evidence may need to be preserved." },
     ],
     relatedPages: [
+      { label: "General Rideshare Accident Claims", path: "/el-paso-rideshare-accident-lawyers/" },
       { label: "Personal Injury", path: "/el-paso-personal-injury-lawyers/" },
       { label: "Car Accident", path: "/el-paso-car-accident-lawyers/" },
       { label: "Truck Accident", path: "/el-paso-truck-accident-lawyers/" },
@@ -1113,7 +1114,7 @@ export const practiceAreaPages: PracticeAreaPageData[] = [
       { label: "What Happens if the Driver Who Hit You Is Uninsured in Texas?", path: "/guides/uninsured-driver-accident-texas/" },
       { label: "How to Get a Texas Crash Report After an El Paso Accident", path: "/guides/how-to-get-texas-crash-report-el-paso/" },
     ],
-    lastUpdated: "August 16, 2026",
+    lastUpdated: "December 31, 2026",
   },
 
 

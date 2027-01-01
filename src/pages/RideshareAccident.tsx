@@ -7,10 +7,10 @@ const rideshareAccidentPage: PracticeAreaPageData = {
   title: "Best Rideshare Accident Lawyers in El Paso, Texas",
 
   description:
-    "Compare El Paso rideshare accident lawyers handling Uber, Lyft, passenger injuries, driver accidents, pedestrian crashes, insurance disputes, serious injuries, and wrongful death claims.",
+    "Compare El Paso rideshare accident attorneys for passenger, driver, pedestrian and other motorist injuries. Explore insurance issues and local legal options.",
 
   metaDescription:
-    "Compare rideshare accident lawyers in El Paso for Uber and Lyft crashes, passenger injuries, insurance disputes, serious injuries, and wrongful death claims.",
+    "Compare El Paso rideshare accident attorneys for passenger, driver, pedestrian and other motorist injuries. Explore insurance issues and local legal options.",
 
   heroText:
     "Compare El Paso attorneys handling Uber, Lyft, and other rideshare accident claims involving injured passengers, drivers, pedestrians, and other motorists.",
@@ -29,13 +29,13 @@ const rideshareAccidentPage: PracticeAreaPageData = {
   ],
 
   overview: [
-    "Rideshare accident claims can involve additional insurance and liability questions because drivers may be using platforms such as Uber or Lyft when a collision occurs.",
+    "Rideshare accident claims may involve injured passengers, app-based drivers, pedestrians, cyclists and people in other vehicles. The issues can differ depending on each person's role, the circumstances of the collision and the available insurance policies.",
 
     "The insurance coverage potentially available may depend on what the rideshare driver was doing at the time of the accident, including whether the driver was logged into the app, waiting for a ride request, traveling to pick up a passenger, or transporting a passenger.",
 
     "Potentially important evidence may include police reports, photographs, video, witness statements, rideshare app records, trip information, insurance policies, medical records, vehicle damage, and electronic communications.",
 
-    "An attorney can investigate the collision, identify potentially responsible parties and insurance coverage, document damages, and communicate with insurers regarding the claim.",
+    "When comparing El Paso rideshare accident attorneys, ask about their experience with your type of injury, disputed fault, multiple insurance policies, electronic evidence and claims involving transportation network companies. Ask how fees, case expenses and communication will be handled.",
   ],
 
   whenToHire: [
@@ -55,7 +55,7 @@ const rideshareAccidentPage: PracticeAreaPageData = {
 
   faqs: [
     {
-      question: "Who pays if an Uber or Lyft driver causes an accident?",
+      question: "Which insurance policies may be involved in a rideshare collision?",
       answer:
         "Potential coverage depends on the circumstances of the accident, the driver's status on the rideshare platform, applicable insurance policies, and who was responsible for the collision.",
     },
@@ -108,6 +108,10 @@ const rideshareAccidentPage: PracticeAreaPageData = {
 
   relatedPages: [
     {
+      label: "Uber and Lyft Accident Claims",
+      path: "/el-paso-uber-lyft-accident-lawyers/",
+    },
+    {
       label: "Car Accident",
       path: "/el-paso-car-accident-lawyers",
     },
@@ -130,8 +134,19 @@ const rideshareAccidentPage: PracticeAreaPageData = {
     { label: "How to Get a Texas Crash Report", path: "/guides/how-to-get-texas-crash-report-el-paso/" },
     { label: "Uninsured Driver Accident Guide", path: "/guides/uninsured-driver-accident-texas/" },
   ],
+  lastUpdated: "December 31, 2026",
 };
 
 export default function RideshareAccident() {
-  return <PracticeAreaTemplate page={rideshareAccidentPage} />;
+  return (
+    <PracticeAreaTemplate
+      page={rideshareAccidentPage}
+      officialResources={[
+        {
+          label: "Texas Department of Insurance - Ride Sharing",
+          url: "https://tdi.texas.gov/Tips/ride-sharing.html",
+        },
+      ]}
+    />
+  );
 }

@@ -9,6 +9,8 @@ const samples = [
   '/', '/guides/', '/legal-media/', '/pricing/', '/for-law-firms/',
   '/community-legal-resources/', '/signup/', '/guides/what-to-do-after-car-accident-el-paso/',
   '/guides/what-to-do-after-uber-lyft-accident-el-paso/',
+  '/el-paso-rideshare-accident-lawyers/',
+  '/el-paso-uber-lyft-accident-lawyers/',
   '/el-paso-business-lawyers/', '/el-paso-green-card-lawyers/',
   '/el-paso-rollover-accident-lawyers/', '/el-paso-probate-lawyers/',
   '/el-paso-visa-lawyers/', '/el-paso-citizenship-lawyers/',
@@ -261,6 +263,41 @@ try {
       }
 
       console.log('PASS: Premises liability content and resource links');
+    }
+
+    const rideshareRequiredLinks = {
+      '/el-paso-rideshare-accident-lawyers/': [
+        '/el-paso-uber-lyft-accident-lawyers/',
+        '/guides/what-to-do-after-uber-lyft-accident-el-paso/',
+        'https://tdi.texas.gov/Tips/ride-sharing.html',
+      ],
+      '/el-paso-uber-lyft-accident-lawyers/': [
+        '/el-paso-rideshare-accident-lawyers/',
+        '/guides/what-to-do-after-uber-lyft-accident-el-paso/',
+      ],
+      '/guides/what-to-do-after-uber-lyft-accident-el-paso/': [
+        '/el-paso-uber-lyft-accident-lawyers/',
+        'https://help.uber.com/riders/article/i-was-involved-in-an-accident?nodeId=0363b5df-3ed9-4e8f-81b0-bf333f16b98a',
+        'https://help.lyft.com/hc/en-us/all/articles/360018628473-Report-an-accident-or-collision',
+      ],
+    };
+
+    if (rideshareRequiredLinks[path]) {
+      for (const href of rideshareRequiredLinks[path]) {
+        if (!links.includes(href)) {
+          throw Error('Missing rideshare resource: ' + path + ' ' + href);
+        }
+      }
+
+      if (
+        await page.locator('link[rel="canonical"]').count() !== 1 ||
+        await page.locator('link[rel="canonical"]').getAttribute('href') !==
+          'https://www.elpasosbestlawyers.com' + path
+      ) {
+        throw Error('Rideshare canonical regression: ' + path);
+      }
+
+      console.log('PASS: Distinct rideshare SEO route ' + path);
     }
 
     if (path === '/el-paso-criminal-defense-lawyers/') {
