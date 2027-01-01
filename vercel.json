@@ -600,6 +600,11 @@
       "permanent": true
     },
     {
+      "source": "/guides/el-paso-bicycle-pedestrian-safety",
+      "destination": "/guides/el-paso-bicycle-pedestrian-safety/",
+      "permanent": true
+    },
+    {
       "source": "/guides/uninsured-driver-texas-car-accident",
       "destination": "/guides/uninsured-driver-accident-texas/",
       "permanent": true
@@ -1277,6 +1282,10 @@
     {
       "source": "/guides/el-paso-traffic-crash-statistics",
       "destination": "/guides/el-paso-traffic-crash-statistics/index.html"
+    },
+    {
+      "source": "/guides/el-paso-bicycle-pedestrian-safety",
+      "destination": "/guides/el-paso-bicycle-pedestrian-safety/index.html"
     },
     {
       "source": "/guides/how-does-probate-work-texas-el-paso",

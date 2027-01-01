@@ -8,6 +8,7 @@ import { useSeo } from '../hooks/use-seo';
 export default function GuideArticle() {
   const { slug } = useParams();
   const article = getArticleBySlug(slug);
+  const isSafetyGuide = article?.slug === "el-paso-bicycle-pedestrian-safety";
 
   const accidentTopics = [
     "Car Accidents",
@@ -217,7 +218,7 @@ export default function GuideArticle() {
             outcomes depend on the facts.
           </div>
 
-          {article.slug !== "el-paso-traffic-crash-statistics" && (
+          {!isSafetyGuide && article.slug !== "el-paso-traffic-crash-statistics" && (
           <div className="mb-8 rounded-xl border border-slate-200 bg-slate-50 p-5">
             <h2 className="text-xl font-bold text-[#0F2A43]">
               Find legal help in El Paso
@@ -314,11 +315,11 @@ export default function GuideArticle() {
 
           <div className="my-10 rounded-xl bg-[#0F2A43] p-7 text-white">
             <h2 className="text-2xl font-bold">
-              Need to compare lawyers for this issue?
+              {isSafetyGuide ? "More local legal resources" : "Need to compare lawyers for this issue?"}
             </h2>
 
             <p className="mt-2 text-gray-200">
-              {article.relatedPracticeArea.path === "/"
+              {isSafetyGuide ? "If you need more information after a crash, explore these free resources." : article.relatedPracticeArea.path === "/"
                 ? "Explore El Paso attorneys and law firms across practice areas."
                 : "Browse El Paso attorneys and law firms in the related practice area."}
             </p>
@@ -330,6 +331,13 @@ export default function GuideArticle() {
               {article.relatedPracticeArea.label}
               <ArrowRight className="h-4 w-4" />
             </Link>
+            {isSafetyGuide && (
+              <div className="mt-5 flex flex-wrap gap-4 text-sm font-semibold">
+                <Link to="/el-paso-pedestrian-accident-lawyers/" className="underline">Pedestrian accident information</Link>
+                <Link to="/el-paso-personal-injury-lawyers/" className="underline">Personal injury information</Link>
+                <Link to="/community-legal-resources/" className="underline">Community legal resources</Link>
+              </div>
+            )}
           </div>
 
           {article.faqs.length > 0 && (

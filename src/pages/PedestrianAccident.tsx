@@ -111,6 +111,10 @@ const pedestrianAccidentPage: PracticeAreaPageData = {
 
   resourceLinks: [
     {
+      label: "El Paso Bicycle and Pedestrian Safety Guide",
+      path: "/guides/el-paso-bicycle-pedestrian-safety/",
+    },
+    {
       label: "What to Do After a Car Accident in El Paso, Texas",
       path: "/guides/what-to-do-after-car-accident-el-paso",
     },

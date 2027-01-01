@@ -2503,7 +2503,8 @@ export const articles: Article[] = [
       "what-to-do-after-car-accident-el-paso",
       "how-to-get-texas-crash-report-el-paso",
       "what-to-do-after-motorcycle-accident-el-paso",
-      "truck-accident-evidence-texas"
+      "truck-accident-evidence-texas",
+      "el-paso-bicycle-pedestrian-safety"
     ],
     sections: [
       {
@@ -2605,6 +2606,145 @@ export const articles: Article[] = [
       {
         name: "TxDOT — Crash data analysis and statistics",
         url: "https://www.txdot.gov/data-maps/crash-reports-records/crash-data-analysis-statistics.html"
+      }
+    ]
+  },
+  {
+    id: "el-paso-bicycle-pedestrian-safety",
+    slug: "el-paso-bicycle-pedestrian-safety",
+    title: "El Paso Bicycle and Pedestrian Safety Guide",
+    seoTitle: "El Paso Bicycle and Pedestrian Safety | Crash Checklist",
+    metaDescription: "A free El Paso safety guide for cyclists, pedestrians and drivers, with crash response steps, reporting resources and a practical checklist.",
+    summary: "A community guide to safer walking, cycling and driving in El Paso, with steps to take after a collision and official resources for reporting street hazards or obtaining crash records.",
+    topic: "Personal Injury",
+    readTime: "5 min read",
+    publishedAt: "2026-12-31",
+    updatedAt: "2026-12-31",
+    relatedPracticeArea: {
+      label: "Bicycle accident legal information",
+      path: "/el-paso-bicycle-accident-lawyers/"
+    },
+    relatedGuideSlugs: [
+      "el-paso-traffic-crash-statistics",
+      "how-to-get-texas-crash-report-el-paso",
+      "what-to-do-after-car-accident-el-paso"
+    ],
+    sections: [
+      {
+        heading: "Safer streets are a shared responsibility",
+        paragraphs: [
+          "Whether you walk to school, cycle for exercise, commute to work or drive across El Paso, every trip involves decisions that affect other people. Intersections, driveways, parking lots and low-light conditions deserve particular attention.",
+          "This guide is for El Pasoans before they ever need legal help. Use it with family members, riding groups, schools and community organizations. Safety comes first, regardless of who may ultimately be responsible for a crash."
+        ]
+      },
+      {
+        heading: "Before and during a bicycle ride",
+        paragraphs: [
+          "Prepare your bicycle and choose a route suited to your experience and the conditions. A bike lane or path does not eliminate the need to watch for turning vehicles, uneven pavement or other hazards."
+        ],
+        bullets: [
+          "Check the tires, brakes and lights before leaving; wear a helmet that fits correctly.",
+          "Travel in the direction of traffic, use designated bike lanes when appropriate and obey traffic signs and signals.",
+          "Communicate turns and stops clearly; avoid sudden movements around traffic.",
+          "Use a front light and rear light or reflector at night, and make yourself easier to see with reflective or bright clothing.",
+          "Stay alert for opening vehicle doors, turning cars and vehicles coming out of driveways."
+        ]
+      },
+      {
+        heading: "Walking and crossing streets",
+        paragraphs: [
+          "Use sidewalks and marked crossing points where available. At a crossing, check every approaching lane, including traffic that may be turning. Do not rely on a signal alone to confirm that vehicles have stopped.",
+          "If an obstacle blocks a sidewalk or crossing, choose a safe alternative rather than stepping unexpectedly into moving traffic."
+        ],
+        bullets: [
+          "Follow pedestrian crossing signals and watch for vehicles entering or leaving parking areas.",
+          "When walking where there is no sidewalk, use the safest available route facing oncoming traffic.",
+          "At night, choose well-lit routes and wear visible clothing when possible.",
+          "Keep distractions to a minimum, particularly near intersections and school zones."
+        ]
+      },
+      {
+        heading: "What drivers can do to protect people walking and cycling",
+        paragraphs: [
+          "Stay attentive at intersections and driveways, slow down near crossings, and allow space for cyclists to navigate around road hazards. Before turning or opening a vehicle door, check for people approaching alongside you.",
+          "Wait until you can pass safely rather than squeezing past a cyclist. Watch carefully behind stopped vehicles and buses, where people crossing may be hidden from view."
+        ]
+      },
+      {
+        heading: "Report unsafe streets and sidewalks in El Paso",
+        paragraphs: [
+          "For non-emergency concerns within the City of El Paso, the official EP 311 service accepts reports about streetlights, signs, traffic signals, pavement and sidewalk obstructions or repairs. Use the official city link in the sources below to find the appropriate reporting options.",
+          "Provide the street or intersection, a brief description and a safe photograph if one is available. Keep the service request number for follow-up. The City may need to determine which agency is responsible for the roadway. Use 911 for an emergency, not 311."
+        ]
+      },
+      {
+        heading: "What to do after a bicycle or pedestrian crash",
+        paragraphs: [
+          "Call 911 when someone is injured or there is an immediate danger. Get to a safe place if you can, follow emergency responders' instructions and seek appropriate medical care. Evidence collection should never delay urgent assistance.",
+          "If it can be done safely, note the location, time and direction of travel, and obtain the names and contact information of witnesses and involved drivers. Do not follow a driver who leaves the scene; share the information you have with police."
+        ],
+        bullets: [
+          "Save photographs, recordings and relevant messages without entering an unsafe roadway.",
+          "Keep damaged equipment, medical documentation and receipts.",
+          "Record the responding agency and incident or report number if available.",
+          "Use the official TxDOT crash records process to request an available report if you are eligible. Not every incident has a report.",
+          "If injuries, insurance coverage or responsibility are disputed, consider speaking with a qualified Texas attorney."
+        ]
+      },
+      {
+        heading: "A checklist to share with family and community groups",
+        paragraphs: [
+          "Before leaving: check equipment, plan a safe route and stay visible. During the trip: remain attentive, communicate clearly and give other road users room. If a crash happens: prioritize safety, request help, preserve records when safe and use official reporting channels.",
+          "Our related El Paso traffic crash report provides citywide motor vehicle crash context. Its totals are not bicycle-only or pedestrian-only figures, and they do not establish fault or predict individual risk."
+        ]
+      }
+    ],
+    faqs: [
+      {
+        question: "Where can I report a damaged crosswalk or sidewalk in El Paso?",
+        answer: "Use the official City of El Paso 311 service for non-emergency infrastructure concerns. The city provides phone and online reporting options. Call 911 for an emergency."
+      },
+      {
+        question: "How can I obtain a crash report?",
+        answer: "Use the TxDOT crash reports and records resource or contact the investigating agency. Reports may be available to eligible requesters, and fees may apply. Keep your incident number."
+      },
+      {
+        question: "Does being outside a marked crosswalk automatically determine fault?",
+        answer: "No single detail necessarily determines legal responsibility. Applicable law, traffic controls and the circumstances of the collision matter. Obtain individual legal advice if responsibility is disputed."
+      },
+      {
+        question: "Can a community group share this guide?",
+        answer: "Yes. Share the public guide link with families, cycling groups and community organizations. No registration or attorney inquiry is required to read it."
+      }
+    ],
+    sources: [
+      {
+        name: "TxDOT - Bicycle safety",
+        url: "https://www.txdot.gov/safety/bicycle-pedestrian-safety/bicycle-safety.html"
+      },
+      {
+        name: "TxDOT - Pedestrian safety",
+        url: "https://www.txdot.gov/safety/bicycle-pedestrian-safety/pedestrian-safety.html"
+      },
+      {
+        name: "TxDOT - Bicycle laws and regulations FAQ",
+        url: "https://www.txdot.gov/safety/bicycle-pedestrian-safety/laws-regulations-faq.html"
+      },
+      {
+        name: "NHTSA - Bicycle safety",
+        url: "https://www.nhtsa.gov/road-safety/bicycle-safety"
+      },
+      {
+        name: "City of El Paso - EP 311",
+        url: "https://www.elpasotexas.gov/311"
+      },
+      {
+        name: "City of El Paso - Online 311 requests",
+        url: "https://ep311anon.elpasotexas.gov/"
+      },
+      {
+        name: "TxDOT - Crash reports and records",
+        url: "https://www.txdot.gov/data-maps/crash-reports-records.html"
       }
     ]
   },

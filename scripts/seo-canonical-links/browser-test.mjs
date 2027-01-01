@@ -27,6 +27,9 @@ const samples = [
   '/el-paso-car-accident-lawyers/',
   '/el-paso-drug-crimes-lawyers/',
   '/el-paso-criminal-defense-lawyers/',
+  '/guides/el-paso-bicycle-pedestrian-safety/',
+  '/guides/el-paso-traffic-crash-statistics/',
+  '/el-paso-pedestrian-accident-lawyers/',
   '/firm/bill-d-hicks',
   '/firm/carter-law-firm',
 ];
@@ -186,6 +189,22 @@ try {
           links.some(value => value?.includes('/el-paso-family-law-lawyers'))) {
         throw Error('Guardianship Family Law link regression');
       }
+    }
+    if (["/guides/","/guides/el-paso-traffic-crash-statistics/","/el-paso-bicycle-accident-lawyers/","/el-paso-pedestrian-accident-lawyers/","/community-legal-resources/"].includes(path) && !links.includes("/guides/el-paso-bicycle-pedestrian-safety/")) {
+      throw Error(path + ": missing community safety guide link");
+    }
+    if (path === "/guides/el-paso-bicycle-pedestrian-safety/") {
+      if (await page.locator("h1").textContent() !== "El Paso Bicycle and Pedestrian Safety Guide" ||
+          await page.locator('link[rel="canonical"]').count() !== 1 ||
+          await page.locator('link[rel="canonical"]').getAttribute("href") !== "https://www.elpasosbestlawyers.com/guides/el-paso-bicycle-pedestrian-safety/" ||
+          await page.locator('meta[property="og:url"]').getAttribute("content") !== "https://www.elpasosbestlawyers.com/guides/el-paso-bicycle-pedestrian-safety/" ||
+          await page.getByRole("heading",{name:"Find legal help in El Paso",exact:true}).count() !== 0) {
+        throw Error("Safety guide content or canonical regression");
+      }
+      for (const href of ["/el-paso-bicycle-accident-lawyers/","/el-paso-pedestrian-accident-lawyers/","/el-paso-personal-injury-lawyers/","/community-legal-resources/","/guides/el-paso-traffic-crash-statistics/","/guides/how-to-get-texas-crash-report-el-paso/","/guides/what-to-do-after-car-accident-el-paso/","https://www.txdot.gov/safety/bicycle-pedestrian-safety/bicycle-safety.html","https://www.txdot.gov/safety/bicycle-pedestrian-safety/pedestrian-safety.html","https://www.txdot.gov/safety/bicycle-pedestrian-safety/laws-regulations-faq.html","https://www.nhtsa.gov/road-safety/bicycle-safety","https://www.elpasotexas.gov/311","https://ep311anon.elpasotexas.gov/","https://www.txdot.gov/data-maps/crash-reports-records.html"]) {
+        if (!links.includes(href)) throw Error("Missing safety resource: " + href);
+      }
+      console.log("PASS: community safety guide content, sources and links");
     }
     const bad = links.filter(value=>normalizeLink(value,paths)!==value);
     if (bad.length) throw Error(path+': noncanonical rendered links '+JSON.stringify([...new Set(bad)]));

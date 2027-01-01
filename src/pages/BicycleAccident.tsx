@@ -321,6 +321,11 @@ export default function BicycleAccident() {
           </p>
           <ul className="mt-5 list-disc space-y-3 pl-6 text-slate-200">
             <li>
+              <Link to="/guides/el-paso-bicycle-pedestrian-safety/" className="font-semibold text-amber-400 hover:underline">
+                El Paso bicycle and pedestrian safety guide
+              </Link>
+            </li>
+            <li>
               <Link to="/guides/how-to-get-texas-crash-report-el-paso/" className="font-semibold text-amber-400 hover:underline">
                 How to get a Texas crash report in El Paso
               </Link>

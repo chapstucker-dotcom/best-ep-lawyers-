@@ -915,5 +915,12 @@
     "source_type": "guide-article",
     "source_file": "data/articles.ts",
     "component": null
+  },
+  {
+    "path": "/guides/el-paso-bicycle-pedestrian-safety",
+    "existing_html": false,
+    "source_type": "guide-article",
+    "source_file": "data/articles.ts",
+    "component": null
   }
 ]
