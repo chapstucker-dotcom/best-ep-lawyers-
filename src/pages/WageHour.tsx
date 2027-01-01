@@ -72,6 +72,17 @@ export default function WageHour() {
             <p>El Paso workers may encounter wage disputes involving minimum wage, unpaid time, overtime, payroll practices, deductions, commissions, bonuses, final pay, or worker classification. The analysis may depend on job duties, compensation method, hours worked, employer records, agreements, and applicable federal or Texas law.</p>
             <p>Wage and hour matters can arise across industries including construction, transportation and logistics, hospitality, retail, healthcare, manufacturing, professional services, and other El Paso workplaces. Preserving payroll records and workplace communications can help an attorney evaluate the issues involved.</p>
             <p>If unpaid overtime or a specific pay dispute is the central issue, visit the{" "}<Link to="/el-paso-overtime-pay-disputes-lawyers/" className="font-semibold text-amber-400 hover:underline">El Paso Overtime & Pay Dispute Lawyers</Link>{" "}directory for a more focused comparison.</p>
+            <p>
+              If your concern is unequal compensation potentially based on
+              sex, rather than simply unpaid wages, explore our{" "}
+              <Link
+                to="/el-paso-sex-discrimination-lawyers/"
+                className="font-semibold text-amber-400 hover:underline"
+              >
+                El Paso sex discrimination and equal pay resources
+              </Link>{" "}
+              to understand related employment discrimination issues.
+            </p>
           </div>
         </section>
 

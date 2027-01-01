@@ -27,6 +27,7 @@ const samples = [
   '/el-paso-workplace-discrimination-lawyers/',
   '/el-paso-age-discrimination-lawyers/',
   '/el-paso-overtime-pay-disputes-lawyers/',
+  '/el-paso-sex-discrimination-lawyers/',
   '/el-paso-employment-lawyers/',
   '/el-paso-wage-hour-lawyers/',
   '/el-paso-guardianship-lawyers/',
@@ -305,6 +306,16 @@ try {
     }
 
     const employmentRequiredLinks = {
+      '/el-paso-sex-discrimination-lawyers/': [
+        '/el-paso-employment-lawyers/',
+        '/el-paso-workplace-discrimination-lawyers/',
+        '/el-paso-wage-hour-lawyers/',
+        '/el-paso-retaliation-lawyers/',
+        '/es/abogados-de-derecho-laboral-el-paso/',
+        'https://www.eeoc.gov/equal-paycompensation-discrimination',
+        'https://www.eeoc.gov/sex-based-discrimination',
+        'https://www.twc.texas.gov/programs/civil-rights/employment-discrimination',
+      ],
       '/el-paso-age-discrimination-lawyers/': [
         '/el-paso-employment-lawyers/',
         '/el-paso-workplace-discrimination-lawyers/',
@@ -320,14 +331,17 @@ try {
         'https://www.twc.texas.gov/programs/wage-and-hour/texas-payday-law',
       ],
       '/el-paso-employment-lawyers/': [
+        '/el-paso-sex-discrimination-lawyers/',
         '/el-paso-age-discrimination-lawyers/',
         '/el-paso-overtime-pay-disputes-lawyers/',
       ],
       '/el-paso-wage-hour-lawyers/': [
+        '/el-paso-sex-discrimination-lawyers/',
         '/el-paso-overtime-pay-disputes-lawyers/',
         '/guides/unpaid-wages-el-paso-texas/',
       ],
       '/el-paso-workplace-discrimination-lawyers/': [
+        '/el-paso-sex-discrimination-lawyers/',
         '/el-paso-age-discrimination-lawyers/',
       ],
     };
@@ -351,6 +365,12 @@ try {
         (await page.locator('#overtime-claim-options').count() !== 1 ||
          await page.locator('#overtime-inquiry').count() !== 1)) {
       throw Error("Overtime resources or inquiry section missing");
+    }
+
+
+    if (path === '/el-paso-sex-discrimination-lawyers/' &&
+        await page.locator('#equal-pay-discrimination').count() !== 1) {
+      throw Error("Equal pay education section missing");
     }
 
     if (path === '/el-paso-criminal-defense-lawyers/') {

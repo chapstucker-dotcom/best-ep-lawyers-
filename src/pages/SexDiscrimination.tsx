@@ -118,6 +118,129 @@ export default function SexDiscrimination() {
               </ul>
             </section>
 
+            <section id="equal-pay-discrimination">
+              <h2 className="text-3xl font-bold">
+                Gender Discrimination and Equal Pay Violations in El Paso
+              </h2>
+
+              <div className="mt-4 space-y-5 leading-8 text-slate-700">
+                <p>
+                  Gender or sex discrimination may affect compensation,
+                  promotions, hiring decisions, assignments, benefits and
+                  other employment opportunities. The federal Equal Pay Act
+                  and Title VII of the Civil Rights Act provide protections
+                  against certain forms of employment discrimination.
+                </p>
+
+                <h3 className="text-xl font-semibold text-slate-900">
+                  Understanding the Equal Pay Act
+                </h3>
+
+                <p>
+                  The Equal Pay Act addresses sex-based wage differences
+                  between employees performing substantially equal work in
+                  the same establishment. The analysis considers actual job
+                  responsibilities, required skills, effort and working
+                  conditions rather than job titles alone.
+                </p>
+
+                <p>
+                  Compensation can include salaries, hourly wages, bonuses,
+                  overtime compensation and benefits. A pay difference does
+                  not automatically establish unlawful discrimination.
+                  Applicable exceptions, compensation policies and the
+                  employer&apos;s explanation may affect the legal analysis.
+                </p>
+
+                <h3 className="text-xl font-semibold text-slate-900">
+                  Potential Compensation Discrimination Concerns
+                </h3>
+
+                <ul className="list-disc space-y-3 pl-6">
+                  <li>Different pay for substantially equal responsibilities.</li>
+                  <li>Potential sex-based differences in raises or bonuses.</li>
+                  <li>Unequal access to higher-paying assignments or promotions.</li>
+                  <li>Compensation decisions potentially affected by pregnancy or sex-based stereotypes.</li>
+                  <li>Possible retaliation after reporting compensation discrimination.</li>
+                </ul>
+
+                <h3 className="text-xl font-semibold text-slate-900">
+                  Records That May Help Explain a Pay Dispute
+                </h3>
+
+                <ul className="list-disc space-y-3 pl-6">
+                  <li>Your pay statements and compensation agreements.</li>
+                  <li>Job descriptions and actual responsibilities.</li>
+                  <li>Available salary ranges and promotion announcements.</li>
+                  <li>Performance evaluations and compensation communications.</li>
+                  <li>Dates of complaints and subsequent employment decisions.</li>
+                </ul>
+
+                <p>
+                  Preserve records you are lawfully permitted to access.
+                  Avoid accessing restricted employee or company information.
+                </p>
+
+                <h3 className="text-xl font-semibold text-slate-900">
+                  Equal Pay Claims and Unpaid Wage Claims
+                </h3>
+
+                <p>
+                  Compensation discrimination and unpaid wages are distinct
+                  legal concerns, although they may overlap. Workers whose
+                  primary concern is unpaid overtime, withheld commissions
+                  or missing wages can also explore our{" "}
+                  <Link
+                    to="/el-paso-wage-hour-lawyers/"
+                    className="font-semibold text-blue-700 hover:underline"
+                  >
+                    El Paso wage and hour resources
+                  </Link>.
+                </p>
+
+                <h3 className="text-xl font-semibold text-slate-900">
+                  Official Employment Discrimination Resources
+                </h3>
+
+                <p>
+                  Equal Pay Act and other employment discrimination claims
+                  can involve different filing requirements and deadlines.
+                  Consult an appropriate agency or qualified employment
+                  attorney promptly about your circumstances.
+                </p>
+
+                <ul className="list-disc space-y-3 pl-6">
+                  <li>
+                    <a
+                      href="https://www.eeoc.gov/equal-paycompensation-discrimination"
+                      target="_blank" rel="noopener noreferrer"
+                      className="font-semibold text-blue-700 underline"
+                    >
+                      EEOC: Equal Pay and Compensation Discrimination
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="https://www.eeoc.gov/sex-based-discrimination"
+                      target="_blank" rel="noopener noreferrer"
+                      className="font-semibold text-blue-700 underline"
+                    >
+                      EEOC: Sex-Based Discrimination
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="https://www.twc.texas.gov/programs/civil-rights/employment-discrimination"
+                      target="_blank" rel="noopener noreferrer"
+                      className="font-semibold text-blue-700 underline"
+                    >
+                      Texas Workforce Commission: Employment Discrimination
+                    </a>
+                  </li>
+                </ul>
+              </div>
+            </section>
+
             <section>
               <h2 className="text-3xl font-bold">
                 What to Bring When Speaking With an Attorney
@@ -174,7 +297,7 @@ export default function SexDiscrimination() {
               </h2>
 
               <p className="mt-3 leading-7 text-slate-700">
-                El Paso&apos;s Best Lawyers helps consumers compare local
+                El Paso&apos;s Best Lawyers helps El Pasoans compare local
                 attorneys by practice area. Review attorney experience,
                 services, and firm information before deciding whom to contact.
               </p>
@@ -186,6 +309,21 @@ export default function SexDiscrimination() {
               <h2 className="text-xl font-bold">Related Practice Areas</h2>
 
               <div className="mt-4 flex flex-col gap-3">
+                <Link
+                  to="/es/abogados-de-derecho-laboral-el-paso/"
+                  lang="es"
+                  className="font-medium text-blue-700 hover:underline"
+                >
+                  Informaci&oacute;n en espa&ntilde;ol: derecho laboral
+                </Link>
+
+                <Link
+                  to="/el-paso-retaliation-lawyers/"
+                  className="font-medium text-blue-700 hover:underline"
+                >
+                  Workplace Retaliation
+                </Link>
+
                 <Link
                   to="/el-paso-employment-lawyers"
                   className="font-medium text-blue-700 hover:underline"
@@ -251,7 +389,7 @@ export default function SexDiscrimination() {
           </p>
 
           <p className="mt-3 text-xs text-slate-500">
-            Last updated September 1, 2026.
+            Last updated December 31, 2026.
           </p>
         </div>
       </section>

@@ -247,6 +247,7 @@ export default function EmploymentLaw() {
             <Link to="/el-paso-wrongful-termination-lawyers" className="rounded-lg border border-slate-600 px-4 py-3 hover:border-amber-400">Wrongful Termination Lawyers</Link>
             <Link to="/el-paso-workplace-discrimination-lawyers" className="rounded-lg border border-slate-600 px-4 py-3 hover:border-amber-400">Workplace Discrimination Lawyers</Link>
             <Link to="/el-paso-age-discrimination-lawyers/" className="rounded-lg border border-slate-600 px-4 py-3 hover:border-amber-400">Age Discrimination Lawyers</Link>
+            <Link to="/el-paso-sex-discrimination-lawyers/" className="rounded-lg border border-slate-600 px-4 py-3 hover:border-amber-400">Sex Discrimination &amp; Equal Pay Lawyers</Link>
             <Link to="/el-paso-wage-hour-lawyers" className="rounded-lg border border-slate-600 px-4 py-3 hover:border-amber-400">Wage & Hour Lawyers</Link>
             <Link to="/el-paso-retaliation-lawyers" className="rounded-lg border border-slate-600 px-4 py-3 hover:border-amber-400">Retaliation Lawyers</Link>
             <Link to="/el-paso-sexual-harassment-lawyers" className="rounded-lg border border-slate-600 px-4 py-3 hover:border-amber-400">Sexual Harassment Lawyers</Link>
