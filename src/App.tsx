@@ -13,7 +13,6 @@ import { AdminRoute } from "./components/AdminRoute";
 
 
 
-import SpanishLegalPage from "./pages/SpanishLegalPage";
 
 
 
@@ -60,6 +59,32 @@ import SpanishLegalPage from "./pages/SpanishLegalPage";
 
 import { practiceAreaPaths } from "./data/practiceAreaPaths";
 import { deferPracticeAreaPage } from "./routes/deferredPracticeAreaPages";
+
+function deferSpanishPage(
+  path: string,
+  topic: "immigration" | "employment" | "family" | "criminal" | "car"
+) {
+  return deferPracticeAreaPage([path], async () => {
+    const { default: Page } = await import("./pages/SpanishLegalPage");
+    return { default: () => <Page topic={topic} /> };
+  });
+}
+
+const SpanishImmigration = deferSpanishPage(
+  "/es/abogados-de-inmigracion-el-paso", "immigration"
+);
+const SpanishEmployment = deferSpanishPage(
+  "/es/abogados-de-derecho-laboral-el-paso", "employment"
+);
+const SpanishFamily = deferSpanishPage(
+  "/es/abogados-de-derecho-familiar-el-paso", "family"
+);
+const SpanishCriminal = deferSpanishPage(
+  "/es/abogados-de-defensa-penal-el-paso", "criminal"
+);
+const SpanishCar = deferSpanishPage(
+  "/es/abogados-de-accidentes-de-auto-el-paso", "car"
+);
 const Login = deferPracticeAreaPage(["/login"], () => import("./pages/Login"));
 const Signup = deferPracticeAreaPage(["/signup"], () => import("./pages/Signup"));
 const Pricing = deferPracticeAreaPage(["/pricing"], () => import("./pages/Pricing"));
@@ -280,11 +305,11 @@ export default function App() {
         <Route path="/" element={<Index />} />
         <Route path="/privacy" element={<Privacy />} />
         <Route path="/terms" element={<Terms />} />
-        <Route path="/es/abogados-de-inmigracion-el-paso" element={<SpanishLegalPage topic="immigration" />} />
-        <Route path="/es/abogados-de-derecho-laboral-el-paso" element={<SpanishLegalPage topic="employment" />} />
-        <Route path="/es/abogados-de-derecho-familiar-el-paso" element={<SpanishLegalPage topic="family" />} />
-        <Route path="/es/abogados-de-defensa-penal-el-paso" element={<SpanishLegalPage topic="criminal" />} />
-        <Route path="/es/abogados-de-accidentes-de-auto-el-paso" element={<SpanishLegalPage topic="car" />} />
+        <Route path="/es/abogados-de-inmigracion-el-paso" element={<SpanishImmigration />} />
+        <Route path="/es/abogados-de-derecho-laboral-el-paso" element={<SpanishEmployment />} />
+        <Route path="/es/abogados-de-derecho-familiar-el-paso" element={<SpanishFamily />} />
+        <Route path="/es/abogados-de-defensa-penal-el-paso" element={<SpanishCriminal />} />
+        <Route path="/es/abogados-de-accidentes-de-auto-el-paso" element={<SpanishCar />} />
 
         <Route
           path="/el-paso-personal-injury-lawyers"

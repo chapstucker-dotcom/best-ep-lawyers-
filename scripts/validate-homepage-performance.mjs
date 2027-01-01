@@ -1,4 +1,4 @@
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
 import assert from 'node:assert/strict';
 
@@ -31,4 +31,19 @@ console.log('Homepage initial JS gzip: ' + gzip.toFixed(1) + ' KiB (baseline: 31
 console.log('Raw reduction: ' + (100*(1-raw/1134.5)).toFixed(1) + '%');
 console.log('Gzip reduction: ' + (100*(1-gzip/311.8)).toFixed(1) + '%');
 assert(raw <= 1050 && gzip <= 300, 'Homepage JavaScript budget exceeded (1050 KiB raw / 300 KiB gzip)');
+const spanishMarker = 'En una comunidad fronteriza como El Paso';
+
+assert(
+    !buffers.some(data => data.toString('utf8').includes(spanishMarker)),
+    'Spanish legal content is still included in initial homepage JavaScript'
+);
+
+assert(
+    readdirSync('dist/assets')
+        .filter(name => name.endsWith('.js'))
+        .some(name => readFileSync('dist/assets/' + name, 'utf8').includes(spanishMarker)),
+    'Deferred Spanish legal content is missing from the build'
+);
+
+console.log('PASS: SPANISH LEGAL CONTENT DEFERRED FROM HOMEPAGE');
 console.log('PASS: HOMEPAGE PERFORMANCE BUDGET, GUIDE LINKS AND HERO PRIORITY');

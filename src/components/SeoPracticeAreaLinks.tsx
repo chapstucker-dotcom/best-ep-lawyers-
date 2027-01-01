@@ -77,6 +77,7 @@ export default function SeoPracticeAreaLinks() {
                 key={path}
                 to={path}
                 hrefLang="es-US"
+                reloadDocument
                 className="rounded-lg border border-slate-300 bg-white px-4 py-2 font-semibold text-[#021B45] hover:border-[#D4A62A]"
               >
                 {label}

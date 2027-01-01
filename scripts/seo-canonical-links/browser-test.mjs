@@ -18,6 +18,8 @@ const samples = [
   '/es/abogados-de-derecho-laboral-el-paso/',
   '/es/abogados-de-derecho-familiar-el-paso/',
   '/es/abogados-de-defensa-penal-el-paso/',
+  '/es/abogados-de-inmigracion-el-paso/',
+  '/es/abogados-de-accidentes-de-auto-el-paso/',
   '/el-paso-workplace-discrimination-lawyers/',
   '/el-paso-guardianship-lawyers/',
   '/el-paso-construction-accident-lawyers/',
@@ -65,7 +67,7 @@ try {
         root.querySelector('h1') && root.querySelector('a[href]');
     },{},{timeout:20000});
     await page.waitForTimeout(400);
-    if (['/el-paso-drug-crimes-lawyers/', '/el-paso-drunk-driving-accident-lawyers/', '/el-paso-workers-compensation-lawyers/', '/el-paso-construction-accident-lawyers/', '/el-paso-bicycle-accident-lawyers/', '/el-paso-workplace-discrimination-lawyers/', '/es/abogados-de-defensa-penal-el-paso/', '/es/abogados-de-derecho-familiar-el-paso/', '/es/abogados-de-derecho-laboral-el-paso/'].includes(path)) {
+    if (path.startsWith('/es/') || ['/el-paso-drug-crimes-lawyers/', '/el-paso-drunk-driving-accident-lawyers/', '/el-paso-workers-compensation-lawyers/', '/el-paso-construction-accident-lawyers/', '/el-paso-bicycle-accident-lawyers/', '/el-paso-workplace-discrimination-lawyers/', '/es/abogados-de-defensa-penal-el-paso/', '/es/abogados-de-derecho-familiar-el-paso/', '/es/abogados-de-derecho-laboral-el-paso/'].includes(path)) {
       const expected = 'https://www.elpasosbestlawyers.com' + path;
       const canonical = page.locator('link[rel="canonical"]');
       if (await canonical.count() !== 1 ||
@@ -77,6 +79,27 @@ try {
       }
     }
     const links = await page.locator('a[href]').evaluateAll(anchors=>anchors.map(a=>a.getAttribute('href')));
+    const spanishSections = {
+      '/es/abogados-de-inmigracion-el-paso/': 'inmigracion-educacion-es',
+      '/es/abogados-de-derecho-laboral-el-paso/': 'derecho-laboral-educacion-es',
+      '/es/abogados-de-derecho-familiar-el-paso/': 'derecho-familiar-educacion-es',
+      '/es/abogados-de-defensa-penal-el-paso/': 'defensa-penal-educacion-es',
+      '/es/abogados-de-accidentes-de-auto-el-paso/': 'pasos-accidente-es'
+    };
+
+    if (path.startsWith('/es/')) {
+      if (
+        await page.locator('html').getAttribute('lang') !== 'es' ||
+        await page.locator('main[lang="es"]').count() !== 1 ||
+        await page.locator('#' + spanishSections[path]).count() !== 1 ||
+        await page.locator('#consulta-es').count() !== 1
+      ) {
+        throw Error('Deferred Spanish route failed: ' + path);
+      }
+
+      console.log('PASS: Deferred Spanish route ' + path);
+    }
+
     if (path.startsWith('/firm/')) {
       const records = JSON.parse(readFileSync('src/data/firmSeoMetadata.json', 'utf8'));
       const expected = records[path.split('/').pop()];
@@ -170,6 +193,27 @@ try {
       throw Error(path+': hydration error '+JSON.stringify(errors));
     }
     console.log('PASS: rendered canonical links '+path);
+    if (path === '/') {
+      const target = '/es/abogados-de-accidentes-de-auto-el-paso/';
+
+      await page.locator(
+        '#homepage-spanish-legal-resources a[href="' + target + '"]'
+      ).click();
+
+      await page.waitForURL(base + target);
+      await page.locator('#pasos-accidente-es').waitFor();
+
+      if (
+        await page.locator('html').getAttribute('lang') !== 'es' ||
+        await page.locator('link[rel="canonical"]').getAttribute('href') !==
+          'https://www.elpasosbestlawyers.com' + target
+      ) {
+        throw Error('Homepage Spanish language navigation failed');
+      }
+
+      console.log('PASS: Homepage Spanish language navigation');
+    }
+
     await page.close();
   }
 } finally {
