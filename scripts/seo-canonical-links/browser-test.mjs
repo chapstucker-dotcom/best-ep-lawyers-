@@ -88,6 +88,36 @@ async function checkPracticeSchema(page,path) {
   }
 }
 
+async function checkSpanishSchema(page,path) {
+  const url="https://www.elpasosbestlawyers.com"+path;
+  const script=page.locator("script#spanish-legal-schema");
+
+  await script.waitFor({state:"attached"});
+
+  const graph=JSON.parse(await script.textContent())["@graph"];
+  const p=graph.find(n=>n["@type"]==="WebPage");
+  const b=graph.find(n=>n["@type"]==="BreadcrumbList");
+
+  const name=(await page.locator("h1").textContent())
+    .trim().replace(/\s+/g," ");
+
+  if(
+    await script.count()!==1 ||
+    graph.length!==2 ||
+    p?.["@id"]!==url+"#webpage" ||
+    p.url!==url ||
+    p.inLanguage!=="es-US" ||
+    p.name!==name ||
+    p.breadcrumb?.["@id"]!==b?.["@id"] ||
+    b?.itemListElement?.[0]?.name!=="Inicio" ||
+    b?.itemListElement?.[1]?.item!==url ||
+    await page.locator("script#practice-area-schema").count()!==0 ||
+    await page.locator('link[rel="canonical"]').getAttribute("href")!==url
+  ) {
+    throw Error("Rendered Spanish graph mismatch: "+path);
+  }
+}
+
 const root = resolve('dist');
 const types = {'.html':'text/html', '.js':'application/javascript', '.css':'text/css',
   '.json':'application/json', '.svg':'image/svg+xml', '.png':'image/png',
@@ -293,6 +323,12 @@ try {
     } else if(await page.locator("script#practice-area-schema").count()) {
       throw Error("Practice-area schema leaked onto "+path);
     }
+    if(path.startsWith("/es/")) {
+      await checkSpanishSchema(page,path);
+      console.log("PASS: rendered Spanish schema "+path);
+    } else if(await page.locator("script#spanish-legal-schema").count()) {
+      throw Error("Spanish schema leaked onto "+path);
+    }
     const bad = links.filter(value=>normalizeLink(value,paths)!==value);
     if (bad.length) throw Error(path+': noncanonical rendered links '+JSON.stringify([...new Set(bad)]));
     if (errors.some(e=>/hydration|hydrating|server[- ]rendered html|text content does not match|react error #(?:418|423|425)/i.test(e))) {
@@ -308,6 +344,7 @@ try {
 
       await page.waitForURL(base + target);
       await page.locator('#pasos-accidente-es').waitFor();
+      await checkSpanishSchema(page,target);
 
       if (
         await page.locator('html').getAttribute('lang') !== 'es' ||

@@ -1,8 +1,17 @@
 import PracticeAreaFirmDirectory from "../components/PracticeAreaFirmDirectory";
+import PracticeAreaStructuredData from "../components/PracticeAreaStructuredData";
 import LeadCaptureForm from "../components/LeadCaptureForm";
 import type { PracticeAreaPageData } from "../data/practiceAreaPages";
 
 type Topic = "immigration" | "car" | "criminal" | "family" | "employment";
+
+const spanishPaths: Record<Topic, string> = {
+  immigration: "/es/abogados-de-inmigracion-el-paso/",
+  car: "/es/abogados-de-accidentes-de-auto-el-paso/",
+  criminal: "/es/abogados-de-defensa-penal-el-paso/",
+  family: "/es/abogados-de-derecho-familiar-el-paso/",
+  employment: "/es/abogados-de-derecho-laboral-el-paso/"
+};
 const config = {
   immigration: {
     path: "/el-paso-immigration-lawyers", shortTitle: "Immigration", practiceArea: "Immigration",
@@ -367,6 +376,7 @@ export default function SpanishLegalPage({ topic }: { topic: Topic }) {
   };
   return (
     <main lang="es" style={{ minHeight: "100vh", background: "#0f172a", color: "#f8fafc", padding: "32px 20px", fontFamily: "Arial, sans-serif" }}>
+      <PracticeAreaStructuredData path={spanishPaths[topic]} name={data.heading} language="es-US" />
       <div style={{ maxWidth: 1100, margin: "0 auto" }}>
         <nav aria-label="Idioma" style={{ textAlign: "right", marginBottom: 32 }}>
           <a href={data.english} style={{ color: "#fbbf24", fontWeight: 700 }}>English</a>
