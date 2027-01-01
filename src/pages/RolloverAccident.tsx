@@ -1,3 +1,4 @@
+import PracticeAreaStructuredData from "../components/PracticeAreaStructuredData";
 import { Link } from "react-router-dom";
 import { useSeo } from "../hooks/use-seo";
 
@@ -25,6 +26,7 @@ export default function RolloverAccident() {
             El Paso, Texas
           </p>
 
+          <PracticeAreaStructuredData path={"/el-paso-rollover-accident-lawyers"} name={"Best Rollover Accident Lawyers in El Paso, TX"} />
           <h1 className="max-w-4xl text-4xl font-bold leading-tight md:text-6xl">
             Best Rollover Accident Lawyers in El Paso, TX
           </h1>

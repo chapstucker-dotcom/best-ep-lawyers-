@@ -1,3 +1,4 @@
+import PracticeAreaStructuredData from "../components/PracticeAreaStructuredData";
 import { Link } from "react-router-dom";
 import { useSeo } from "../hooks/use-seo";
 
@@ -17,6 +18,7 @@ export default function HitAndRunAccident() {
             El Paso&apos;s Best Lawyers
           </p>
 
+          <PracticeAreaStructuredData path={"/el-paso-hit-and-run-accident-lawyers"} name={"El Paso Hit-and-Run Accident Lawyers"} />
           <h1 className="max-w-4xl text-4xl font-bold leading-tight md:text-6xl">
             El Paso Hit-and-Run Accident Lawyers
           </h1>

@@ -1,3 +1,4 @@
+import PracticeAreaStructuredData from "../components/PracticeAreaStructuredData";
 import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import {
@@ -67,7 +68,8 @@ const MergingAccident = () => {
                 El Paso, Texas
               </div>
 
-              <h1 className="text-4xl font-bold tracking-tight md:text-6xl">
+              <PracticeAreaStructuredData path={"/el-paso-merging-accident-lawyers"} name={"Best Merging Accident Lawyers in El Paso, TX"} />
+          <h1 className="text-4xl font-bold tracking-tight md:text-6xl">
                 Best Merging Accident Lawyers in El Paso, TX
               </h1>
 

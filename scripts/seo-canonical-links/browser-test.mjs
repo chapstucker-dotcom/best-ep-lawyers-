@@ -52,6 +52,42 @@ async function checkGuideSchema(page,path) {
     throw Error("Rendered guide schema mismatch: "+path);
   }
 }
+async function checkPracticeSchema(page,path) {
+  const url="https://www.elpasosbestlawyers.com"+path;
+
+  await page.waitForFunction(expected=>{
+    try {
+      const script=document.querySelector("script#practice-area-schema");
+      return JSON.parse(script?.textContent||"{}")["@graph"]?.some(
+        n=>n["@type"]==="WebPage" && n.url===expected
+      );
+    } catch {return false;}
+  },url,{timeout:20000});
+
+  await page.waitForFunction(
+    expected=>document.querySelector('link[rel="canonical"]')?.getAttribute("href")===expected,
+    url
+  );
+
+  const script=page.locator("script#practice-area-schema");
+  const graph=JSON.parse(await script.textContent())["@graph"];
+  const p=graph.find(n=>n["@type"]==="WebPage");
+  const b=graph.find(n=>n["@type"]==="BreadcrumbList");
+  const name=(await page.locator("h1").textContent()).trim().replace(/\s+/g," ");
+
+  if(
+    await script.count()!==1 ||
+    graph.length!==2 ||
+    p?.["@id"]!==url+"#webpage" ||
+    p.name!==name ||
+    p.breadcrumb?.["@id"]!==b?.["@id"] ||
+    b?.itemListElement?.[1]?.item!==url ||
+    await page.locator('link[rel="canonical"]').count()!==1
+  ) {
+    throw Error("Rendered practice-area graph mismatch: "+path);
+  }
+}
+
 const root = resolve('dist');
 const types = {'.html':'text/html', '.js':'application/javascript', '.css':'text/css',
   '.json':'application/json', '.svg':'image/svg+xml', '.png':'image/png',
@@ -251,6 +287,12 @@ try {
       console.log("PASS: rendered guide schema "+path);
     }
     if (path==="/guides/" && await page.locator("script#guide-article-schema").count()) throw Error("Schema leaked onto guide index");
+    if(path.startsWith("/el-paso-")) {
+      await checkPracticeSchema(page,path);
+      console.log("PASS: rendered practice-area schema "+path);
+    } else if(await page.locator("script#practice-area-schema").count()) {
+      throw Error("Practice-area schema leaked onto "+path);
+    }
     const bad = links.filter(value=>normalizeLink(value,paths)!==value);
     if (bad.length) throw Error(path+': noncanonical rendered links '+JSON.stringify([...new Set(bad)]));
     if (errors.some(e=>/hydration|hydrating|server[- ]rendered html|text content does not match|react error #(?:418|423|425)/i.test(e))) {
@@ -299,6 +341,27 @@ try {
       }
 
       console.log("PASS: firm schema removed on navigation");
+    }
+    if(path==="/el-paso-personal-injury-lawyers/") {
+      const target="/el-paso-car-accident-lawyers/";
+
+      await page.locator('a[href="'+target+'"]:visible').first().click();
+      await page.waitForURL(base+target);
+      await checkPracticeSchema(page,target);
+
+      await page.goBack();
+      await page.waitForURL(base+path);
+      await checkPracticeSchema(page,path);
+
+      await page.locator('nav[aria-label="Breadcrumb"] a[href="/"]').click();
+      await page.waitForURL(base+"/");
+      await page.locator("#homepage-spanish-legal-resources").waitFor();
+
+      if(await page.locator("script#practice-area-schema").count()) {
+        throw Error("Stale practice-area schema on homepage");
+      }
+
+      console.log("PASS: practice-area graph changes on navigation and is removed on exit");
     }
     await page.close();
   }

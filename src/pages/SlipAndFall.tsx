@@ -1,3 +1,4 @@
+import PracticeAreaStructuredData from "../components/PracticeAreaStructuredData";
 import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import LeadCaptureForm from "../components/LeadCaptureForm";
@@ -142,57 +143,9 @@ export default function SlipAndFall() {
     }
     canonicalTag.href = canonical;
 
-    const schemaId = "slip-and-fall-seo-schema";
-    document.getElementById(schemaId)?.remove();
-    const schema = document.createElement("script");
-    schema.id = schemaId;
-    schema.type = "application/ld+json";
-    schema.text = JSON.stringify({
-      "@context": "https://schema.org",
-      "@graph": [
-        {
-          "@type": "WebPage",
-          "@id": canonical,
-          url: canonical,
-          name: title,
-          description,
-          isPartOf: {
-            "@type": "WebSite",
-            name: "El Paso's Best Lawyers",
-            url: "https://www.elpasosbestlawyers.com",
-          },
-          breadcrumb: { "@id": `${canonical}#breadcrumb` },
-        },
-        {
-          "@type": "BreadcrumbList",
-          "@id": `${canonical}#breadcrumb`,
-          itemListElement: [
-            { "@type": "ListItem", position: 1, name: "Home", item: "https://www.elpasosbestlawyers.com" },
-            {
-              "@type": "ListItem",
-              position: 2,
-              name: "Personal Injury",
-              item: "https://www.elpasosbestlawyers.com/el-paso-personal-injury-lawyers",
-            },
-            { "@type": "ListItem", position: 3, name: "Slip and Fall Lawyers", item: canonical },
-          ],
-        },
-        {
-          "@type": "FAQPage",
-          mainEntity: faqs.map((faq) => ({
-            "@type": "Question",
-            name: faq.q,
-            acceptedAnswer: { "@type": "Answer", text: faq.a },
-          })),
-        },
-      ],
-    });
-    document.head.appendChild(schema);
-
     return () => {
       document.title = previousTitle;
       cleanups.forEach((cleanup) => cleanup());
-      document.getElementById(schemaId)?.remove();
       if (!canonicalExisted) canonicalTag?.remove();
       else if (previousCanonical !== null) canonicalTag?.setAttribute("href", previousCanonical);
     };
@@ -219,6 +172,7 @@ export default function SlipAndFall() {
           <p style={{ color: "#fbbf24", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: "12px" }}>
             El Paso Premises Liability Directory
           </p>
+          <PracticeAreaStructuredData path={"/el-paso-slip-and-fall-lawyers"} name={"Best Slip and Fall Lawyers in El Paso, TX"} />
           <h1 style={{ color: "#fbbf24", fontSize: "56px", marginBottom: "24px", lineHeight: 1.1 }}>
             Best Slip and Fall Lawyers in El Paso, TX
           </h1>

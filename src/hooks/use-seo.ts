@@ -50,7 +50,8 @@ export function useSeo({
       ? title
       : `${title} | El Paso's Best Lawyers`;
 
-    const canonicalUrl = `${SITE_URL}${path}`;
+    const canonicalPath = /^\/el-paso-[a-z0-9-]+\/?$/.test(path) ? path.replace(/\/+$/, "") + "/" : path;
+    const canonicalUrl = `${SITE_URL}${canonicalPath}`;
 
     document.title = fullTitle;
 

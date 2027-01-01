@@ -1,3 +1,4 @@
+import PracticeAreaStructuredData from "../components/PracticeAreaStructuredData";
 import { useSeo } from "../hooks/use-seo";
 import { Link } from "react-router-dom";
 import LeadCaptureForm from "../components/LeadCaptureForm";
@@ -51,7 +52,8 @@ export default function OvertimePayDisputes() {
           El Paso Employment Law Directory
         </p>
 
-        <h1 className="max-w-5xl text-4xl font-medium leading-tight text-amber-400 md:text-6xl">
+        <PracticeAreaStructuredData path={"/el-paso-overtime-pay-disputes-lawyers"} name={"Overtime & Pay Dispute Lawyers in El Paso, TX"} />
+          <h1 className="max-w-5xl text-4xl font-medium leading-tight text-amber-400 md:text-6xl">
           Overtime & Pay Dispute Lawyers in El Paso, TX
         </h1>
 

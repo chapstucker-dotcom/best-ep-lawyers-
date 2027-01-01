@@ -1,3 +1,4 @@
+import PracticeAreaStructuredData from "../components/PracticeAreaStructuredData";
 import { useEffect } from "react";
 
 import LeadCaptureForm from "../components/LeadCaptureForm";
@@ -147,73 +148,8 @@ export default function CriminalDefense() {
     }
 
     canonical.href = canonicalUrl;
+    setProperty("og:url", canonicalUrl);
 
-    const schema = {
-      "@context": "https://schema.org",
-      "@graph": [
-        {
-          "@type": "WebPage",
-          "@id": `${canonicalUrl}#webpage`,
-          url: canonicalUrl,
-          name: title,
-          description,
-          isPartOf: {
-            "@type": "WebSite",
-            name: "El Paso's Best Lawyers",
-            url: "https://www.elpasosbestlawyers.com/",
-          },
-          about: {
-            "@type": "Thing",
-            name: "Criminal Defense Lawyers in El Paso, Texas",
-          },
-        },
-        {
-          "@type": "BreadcrumbList",
-          itemListElement: [
-            {
-              "@type": "ListItem",
-              position: 1,
-              name: "Home",
-              item: "https://www.elpasosbestlawyers.com/",
-            },
-            {
-              "@type": "ListItem",
-              position: 2,
-              name: "Criminal Defense Lawyers",
-              item: canonicalUrl,
-            },
-          ],
-        },
-        {
-          "@type": "FAQPage",
-          mainEntity: faqs.map((faq) => ({
-            "@type": "Question",
-            name: faq.q,
-            acceptedAnswer: {
-              "@type": "Answer",
-              text: faq.a,
-            },
-          })),
-        },
-      ],
-    };
-
-    let script = document.getElementById(
-      "criminal-defense-seo-schema"
-    ) as HTMLScriptElement | null;
-
-    if (!script) {
-      script = document.createElement("script");
-      script.id = "criminal-defense-seo-schema";
-      script.type = "application/ld+json";
-      document.head.appendChild(script);
-    }
-
-    script.text = JSON.stringify(schema);
-
-    return () => {
-      document.getElementById("criminal-defense-seo-schema")?.remove();
-    };
   }, []);
 
   return (
@@ -249,6 +185,7 @@ export default function CriminalDefense() {
             El Paso Criminal Defense Lawyer Directory
           </p>
 
+          <PracticeAreaStructuredData path={"/el-paso-criminal-defense-lawyers"} name={"Criminal Defense Lawyers in El Paso, TX"} />
           <h1
             style={{
               color: "#fbbf24",

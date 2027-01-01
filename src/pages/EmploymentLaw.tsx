@@ -1,3 +1,4 @@
+import PracticeAreaStructuredData from "../components/PracticeAreaStructuredData";
 import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import PracticeAreaFirmDirectory from "../components/PracticeAreaFirmDirectory";
@@ -125,61 +126,9 @@ export default function EmploymentLaw() {
     }
     canonicalTag.href = canonical;
 
-    const schemaId = "employment-law-seo-schema";
-    document.getElementById(schemaId)?.remove();
-    const schema = document.createElement("script");
-    schema.id = schemaId;
-    schema.type = "application/ld+json";
-    schema.text = JSON.stringify({
-      "@context": "https://schema.org",
-      "@graph": [
-        {
-          "@type": "WebPage",
-          "@id": canonical,
-          url: canonical,
-          name: title,
-          description,
-          isPartOf: {
-            "@type": "WebSite",
-            name: "El Paso's Best Lawyers",
-            url: "https://www.elpasosbestlawyers.com",
-          },
-          breadcrumb: { "@id": `${canonical}#breadcrumb` },
-        },
-        {
-          "@type": "BreadcrumbList",
-          "@id": `${canonical}#breadcrumb`,
-          itemListElement: [
-            {
-              "@type": "ListItem",
-              position: 1,
-              name: "Home",
-              item: "https://www.elpasosbestlawyers.com",
-            },
-            {
-              "@type": "ListItem",
-              position: 2,
-              name: "Employment Lawyers",
-              item: canonical,
-            },
-          ],
-        },
-        {
-          "@type": "FAQPage",
-          mainEntity: faqs.map(([q, a]) => ({
-            "@type": "Question",
-            name: q,
-            acceptedAnswer: { "@type": "Answer", text: a },
-          })),
-        },
-      ],
-    });
-    document.head.appendChild(schema);
-
     return () => {
       document.title = previousTitle;
       cleanups.forEach((cleanup) => cleanup());
-      document.getElementById(schemaId)?.remove();
 
       if (!canonicalExisted) canonicalTag?.remove();
       else if (previousCanonical !== null) canonicalTag?.setAttribute("href", previousCanonical);
@@ -193,7 +142,8 @@ export default function EmploymentLaw() {
           El Paso Employment Lawyer Directory
         </p>
 
-        <h1 className="max-w-5xl text-4xl font-medium leading-tight text-amber-400 md:text-6xl">
+        <PracticeAreaStructuredData path={"/el-paso-employment-lawyers"} name={"Best Employment Lawyers in El Paso, TX"} />
+          <h1 className="max-w-5xl text-4xl font-medium leading-tight text-amber-400 md:text-6xl">
           Best Employment Lawyers in El Paso, TX
         </h1>
 

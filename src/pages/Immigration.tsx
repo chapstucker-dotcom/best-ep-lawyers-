@@ -1,3 +1,4 @@
+import PracticeAreaStructuredData from "../components/PracticeAreaStructuredData";
 import PracticeAreaFirmDirectory from "../components/PracticeAreaFirmDirectory";
 import type { PracticeAreaPageData } from "../data/practiceAreaPages";
 import LeadCaptureForm from "../components/LeadCaptureForm";
@@ -90,6 +91,7 @@ export default function Immigration() {
             El Paso Immigration Lawyer Directory
           </p>
 
+          <PracticeAreaStructuredData path={"/el-paso-immigration-lawyers"} name={"Best Immigration Lawyers in El Paso, TX"} />
           <h1
             style={{
               color: "#fbbf24",

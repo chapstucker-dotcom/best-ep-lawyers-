@@ -1,3 +1,4 @@
+import PracticeAreaStructuredData from "../components/PracticeAreaStructuredData";
 import { useEffect } from "react";
 import LeadCaptureForm from "../components/LeadCaptureForm";
 import PracticeAreaFirmDirectory from "../components/PracticeAreaFirmDirectory";
@@ -184,74 +185,8 @@ import type { PracticeAreaPageData } from "../data/practiceAreaPages";
 
     canonicalTag.href = canonical;
 
-    const schemaId = "truck-accident-seo-schema";
-    document.getElementById(schemaId)?.remove();
-
-    const schema = document.createElement("script");
-    schema.id = schemaId;
-    schema.type = "application/ld+json";
-    schema.text = JSON.stringify({
-      "@context": "https://schema.org",
-      "@graph": [
-        {
-          "@type": "WebPage",
-          "@id": canonical,
-          url: canonical,
-          name: title,
-          description,
-          isPartOf: {
-            "@type": "WebSite",
-            name: "El Paso's Best Lawyers",
-            url: "https://www.elpasosbestlawyers.com/",
-          },
-          breadcrumb: {
-            "@id": `${canonical}#breadcrumb`,
-          },
-        },
-        {
-          "@type": "BreadcrumbList",
-          "@id": `${canonical}#breadcrumb`,
-          itemListElement: [
-            {
-              "@type": "ListItem",
-              position: 1,
-              name: "Home",
-              item: "https://www.elpasosbestlawyers.com/",
-            },
-            {
-              "@type": "ListItem",
-              position: 2,
-              name: "Personal Injury",
-              item:
-                "https://www.elpasosbestlawyers.com/el-paso-personal-injury-lawyers/",
-            },
-            {
-              "@type": "ListItem",
-              position: 3,
-              name: "Truck Accident Lawyers",
-              item: canonical,
-            },
-          ],
-        },
-        {
-          "@type": "FAQPage",
-          mainEntity: faqs.map((faq) => ({
-            "@type": "Question",
-            name: faq.q,
-            acceptedAnswer: {
-              "@type": "Answer",
-              text: faq.a,
-            },
-          })),
-        },
-      ],
-    });
-
-    document.head.appendChild(schema);
-
     return () => {
       document.title = previousTitle;
-      document.getElementById(schemaId)?.remove();
     };
   }, []);
 
@@ -291,6 +226,7 @@ import type { PracticeAreaPageData } from "../data/practiceAreaPages";
             EL PASO TRUCK ACCIDENT LAWYERS
           </div>
 
+          <PracticeAreaStructuredData path={"/el-paso-truck-accident-lawyers"} name={"Truck Accident Lawyers in El Paso, TX"} />
           <h1
             style={{
               fontSize: "clamp(42px, 7vw, 64px)",

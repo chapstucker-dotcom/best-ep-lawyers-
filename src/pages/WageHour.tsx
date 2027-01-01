@@ -1,3 +1,4 @@
+import PracticeAreaStructuredData from "../components/PracticeAreaStructuredData";
 import { Link } from "react-router-dom";
 import LeadCaptureForm from "../components/LeadCaptureForm";
 import { useSeo } from "../hooks/use-seo";
@@ -30,7 +31,8 @@ export default function WageHour() {
     <main className="min-h-screen bg-[#0b1529] text-white">
       <section className="mx-auto max-w-6xl px-6 py-16 md:py-20">
         <p className="mb-4 text-sm font-bold uppercase tracking-[0.12em] text-amber-400">El Paso Employment Law Directory</p>
-        <h1 className="max-w-5xl text-4xl font-medium leading-tight text-amber-400 md:text-6xl">Best Wage & Hour Lawyers in El Paso, TX</h1>
+        <PracticeAreaStructuredData path={"/el-paso-wage-hour-lawyers"} name={"Best Wage & Hour Lawyers in El Paso, TX"} />
+          <h1 className="max-w-5xl text-4xl font-medium leading-tight text-amber-400 md:text-6xl">Best Wage & Hour Lawyers in El Paso, TX</h1>
         <p className="mt-7 max-w-5xl text-xl leading-8 text-slate-100">Compare El Paso wage and hour lawyers and employment attorneys handling minimum wage, unpaid wages, overtime, off-the-clock work, misclassification, payroll deductions, commissions, final pay, and retaliation connected to wage complaints.</p>
         <p className="mt-5 max-w-5xl leading-7 text-slate-300">Wage and hour disputes can involve how time is recorded, how workers are classified, what compensation was promised or required, and whether all wages were paid. This directory helps users compare participating El Paso employment attorneys for wage-related matters.</p>
 

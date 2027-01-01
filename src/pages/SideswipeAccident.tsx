@@ -1,3 +1,4 @@
+import PracticeAreaStructuredData from "../components/PracticeAreaStructuredData";
 import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { ArrowLeft, CheckCircle, Scale, Car, AlertTriangle } from "lucide-react";
@@ -46,7 +47,8 @@ export default function SideswipeAccident() {
               El Paso Personal Injury Lawyers
             </p>
 
-            <h1 className="text-4xl font-bold leading-tight sm:text-5xl lg:text-6xl">
+            <PracticeAreaStructuredData path={"/el-paso-sideswipe-accident-lawyers"} name={"Best Sideswipe Accident Lawyers in El Paso, TX"} />
+          <h1 className="text-4xl font-bold leading-tight sm:text-5xl lg:text-6xl">
               Best Sideswipe Accident Lawyers in El Paso, TX
             </h1>
 

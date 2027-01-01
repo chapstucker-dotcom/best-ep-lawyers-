@@ -1,3 +1,4 @@
+import PracticeAreaStructuredData from "../components/PracticeAreaStructuredData";
 import { Link } from "react-router-dom";
 import { useSeo } from "../hooks/use-seo";
 
@@ -51,7 +52,8 @@ export default function WrongfulTermination() {
           El Paso Wrongful Termination Lawyer Directory
         </p>
 
-        <h1 className="max-w-5xl text-4xl font-medium leading-tight text-amber-400 md:text-6xl">
+        <PracticeAreaStructuredData path={"/el-paso-wrongful-termination-lawyers"} name={"Best Wrongful Termination Lawyers in El Paso, TX"} />
+          <h1 className="max-w-5xl text-4xl font-medium leading-tight text-amber-400 md:text-6xl">
           Best Wrongful Termination Lawyers in El Paso, TX
         </h1>
 

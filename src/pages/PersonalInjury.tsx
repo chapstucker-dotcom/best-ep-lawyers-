@@ -1,3 +1,4 @@
+import PracticeAreaStructuredData from "../components/PracticeAreaStructuredData";
 import { useEffect } from "react";
 import { Link } from "react-router-dom";
 
@@ -214,73 +215,8 @@ export default function PersonalInjury() {
     }
 
     canonical.href = canonicalUrl;
+    setProperty("og:url", canonicalUrl);
 
-    const schema = {
-      "@context": "https://schema.org",
-      "@graph": [
-        {
-          "@type": "WebPage",
-          "@id": `${canonicalUrl}#webpage`,
-          url: canonicalUrl,
-          name: title,
-          description,
-          isPartOf: {
-            "@type": "WebSite",
-            name: "El Paso's Best Lawyers",
-            url: "https://www.elpasosbestlawyers.com/",
-          },
-          about: {
-            "@type": "Thing",
-            name: "Personal Injury Lawyers in El Paso, Texas",
-          },
-        },
-        {
-          "@type": "BreadcrumbList",
-          itemListElement: [
-            {
-              "@type": "ListItem",
-              position: 1,
-              name: "Home",
-              item: "https://www.elpasosbestlawyers.com/",
-            },
-            {
-              "@type": "ListItem",
-              position: 2,
-              name: "Personal Injury Lawyers",
-              item: canonicalUrl,
-            },
-          ],
-        },
-        {
-          "@type": "FAQPage",
-          mainEntity: faqs.map((faq) => ({
-            "@type": "Question",
-            name: faq.question,
-            acceptedAnswer: {
-              "@type": "Answer",
-              text: faq.answer,
-            },
-          })),
-        },
-      ],
-    };
-
-    let script = document.getElementById(
-      "personal-injury-seo-schema"
-    ) as HTMLScriptElement | null;
-
-    if (!script) {
-      script = document.createElement("script");
-      script.id = "personal-injury-seo-schema";
-      script.type = "application/ld+json";
-      document.head.appendChild(script);
-    }
-
-    script.text = JSON.stringify(schema);
-
-    return () => {
-      document.getElementById("personal-injury-seo-schema")?.remove();
-    };
   }, []);
 
   const scrollToFirms = () => {
@@ -315,7 +251,8 @@ export default function PersonalInjury() {
               El Paso, Texas Attorney Directory
             </p>
 
-            <h1 className="text-4xl font-extrabold leading-tight text-amber-400 md:text-6xl">
+            <PracticeAreaStructuredData path={"/el-paso-personal-injury-lawyers"} name={"Compare Personal Injury Lawyers in El Paso, TX"} />
+          <h1 className="text-4xl font-extrabold leading-tight text-amber-400 md:text-6xl">
               Compare Personal Injury Lawyers in El Paso, TX
             </h1>
 

@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import PracticeAreaStructuredData from "./PracticeAreaStructuredData";
 import { Link } from "react-router-dom";
 import {
   ArrowRight,
@@ -90,74 +91,6 @@ export default function PracticeAreaTemplate({ page }: Props) {
 
     canonicalTag.href = canonical;
 
-    const schemaId = "practice-area-schema";
-    document.getElementById(schemaId)?.remove();
-
-    const schema = document.createElement("script");
-    schema.id = schemaId;
-    schema.type = "application/ld+json";
-    schema.text = JSON.stringify({
-      "@context": "https://schema.org",
-      "@graph": [
-        {
-          "@type": "WebPage",
-          "@id": canonical,
-          url: canonical,
-          name: title,
-          description,
-          dateModified: page.lastUpdated || undefined,
-          isPartOf: {
-            "@type": "WebSite",
-            name: "El Paso's Best Lawyers",
-            url: SITE_URL,
-          },
-          breadcrumb: {
-            "@id": `${canonical}#breadcrumb`,
-          },
-        },
-        {
-          "@type": "BreadcrumbList",
-          "@id": `${canonical}#breadcrumb`,
-          itemListElement: [
-            {
-              "@type": "ListItem",
-              position: 1,
-              name: "Home",
-              item: SITE_URL,
-            },
-            {
-              "@type": "ListItem",
-              position: 2,
-              name: "Practice Areas",
-              item: `${SITE_URL}/#practice-areas`,
-            },
-            {
-              "@type": "ListItem",
-              position: 3,
-              name: page.shortTitle,
-              item: canonical,
-            },
-          ],
-        },
-        {
-          "@type": "FAQPage",
-          mainEntity: page.faqs.map((faq) => ({
-            "@type": "Question",
-            name: faq.question,
-            acceptedAnswer: {
-              "@type": "Answer",
-              text: faq.answer,
-            },
-          })),
-        },
-      ],
-    });
-
-    document.head.appendChild(schema);
-
-    return () => {
-      document.getElementById(schemaId)?.remove();
-    };
   }, [page]);
 
   const firmsId = `${slugify(page.shortTitle)}-firms`;
@@ -189,6 +122,7 @@ export default function PracticeAreaTemplate({ page }: Props) {
 
   return (
     <main className="min-h-screen bg-slate-50 text-slate-900">
+      <PracticeAreaStructuredData path={page.path} name={page.title} />
       <section className="bg-[#07162f] text-white">
         <div className="mx-auto max-w-7xl px-6 py-5">
           <nav

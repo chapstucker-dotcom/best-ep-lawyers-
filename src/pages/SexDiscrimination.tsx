@@ -1,3 +1,4 @@
+import PracticeAreaStructuredData from "../components/PracticeAreaStructuredData";
 import { useSeo } from "../hooks/use-seo";
 import { Link } from "react-router-dom";
 
@@ -56,6 +57,7 @@ export default function SexDiscrimination() {
             El Paso Employment Law
           </p>
 
+          <PracticeAreaStructuredData path={"/el-paso-sex-discrimination-lawyers"} name={"Best Sex Discrimination Lawyers in El Paso, TX"} />
           <h1 className="max-w-4xl text-4xl font-bold leading-tight md:text-6xl">
             Best Sex Discrimination Lawyers in El Paso, TX
           </h1>

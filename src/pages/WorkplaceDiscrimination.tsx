@@ -1,3 +1,4 @@
+import PracticeAreaStructuredData from "../components/PracticeAreaStructuredData";
 import LeadCaptureForm from "../components/LeadCaptureForm";
 import { useSeo } from "../hooks/use-seo";
 
@@ -89,7 +90,8 @@ export default function WorkplaceDiscrimination() {
           El Paso Employment Law Directory
         </p>
 
-        <h1
+        <PracticeAreaStructuredData path={"/el-paso-workplace-discrimination-lawyers"} name={"Best Workplace Discrimination Lawyers in El Paso, TX"} />
+          <h1
           style={{
             color: "#fbbf24",
             fontSize: "56px",

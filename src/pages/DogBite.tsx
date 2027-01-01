@@ -1,3 +1,4 @@
+import PracticeAreaStructuredData from "../components/PracticeAreaStructuredData";
 import LeadCaptureForm from "../components/LeadCaptureForm";
 import { useSeo } from "../hooks/use-seo";
 
@@ -68,6 +69,7 @@ export default function DogBite() {
             El Paso Dog Bite Lawyer Directory
           </p>
 
+          <PracticeAreaStructuredData path={"/el-paso-dog-bite-lawyers"} name={"Best Dog Bite Lawyers in El Paso, TX"} />
           <h1
             style={{
               color: "#fbbf24",

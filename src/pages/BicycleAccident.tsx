@@ -1,3 +1,4 @@
+import PracticeAreaStructuredData from "../components/PracticeAreaStructuredData";
 import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import PracticeAreaFirmDirectory from "../components/PracticeAreaFirmDirectory";
@@ -140,74 +141,8 @@ export default function BicycleAccident() {
 
     canonicalTag.href = canonical;
 
-    const schemaId = "bicycle-accident-seo-schema";
-    document.getElementById(schemaId)?.remove();
-
-    const schema = document.createElement("script");
-    schema.id = schemaId;
-    schema.type = "application/ld+json";
-    schema.text = JSON.stringify({
-      "@context": "https://schema.org",
-      "@graph": [
-        {
-          "@type": "WebPage",
-          "@id": canonical,
-          url: canonical,
-          name: title,
-          description,
-          isPartOf: {
-            "@type": "WebSite",
-            name: "El Paso's Best Lawyers",
-            url: "https://www.elpasosbestlawyers.com",
-          },
-          breadcrumb: {
-            "@id": `${canonical}#breadcrumb`,
-          },
-        },
-        {
-          "@type": "BreadcrumbList",
-          "@id": `${canonical}#breadcrumb`,
-          itemListElement: [
-            {
-              "@type": "ListItem",
-              position: 1,
-              name: "Home",
-              item: "https://www.elpasosbestlawyers.com",
-            },
-            {
-              "@type": "ListItem",
-              position: 2,
-              name: "Personal Injury",
-              item:
-                "https://www.elpasosbestlawyers.com/el-paso-personal-injury-lawyers/",
-            },
-            {
-              "@type": "ListItem",
-              position: 3,
-              name: "Bicycle Accident Lawyers",
-              item: canonical,
-            },
-          ],
-        },
-        {
-          "@type": "FAQPage",
-          mainEntity: faqs.map((faq) => ({
-            "@type": "Question",
-            name: faq.question,
-            acceptedAnswer: {
-              "@type": "Answer",
-              text: faq.answer,
-            },
-          })),
-        },
-      ],
-    });
-
-    document.head.appendChild(schema);
-
     return () => {
       document.title = previousTitle;
-      document.getElementById(schemaId)?.remove();
     };
   }, []);
 
@@ -218,7 +153,8 @@ export default function BicycleAccident() {
           El Paso Bicycle Accident Lawyer Directory
         </p>
 
-        <h1 className="max-w-5xl text-4xl font-medium leading-tight text-amber-400 md:text-6xl">
+        <PracticeAreaStructuredData path={"/el-paso-bicycle-accident-lawyers"} name={"Best Bicycle Accident Lawyers in El Paso, TX"} />
+          <h1 className="max-w-5xl text-4xl font-medium leading-tight text-amber-400 md:text-6xl">
           Best Bicycle Accident Lawyers in El Paso, TX
         </h1>
 
