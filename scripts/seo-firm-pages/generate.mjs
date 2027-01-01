@@ -33,11 +33,11 @@ const escapeHtml = value => String(value ?? '').replace(/&/g,'&amp;').replace(/<
 const meta = (html, selector, replacement, label) => {
   const matches = html.match(selector) ?? [];
   if (matches.length !== 1) throw new Error(`Expected exactly one ${label}; found ${matches.length}`);
-  return html.replace(selector, replacement);
+  return html.replace(selector, () => replacement);
 };
 try {
-  await build({ entryPoints:[join(cwd,'src/data/exclusiveShowcases.ts')], bundle:true, platform:'node', format:'esm', outfile:bundle, logLevel:'silent', external:[] });
-  const { getLocalExclusiveShowcase, getLocalShowcasePracticeAreaLink } = await import(pathToFileURL(bundle).href + `?v=${Date.now()}`);
+  await build({ stdin:{contents:'export * from "./src/data/exclusiveShowcases.ts"; export * from "./src/lib/firmProfileStructuredData.ts";',resolveDir:cwd,sourcefile:'firm-schema-entry.ts',loader:'ts'}, bundle:true, platform:'node', format:'esm', outfile:bundle, logLevel:'silent', external:[] });
+  const { getLocalExclusiveShowcase, getLocalShowcasePracticeAreaLink, buildFirmProfileSchema, normalizeFirmWebsite, serializeFirmProfileSchema } = await import(pathToFileURL(bundle).href + `?v=${Date.now()}`);
   const template = readFileSync(join(dist,'index.html'),'utf8');
   for (const id of ids) {
     let firm;
@@ -73,6 +73,9 @@ try {
     if (!title || !description || !title.includes('El Paso')) {
       throw new Error('Invalid local firm metadata: ' + id);
     }
+    const profileDescription = firm.description.trim();
+    const website = normalizeFirmWebsite(firm.website);
+    const schema = serializeFirmProfileSchema(buildFirmProfileSchema(id, name, profileDescription, firm.website));
     const canonical = `${base}/firm/${id}`;
     const categories = Array.isArray(firm.categories) ? firm.categories.filter(v=>typeof v==='string') : [];
     const specialties = Array.isArray(firm.specialties) ? firm.specialties.filter(v=>typeof v==='string') : [];
@@ -89,7 +92,7 @@ try {
     for (const [property,value] of [['twitter:title',title],['twitter:description',description]]) {
       html = meta(html, new RegExp(`<meta\\s+name="${property}"\\s+content="[\\s\\S]*?"\\s*\\/>`,'gi'), `<meta name="${property}" content="${escapeHtml(value)}" />`,property);
     }
-    const content = `<main data-firm-seo="${escapeHtml(id)}"><h1>${escapeHtml(name)}</h1><p>${escapeHtml(firm.description)}</p>${address?`<p>${escapeHtml(address)}</p>`:''}${categories.length?`<h2>Practice areas</h2><p>${escapeHtml(categories.join(', '))}</p>`:''}${specialties.length?`<h2>Legal services</h2><p>${escapeHtml(specialties.join(', '))}</p>`:''}${related?`<nav aria-label="Related practice area"><a href="${escapeHtml(related.path)}">${escapeHtml(related.label)}</a></nav>`:""}</main>`;
+    const content = `<main data-firm-seo="${escapeHtml(id)}"><h1>${escapeHtml(name)}</h1><p>${escapeHtml(profileDescription)}</p>${website?`<p><a href="${escapeHtml(website)}">Firm website</a></p>`:""}${address?`<p>${escapeHtml(address)}</p>`:''}${categories.length?`<h2>Practice areas</h2><p>${escapeHtml(categories.join(', '))}</p>`:''}${specialties.length?`<h2>Legal services</h2><p>${escapeHtml(specialties.join(', '))}</p>`:''}${related?`<nav aria-label="Related practice area"><a href="${escapeHtml(related.path)}">${escapeHtml(related.label)}</a></nav>`:""}<script type="application/ld+json" id="firm-profile-schema">${schema}</script></main>`;
     html = meta(html, /<div id="root">[\s\S]*?<\/div>(?=\s*<script|\s*<\/body>)/g, `<div id="root">${content}</div>`, 'root');
     const outdir = join(dist,'firm',id);
     mkdirSync(outdir,{recursive:true});

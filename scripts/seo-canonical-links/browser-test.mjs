@@ -122,7 +122,28 @@ try {
       console.log('PASS: Deferred Spanish route ' + path);
     }
 
+    if (!path.startsWith('/firm/') && await page.locator("script#firm-profile-schema").count()) {
+      throw Error("Firm schema leaked onto " + path);
+    }
     if (path.startsWith('/firm/')) {
+      const url = "https://www.elpasosbestlawyers.com" + path;
+      const schema = page.locator("script#firm-profile-schema");
+      await schema.waitFor({state:"attached"});
+      const graph = JSON.parse(await schema.textContent())["@graph"];
+      const firm = graph.find(n=>n["@type"]==="LegalService");
+      const webpage = graph.find(n=>n["@type"]==="WebPage");
+
+      if (await schema.count()!==1 || graph.length!==2 ||
+          firm?.["@id"]!==url+"#firm" ||
+          firm.name!==(await page.locator("h1").textContent()).trim() ||
+          webpage?.["@id"]!==url+"#webpage" ||
+          webpage.url!==url ||
+          webpage.mainEntity?.["@id"]!==firm["@id"] ||
+          firm.mainEntityOfPage?.["@id"]!==webpage["@id"]) {
+        throw Error("Rendered firm schema mismatch: " + path);
+      }
+
+      console.log("PASS: rendered firm schema " + path);
       const records = JSON.parse(readFileSync('src/data/firmSeoMetadata.json', 'utf8'));
       const expected = records[path.split('/').pop()];
       if (await page.title() !== expected.title ||
@@ -267,6 +288,17 @@ try {
       await page.getByRole("heading",{name:"Texas Law Guides for El Paso Residents",exact:true}).waitFor();
       if(await page.locator("script#guide-article-schema").count()!==0) throw Error("Stale schema after guide navigation");
       console.log("PASS: guide schema changes on navigation and is removed on exit");
+    }
+    if (path === "/firm/carter-law-firm") {
+      await page.locator('a[href="/"]').first().click();
+      await page.waitForURL(base+"/");
+      await page.locator("#homepage-spanish-legal-resources").waitFor();
+
+      if (await page.locator("script#firm-profile-schema").count()) {
+        throw Error("Stale firm schema after navigation");
+      }
+
+      console.log("PASS: firm schema removed on navigation");
     }
     await page.close();
   }

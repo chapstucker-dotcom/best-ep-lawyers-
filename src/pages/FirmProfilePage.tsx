@@ -52,6 +52,7 @@ import { trackEvent } from "@/services/analyticsService";
 
 import { getLocalExclusiveShowcase, getLocalShowcasePracticeAreaLink } from "../data/exclusiveShowcases";
 import { useSeo } from "../hooks/use-seo";
+import { buildFirmProfileSchema, serializeFirmProfileSchema } from "../lib/firmProfileStructuredData";
 import firmSeoMetadata from "../data/firmSeoMetadata.json";
 
 const approvedFirmSeo: Record<string, {
@@ -530,6 +531,10 @@ export default function FirmProfilePage() {
     publicFirm.blurb?.trim() ||
     "";
 
+  const firmSchema = id && curatedSeo && currentSeoFirm && indexableProfile
+    ? buildFirmProfileSchema(id, publicFirm.name, firmDescription, publicFirm.website)
+    : null;
+
   const firmLogo =
     publicFirm.logo_url?.trim() ||
     publicFirm.logo?.trim() ||
@@ -806,6 +811,9 @@ export default function FirmProfilePage() {
 
   return (
     <main className="min-h-screen bg-[#F8FAFC] pb-24">
+      {firmSchema && (
+        <script id="firm-profile-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeFirmProfileSchema(firmSchema) }} />
+      )}
       <PublicProfileNavigation />
 
       <div className="mx-auto max-w-[1440px] overflow-hidden bg-white shadow-sm">
