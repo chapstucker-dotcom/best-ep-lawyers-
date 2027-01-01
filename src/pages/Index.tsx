@@ -6,8 +6,8 @@ import { AppProvider } from '@/contexts/AppContext';
 
 const Index: React.FC = () => {
   useSeo({
-    title: "Best Lawyers in El Paso, TX | El Paso's Best Lawyers",
-    description: "Find El Paso lawyers, compare legal professionals, explore local legal resources, and make informed decisions about your legal needs.",
+    title: "El Paso Lawyers & Legal Resources | El Paso's Best Lawyers",
+    description: "Find and compare El Paso, TX lawyers by practice area. Explore English and Spanish legal information, attorney profiles and local community resources.",
     path: "/",
     robots: "index, follow, max-image-preview:large",
   });

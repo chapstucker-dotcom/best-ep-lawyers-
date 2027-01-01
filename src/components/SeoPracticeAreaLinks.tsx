@@ -16,6 +16,18 @@ const priorityLinks = [
   ["Civil Litigation Lawyers", "/el-paso-civil-litigation-lawyers"],
   ["Slip and Fall Lawyers", "/el-paso-slip-and-fall-lawyers"],
   ["Probation Violation Lawyers", "/el-paso-probation-violation-lawyers"],
+  ["Employment Lawyers", "/el-paso-employment-lawyers/"],
+  ["Estate Planning Lawyers", "/el-paso-estate-planning-lawyers/"],
+  ["Business Lawyers", "/el-paso-business-lawyers/"],
+  ["Real Estate Lawyers", "/el-paso-real-estate-lawyers/"],
+] as const;
+
+const spanishLinks = [
+  ["Accidentes de auto", "/es/abogados-de-accidentes-de-auto-el-paso/"],
+  ["Inmigración", "/es/abogados-de-inmigracion-el-paso/"],
+  ["Defensa penal", "/es/abogados-de-defensa-penal-el-paso/"],
+  ["Derecho familiar", "/es/abogados-de-derecho-familiar-el-paso/"],
+  ["Derecho laboral", "/es/abogados-de-derecho-laboral-el-paso/"],
 ] as const;
 
 export default function SeoPracticeAreaLinks() {
@@ -26,12 +38,12 @@ export default function SeoPracticeAreaLinks() {
           <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-[#021B45] text-[#D4A62A]">
             <Scale className="h-6 w-6" />
           </div>
-          <p className="mt-5 text-sm font-bold uppercase tracking-[0.18em] text-[#9A7212]">Popular El Paso Legal Searches</p>
+          <p className="mt-5 text-sm font-bold uppercase tracking-[0.18em] text-[#9A7212]">El Paso Legal Services</p>
           <h2 id="popular-legal-searches" className="mt-2 text-3xl font-bold text-[#021B45] sm:text-4xl">
             Find El Paso lawyers by the legal help you need
           </h2>
           <p className="mt-4 text-lg leading-8 text-slate-600">
-            Browse focused local directory pages to compare participating El Paso law firms and attorney profiles by practice area.
+            Explore local legal information, compare participating El Paso attorneys by practice area and learn what to consider when seeking legal assistance.
           </p>
         </div>
 
@@ -46,6 +58,31 @@ export default function SeoPracticeAreaLinks() {
               <ArrowRight className="h-4 w-4 shrink-0 transition group-hover:translate-x-1" />
             </Link>
           ))}
+        </div>
+
+        <div
+          id="homepage-spanish-legal-resources"
+          lang="es"
+          className="mt-10 rounded-xl border border-slate-200 bg-slate-50 p-6"
+        >
+          <h3 className="text-xl font-bold text-[#021B45]">
+            Información legal en español
+          </h3>
+          <p className="mt-2 text-slate-600">
+            Conozca sus opciones legales y encuentre abogados en El Paso, Texas.
+          </p>
+          <div className="mt-4 flex flex-wrap gap-3">
+            {spanishLinks.map(([label, path]) => (
+              <Link
+                key={path}
+                to={path}
+                hrefLang="es-US"
+                className="rounded-lg border border-slate-300 bg-white px-4 py-2 font-semibold text-[#021B45] hover:border-[#D4A62A]"
+              >
+                {label}
+              </Link>
+            ))}
+          </div>
         </div>
       </div>
     </section>

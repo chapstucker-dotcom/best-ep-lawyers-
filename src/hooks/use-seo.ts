@@ -56,6 +56,8 @@ export function useSeo({
 
     upsertMeta("description", description);
     upsertMeta("robots", robots);
+    upsertMeta("twitter:title", fullTitle);
+    upsertMeta("twitter:description", description);
 
     upsertProperty("og:type", "website");
     upsertProperty("og:title", fullTitle);

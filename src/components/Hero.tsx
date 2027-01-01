@@ -101,8 +101,8 @@ export default function Hero({ onSearch, searchValue, onSearchValueChange }: Her
         <div className="mx-auto max-w-[1050px] pb-10 pt-20 text-center sm:pt-24 lg:pb-12 lg:pt-28">
           <p className="mb-5 text-xs font-bold uppercase tracking-[0.28em] text-[#F6CB66] sm:text-sm">Built for El Paso. Built for You.</p>
           <h1 className="mx-auto max-w-[1200px] font-serif text-[clamp(2rem,4.6vw,4.25rem)] font-black leading-[1.12] tracking-[-0.025em] drop-shadow-[0_3px_18px_rgba(0,0,0,0.4)]">
-            Find the Right Lawyer for Your Legal Needs in{" "}
-            <span className="whitespace-nowrap">El Paso</span>
+            Find the Right Lawyer in{" "}
+            <span className="whitespace-nowrap">El Paso, Texas</span>
           </h1>
           <p className="mx-auto mt-6 max-w-[710px] text-sm leading-7 text-white/95 sm:text-lg">
             Discover local attorneys, understand your rights, explore legal education and connect with the resources that empower El Pasoans.
