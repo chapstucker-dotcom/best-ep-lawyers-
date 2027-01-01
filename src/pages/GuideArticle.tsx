@@ -1,4 +1,3 @@
-import { useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, ExternalLink } from 'lucide-react';
 import Footer from '@/components/Footer';
@@ -59,41 +58,6 @@ export default function GuideArticle() {
     canonical: Boolean(article),
   });
 
-  useEffect(() => {
-    if (!article) return;
-
-    const canonicalUrl =
-      `https://www.elpasosbestlawyers.com/guides/${article.slug}/`;
-
-    const script = document.createElement('script');
-    script.type = 'application/ld+json';
-    script.id = 'guide-article-schema';
-    script.text = JSON.stringify({
-      '@context': 'https://schema.org',
-      '@type': 'Article',
-      headline: article.title,
-      description: article.metaDescription,
-      dateModified: article.updatedAt,
-      datePublished: article.publishedAt ?? article.updatedAt,
-      author: {
-        '@type': 'Organization',
-        name: "El Paso's Best Lawyers",
-      },
-      publisher: {
-        '@type': 'Organization',
-        name: "El Paso's Best Lawyers",
-        url: 'https://www.elpasosbestlawyers.com/',
-      },
-      mainEntityOfPage: canonicalUrl,
-    });
-
-    document.getElementById('guide-article-schema')?.remove();
-    document.head.appendChild(script);
-
-    return () => {
-      script.remove();
-    };
-  }, [article]);
 
   if (!article) {
     return (
@@ -111,6 +75,53 @@ export default function GuideArticle() {
       </div>
     );
   }
+
+  const site = "https://www.elpasosbestlawyers.com";
+  const canonicalUrl = site + "/guides/" + article.slug + "/";
+  const organizationId = site + "/#organization";
+  const guideSchema = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": canonicalUrl + "#webpage",
+        url: canonicalUrl,
+        name: article.title,
+        description: article.metaDescription,
+        inLanguage: "en-US",
+        isPartOf: { "@id": site + "/#website" },
+        mainEntity: { "@id": canonicalUrl + "#article" },
+        breadcrumb: { "@id": canonicalUrl + "#breadcrumb" },
+      },
+      {
+        "@type": "Article",
+        "@id": canonicalUrl + "#article",
+        url: canonicalUrl,
+        headline: article.title,
+        description: article.metaDescription,
+        inLanguage: "en-US",
+        dateModified: article.updatedAt,
+        ...(article.publishedAt ? { datePublished: article.publishedAt } : {}),
+        author: {
+          "@type": "Organization",
+          "@id": organizationId,
+          name: "El Paso\u0027s Best Lawyers",
+          url: site + "/",
+        },
+        publisher: { "@id": organizationId },
+        mainEntityOfPage: { "@id": canonicalUrl + "#webpage" },
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": canonicalUrl + "#breadcrumb",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: site + "/" },
+          { "@type": "ListItem", position: 2, name: "Guides", item: site + "/guides/" },
+          { "@type": "ListItem", position: 3, name: article.title, item: canonicalUrl },
+        ],
+      },
+    ],
+  };
 
   return (
     <div className="min-h-screen bg-gray-50">
@@ -131,7 +142,7 @@ export default function GuideArticle() {
       </header>
 
       <main className="mx-auto max-w-4xl px-6 py-12">
-        <nav className="mb-8 text-sm text-gray-500">
+        <nav aria-label="Breadcrumb" className="mb-8 text-sm text-gray-500">
           <Link to="/" className="hover:text-[#1FA8A1]">
             Home
           </Link>
@@ -144,10 +155,15 @@ export default function GuideArticle() {
 
           <span className="mx-2">/</span>
 
-          {article.topic}
+          <span aria-current="page">{article.title}</span>
         </nav>
 
         <article className="rounded-2xl bg-white p-7 shadow-sm md:p-10">
+          <script
+            id="guide-article-schema"
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(guideSchema).replace(/</g, "\\u003c") }}
+          />
           <p className="mb-3 text-sm font-bold uppercase tracking-[0.2em] text-[#1FA8A1]">
             {article.topic} · {article.readTime}
           </p>
@@ -206,7 +222,10 @@ export default function GuideArticle() {
           )}
 
           <p className="mt-3 text-sm text-gray-500">
-            Updated{' '}
+            {article.publishedAt && article.publishedAt !== article.updatedAt && (
+              <>Published {new Date(article.publishedAt + "T12:00:00").toLocaleDateString("en-US")} {" | "}</>
+            )}
+            {article.publishedAt === article.updatedAt ? "Published" : "Updated"}{" "}
             {new Date(
               `${article.updatedAt}T12:00:00`
             ).toLocaleDateString('en-US')}

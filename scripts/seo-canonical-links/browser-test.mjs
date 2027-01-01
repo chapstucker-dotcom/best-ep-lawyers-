@@ -33,6 +33,25 @@ const samples = [
   '/firm/bill-d-hicks',
   '/firm/carter-law-firm',
 ];
+async function checkGuideSchema(page,path) {
+  const expected="https://www.elpasosbestlawyers.com"+path;
+  await page.waitForFunction(url=>{
+    try {
+      const el=document.querySelector("script#guide-article-schema");
+      return JSON.parse(el?.textContent || "{}")["@graph"]?.some(n=>n["@type"]==="Article" && n.url===url);
+    } catch { return false; }
+  },expected,{timeout:20000});
+  const script=page.locator("script#guide-article-schema");
+  const graph=JSON.parse(await script.textContent())["@graph"];
+  const article=graph.find(n=>n["@type"]==="Article");
+  const crumbs=graph.find(n=>n["@type"]==="BreadcrumbList");
+  if(await script.count()!==1 || graph.length!==3 ||
+     article.headline!==await page.locator("h1").textContent() ||
+     await page.locator('link[rel="canonical"]').getAttribute("href")!==expected ||
+     crumbs?.itemListElement?.[2]?.item!==expected){
+    throw Error("Rendered guide schema mismatch: "+path);
+  }
+}
 const root = resolve('dist');
 const types = {'.html':'text/html', '.js':'application/javascript', '.css':'text/css',
   '.json':'application/json', '.svg':'image/svg+xml', '.png':'image/png',
@@ -206,6 +225,11 @@ try {
       }
       console.log("PASS: community safety guide content, sources and links");
     }
+    if (path.startsWith("/guides/") && path!=="/guides/") {
+      await checkGuideSchema(page,path);
+      console.log("PASS: rendered guide schema "+path);
+    }
+    if (path==="/guides/" && await page.locator("script#guide-article-schema").count()) throw Error("Schema leaked onto guide index");
     const bad = links.filter(value=>normalizeLink(value,paths)!==value);
     if (bad.length) throw Error(path+': noncanonical rendered links '+JSON.stringify([...new Set(bad)]));
     if (errors.some(e=>/hydration|hydrating|server[- ]rendered html|text content does not match|react error #(?:418|423|425)/i.test(e))) {
@@ -233,6 +257,17 @@ try {
       console.log('PASS: Homepage Spanish language navigation');
     }
 
+    if (path==="/guides/el-paso-bicycle-pedestrian-safety/") {
+      const target="/guides/el-paso-traffic-crash-statistics/";
+      await page.locator('a[href="'+target+'"]').first().click();
+      await page.waitForURL(base+target);
+      await checkGuideSchema(page,target);
+      await page.getByRole("link",{name:"All Guides",exact:true}).click();
+      await page.waitForURL(base+"/guides/");
+      await page.getByRole("heading",{name:"Texas Law Guides for El Paso Residents",exact:true}).waitFor();
+      if(await page.locator("script#guide-article-schema").count()!==0) throw Error("Stale schema after guide navigation");
+      console.log("PASS: guide schema changes on navigation and is removed on exit");
+    }
     await page.close();
   }
 } finally {
