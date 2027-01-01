@@ -38,6 +38,12 @@ const caseTypes = [
     path: "/el-paso-slip-and-fall-lawyers",
   },
   {
+    title: "Premises Liability",
+    description:
+      "Compare El Paso lawyers for injuries involving unsafe apartments, businesses, inadequate security and dangerous property conditions.",
+    path: "/el-paso-premises-liability-lawyers/",
+  },
+  {
     title: "Dog Bites",
     description:
       "Find El Paso lawyers handling dog attacks, bite injuries, scarring, medical expenses, and related liability claims.",

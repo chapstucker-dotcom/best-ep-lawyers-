@@ -27,6 +27,7 @@ import LeadCaptureForm from "./LeadCaptureForm";
 
 type Props = {
   page: PracticeAreaPageData;
+  officialResources?: ReadonlyArray<{ label: string; url: string }>;
 };
 
 const SITE_URL = "https://www.elpasosbestlawyers.com";
@@ -64,7 +65,7 @@ function upsertProperty(property: string, content: string) {
   tag.content = content;
 }
 
-export default function PracticeAreaTemplate({ page }: Props) {
+export default function PracticeAreaTemplate({ page, officialResources }: Props) {
   useEffect(() => {
     const title = `${page.title} | El Paso's Best Lawyers`;
     const description = page.metaDescription || page.description;
@@ -425,6 +426,28 @@ export default function PracticeAreaTemplate({ page }: Props) {
                   </p>
                 </article>
               ))}
+            </div>
+          )}
+
+          {officialResources && officialResources.length > 0 && (
+            <div id="official-legal-resources" className="mt-12">
+              <h3 className="text-2xl font-bold text-[#07162f]">
+                Official Legal and Community Resources
+              </h3>
+              <ul className="mt-5 space-y-3">
+                {officialResources.map((resource) => (
+                  <li key={resource.url}>
+                    <a
+                      href={resource.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-semibold text-[#9a7212] underline"
+                    >
+                      {resource.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
             </div>
           )}
         </div>

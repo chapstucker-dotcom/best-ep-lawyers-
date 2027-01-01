@@ -4,13 +4,13 @@ import type { PracticeAreaPageData } from "../data/practiceAreaPages";
 const premisesLiabilityPage: PracticeAreaPageData = {
   path: "/el-paso-premises-liability-lawyers",
   shortTitle: "Premises Liability",
-  title: "Best Premises Liability Lawyers in El Paso, Texas",
+  title: "Premises Liability Lawyers in El Paso, TX",
   description:
-    "Compare El Paso premises liability attorneys handling dangerous property conditions, inadequate security, falls, unsafe stairs, negligent maintenance, serious injuries, and wrongful death claims.",
+    "Compare El Paso premises liability lawyers for unsafe property, apartment and business injuries. Learn about evidence, legal options and local resources.",
   metaDescription:
-    "Compare premises liability lawyers in El Paso for dangerous property conditions, negligent maintenance, inadequate security, falls, serious injuries, and wrongful death claims.",
+    "Compare El Paso premises liability lawyers for unsafe property, apartment and business injuries. Learn about evidence, legal options and local resources.",
   heroText:
-    "Compare El Paso premises liability attorneys for injuries caused by dangerous property conditions, negligent maintenance, inadequate security, and other unsafe premises.",
+    "Injured on unsafe property in El Paso? Learn how premises liability claims are evaluated, what records may matter, and how to compare participating local attorneys.",
 
   topics: [
     "Dangerous Property Conditions",
@@ -93,6 +93,26 @@ const premisesLiabilityPage: PracticeAreaPageData = {
         "Texas limitation periods apply, and special rules may affect certain claims. Prompt legal review is important because evidence can disappear well before a filing deadline.",
     },
     {
+      question: "Can an apartment complex be responsible for an injury?",
+      answer:
+        "An apartment injury may involve questions about control of the common area, the condition of stairs or railings, lighting, maintenance, prior repair requests, warnings and other circumstances. Preserve relevant communications, photographs and incident records if available. A lawyer can evaluate which parties may be responsible.",
+    },
+    {
+      question: "What if I was injured at a store, restaurant or hotel?",
+      answer:
+        "Keep available receipts, incident reports, witness information and photographs of the specific hazard. Ask the business to preserve relevant surveillance footage and inspection records. Responsibility depends on the circumstances and applicable Texas law.",
+    },
+    {
+      question: "How can I report an ongoing property hazard in El Paso?",
+      answer:
+        "For appropriate non-emergency municipal concerns, the City of El Paso offers 311 and Code Enforcement resources. Keep any confirmation or request number. A municipal report does not by itself establish liability or necessarily satisfy legal claim-notice requirements.",
+    },
+    {
+      question: "What if the injury occurred on public property?",
+      answer:
+        "Claims involving government property can be subject to special immunity, liability and notice rules. Obtain prompt legal guidance rather than assuming that ordinary personal injury deadlines apply.",
+    },
+    {
       question: "When should I contact a premises liability lawyer?",
       answer:
         "As soon as practical after a serious injury, especially when surveillance video, maintenance records, witnesses, or other evidence may need to be preserved.",
@@ -108,12 +128,31 @@ const premisesLiabilityPage: PracticeAreaPageData = {
 
   resourceLinks: [
     { label: "What to Do After a Slip and Fall in El Paso, Texas", path: "/guides/what-to-do-after-slip-and-fall-el-paso/" },
+    { label: "How to Choose a Lawyer in El Paso", path: "/guides/how-to-choose-a-lawyer-el-paso/" },
     { label: "El Paso Legal Guides", path: "/guides/" },
   ],
 
-  lastUpdated: "August 19, 2026",
+  lastUpdated: "December 31, 2026",
 };
 
 export default function PremisesLiability() {
-  return <PracticeAreaTemplate page={premisesLiabilityPage} />;
+  return (
+    <PracticeAreaTemplate
+      page={premisesLiabilityPage}
+      officialResources={[
+        {
+          label: "City of El Paso 311",
+          url: "https://www.elpasotexas.gov/311",
+        },
+        {
+          label: "El Paso Code Enforcement",
+          url: "https://www.elpasotexas.gov/code-enforcement",
+        },
+        {
+          label: "Texas Supreme Court - Albertsons v. Mohammadi",
+          url: "https://www.txcourts.gov/media/1458326/230041pc.pdf",
+        },
+      ]}
+    />
+  );
 }

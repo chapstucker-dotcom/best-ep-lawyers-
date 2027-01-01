@@ -15,6 +15,8 @@ const samples = [
   '/el-paso-workers-compensation-lawyers/', '/el-paso-slip-and-fall-lawyers/',
   '/el-paso-wrongful-termination-lawyers/', '/el-paso-protective-order-lawyers/',
   '/el-paso-personal-injury-lawyers/', '/el-paso-bicycle-accident-lawyers/',
+  '/el-paso-premises-liability-lawyers/',
+  '/guides/what-to-do-after-slip-and-fall-el-paso/',
   '/es/abogados-de-derecho-laboral-el-paso/',
   '/es/abogados-de-derecho-familiar-el-paso/',
   '/es/abogados-de-defensa-penal-el-paso/',
@@ -220,6 +222,47 @@ try {
         throw Error('Rendered firm metadata mismatch: ' + path);
       }
     }
+    if ([
+      '/el-paso-personal-injury-lawyers/',
+      '/el-paso-slip-and-fall-lawyers/',
+      '/guides/what-to-do-after-slip-and-fall-el-paso/'
+    ].includes(path)) {
+      if (!links.includes('/el-paso-premises-liability-lawyers/')) {
+        throw Error('Missing premises liability incoming link: ' + path);
+      }
+    }
+
+    if (path === '/el-paso-premises-liability-lawyers/') {
+      const required = [
+        '/el-paso-personal-injury-lawyers/',
+        '/el-paso-slip-and-fall-lawyers/',
+        '/guides/what-to-do-after-slip-and-fall-el-paso/',
+        '/guides/how-to-choose-a-lawyer-el-paso/',
+        'https://www.elpasotexas.gov/311',
+        'https://www.elpasotexas.gov/code-enforcement',
+        'https://www.txcourts.gov/media/1458326/230041pc.pdf',
+      ];
+
+      for (const href of required) {
+        if (!links.includes(href)) {
+          throw Error('Missing premises liability resource: ' + href);
+        }
+      }
+
+      if (
+        await page.locator('#official-legal-resources').count() !== 1 ||
+        await page.locator('h1').textContent() !==
+          'Premises Liability Lawyers in El Paso, TX' ||
+        await page.locator('link[rel="canonical"]').count() !== 1 ||
+        await page.locator('link[rel="canonical"]').getAttribute('href') !==
+          'https://www.elpasosbestlawyers.com' + path
+      ) {
+        throw Error('Premises liability SEO regression');
+      }
+
+      console.log('PASS: Premises liability content and resource links');
+    }
+
     if (path === '/el-paso-criminal-defense-lawyers/') {
       if (!links.includes('/el-paso-drug-crimes-lawyers/') ||
           !links.includes('https://www.epcounty.com/877/I-Need-a-Lawyer')) {
