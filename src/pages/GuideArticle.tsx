@@ -184,6 +184,17 @@ export default function GuideArticle() {
             </p>
           )}
 
+          {article.slug === "uninsured-driver-accident-texas" && (
+            <p className="mt-4">
+              <Link
+                to="/el-paso-uninsured-motorist-lawyers/"
+                className="font-semibold text-[#0F2A43] underline underline-offset-4 hover:text-[#1FA8A1]"
+              >
+                Compare El Paso Uninsured and Underinsured Motorist Lawyers
+              </Link>
+            </p>
+          )}
+
           {["what-to-do-after-car-accident-el-paso", "how-to-get-texas-crash-report-el-paso", "uninsured-driver-accident-texas"].includes(article.slug) && (
             <p className="mt-4">
               <Link to="/es/abogados-de-accidentes-de-auto-el-paso/" lang="es" className="font-semibold text-[#0F2A43] underline underline-offset-4 hover:text-[#1FA8A1]">

@@ -48,6 +48,16 @@ const uninsuredMotoristPage: PracticeAreaPageData = {
   ],
 
   localContent: [
+    "Texas Insurance Code Section 1952.101 generally requires uninsured or underinsured motorist coverage with applicable automobile liability policies unless that coverage is rejected in writing by a named insured. A previous rejection may continue to apply to certain renewed or reinstated policies. Review the actual policy and available coverage selection or rejection documents.",
+
+    "After an accident with an uninsured driver, request the applicable declarations page, policy language and endorsements. Identify the coverage limits, covered individuals, policy conditions and any written coverage determination from the insurer.",
+
+    "Uninsured and underinsured motorist coverage is different from collision coverage, medical payments coverage and personal injury protection (PIP). Each may address different losses, and policy terms, limits and exclusions affect which benefits may be available.",
+
+    "If an insurer disputes or denies a UM/UIM claim, preserve the written explanation, policy documents, crash evidence, medical records and correspondence. The Texas Department of Insurance provides consumer complaint assistance, while an attorney can evaluate legal rights and applicable deadlines.",
+
+    "After a hit-and-run crash, obtain appropriate medical care, report the incident promptly and document available evidence. Coverage for unidentified drivers may depend on statutory requirements, policy terms and the circumstances of the collision.",
+
     "Uninsured and underinsured motorist claims in El Paso may arise from collisions on Interstate 10, Loop 375, U.S. Highway 54, Montana Avenue, Mesa Street, Zaragoza Road, Alameda Avenue, and roadways throughout El Paso County.",
 
     "An El Paso uninsured motorist attorney can review applicable insurance policies, investigate the crash, evaluate the responsible driver's available coverage, document damages, and communicate with insurers regarding UM/UIM claims.",
@@ -56,6 +66,21 @@ const uninsuredMotoristPage: PracticeAreaPageData = {
   ],
 
   faqs: [
+    {
+      question: "Is uninsured motorist coverage automatically included in Texas?",
+      answer:
+        "Texas law generally requires insurers to provide UM/UIM coverage with applicable automobile liability policies unless a named insured rejects it in writing. Review the policy and any prior coverage rejection to determine whether coverage applies.",
+    },
+    {
+      question: "Is uninsured motorist coverage the same as collision coverage or PIP?",
+      answer:
+        "No. These coverages address different types of losses and may have different eligibility conditions, limits or exclusions. Insurance documents should be reviewed to determine what coverage is available after an accident.",
+    },
+    {
+      question: "What if my uninsured motorist insurance claim is denied?",
+      answer:
+        "Request the reason for the decision and preserve the relevant policy, claim and medical records. The Texas Department of Insurance offers complaint assistance, and legal counsel can evaluate the coverage dispute and available options.",
+    },
     {
       question: "What is uninsured motorist coverage?",
       answer:
@@ -110,6 +135,10 @@ const uninsuredMotoristPage: PracticeAreaPageData = {
 
   relatedPages: [
     {
+      label: "Spanish Car Accident Resources",
+      path: "/es/abogados-de-accidentes-de-auto-el-paso/",
+    },
+    {
       label: "Car Accident",
       path: "/el-paso-car-accident-lawyers",
     },
@@ -154,9 +183,31 @@ const uninsuredMotoristPage: PracticeAreaPageData = {
     },
   ],
 
-  lastUpdated: "August 20, 2026",
+  lastUpdated: "December 31, 2026",
 };
 
 export default function UninsuredMotorist() {
-  return <PracticeAreaTemplate page={uninsuredMotoristPage} />;
+  return (
+    <PracticeAreaTemplate
+      page={uninsuredMotoristPage}
+      officialResources={[
+        {
+          label: "Texas Department of Insurance: Uninsured Motorist Coverage",
+          url: "https://www.tdi.texas.gov/tips/uninsured-motorist-coverage.html",
+        },
+        {
+          label: "Texas Department of Insurance: Auto Insurance Guide",
+          url: "https://www.tdi.texas.gov/pubs/consumer/cb020.html",
+        },
+        {
+          label: "Texas Department of Insurance: Hit-and-Run Insurance Coverage",
+          url: "https://www.tdi.texas.gov/blog/hit-and-run.html",
+        },
+        {
+          label: "Texas Department of Insurance: Insurance Complaint Assistance",
+          url: "https://www.tdi.texas.gov/consumer/get-help-with-an-insurance-complaint.html",
+        },
+      ]}
+    />
+  );
 }

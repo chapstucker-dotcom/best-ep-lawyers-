@@ -35,6 +35,8 @@ const samples = [
   '/el-paso-construction-accident-lawyers/',
   '/el-paso-drunk-driving-accident-lawyers/',
   '/el-paso-car-accident-lawyers/',
+  '/el-paso-uninsured-motorist-lawyers/',
+  '/guides/uninsured-driver-accident-texas/',
   '/el-paso-drug-crimes-lawyers/',
   '/el-paso-criminal-defense-lawyers/',
   '/el-paso-federal-criminal-defense-lawyers/',
@@ -460,6 +462,41 @@ try {
         }
       }
     }
+    const uninsuredRequiredLinks = {
+      '/el-paso-uninsured-motorist-lawyers/': [
+        '/el-paso-car-accident-lawyers/',
+        '/guides/uninsured-driver-accident-texas/',
+        '/es/abogados-de-accidentes-de-auto-el-paso/',
+        'https://www.tdi.texas.gov/tips/uninsured-motorist-coverage.html',
+        'https://www.tdi.texas.gov/pubs/consumer/cb020.html',
+        'https://www.tdi.texas.gov/blog/hit-and-run.html',
+        'https://www.tdi.texas.gov/consumer/get-help-with-an-insurance-complaint.html',
+      ],
+      '/el-paso-car-accident-lawyers/': [
+        '/el-paso-uninsured-motorist-lawyers/',
+      ],
+      '/guides/uninsured-driver-accident-texas/': [
+        '/el-paso-uninsured-motorist-lawyers/',
+        '/el-paso-car-accident-lawyers/',
+      ],
+    };
+
+    if (uninsuredRequiredLinks[path]) {
+      for (const href of uninsuredRequiredLinks[path]) {
+        if (!links.includes(href)) {
+          throw Error("Missing uninsured motorist resource: " + path + " " + href);
+        }
+      }
+
+      console.log("PASS: Uninsured motorist resources " + path);
+    }
+
+    if (path === '/el-paso-uninsured-motorist-lawyers/' &&
+        (!(await page.locator('main').textContent()).includes('Texas Insurance Code Section 1952.101') ||
+         await page.locator('#official-legal-resources').count() !== 1)) {
+      throw Error("Uninsured motorist educational resources missing");
+    }
+
     if (path === '/el-paso-car-accident-lawyers/') {
       if (!links.includes('/el-paso-drunk-driving-accident-lawyers/')) {
         throw Error('Missing drunk driving accident backlink');
