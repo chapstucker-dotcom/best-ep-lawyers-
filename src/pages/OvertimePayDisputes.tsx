@@ -165,6 +165,71 @@ export default function OvertimePayDisputes() {
           </div>
         </section>
 
+        <section id="overtime-claim-options" className="mt-14">
+          <h2 className="text-3xl font-medium">
+            Unpaid Overtime: Where to Ask for Help
+          </h2>
+
+          <div className="mt-5 max-w-5xl space-y-5 leading-7 text-slate-300">
+            <p>
+              El Paso workers who believe they have not received required
+              overtime compensation can seek information from the U.S.
+              Department of Labor&apos;s Wage and Hour Division. The
+              appropriate procedure depends on the applicable wage law,
+              employment relationship and nature of the dispute.
+            </p>
+
+            <h3 className="text-xl font-semibold text-amber-400">
+              Prepare Your Workweek and Payroll Records
+            </h3>
+
+            <ul className="list-disc space-y-3 pl-6">
+              <li>Identify the workweeks in which overtime may have been unpaid.</li>
+              <li>Record daily hours, required tasks and unpaid working time.</li>
+              <li>Collect available pay statements, hourly rates and overtime payments.</li>
+              <li>Document discrepancies between recorded hours and actual hours worked.</li>
+              <li>Keep employer contact information and relevant communications you may lawfully retain.</li>
+            </ul>
+
+            <p>
+              Federal overtime complaints and Texas Payday Law wage claims
+              involve different procedures. The Texas Workforce Commission
+              provides a state wage-claim process for eligible unpaid wage
+              disputes. An employment attorney can help evaluate which
+              procedures and deadlines may apply.
+            </p>
+
+            <ul className="list-disc space-y-3 pl-6">
+              <li>
+                <a
+                  href="https://www.dol.gov/agencies/whd/contact/complaints/information"
+                  target="_blank" rel="noopener noreferrer"
+                  className="font-semibold text-amber-400 underline"
+                >
+                  U.S. Department of Labor: Information Needed to File a Wage Complaint
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://www.twc.texas.gov/programs/wage-and-hour/texas-payday-law"
+                  target="_blank" rel="noopener noreferrer"
+                  className="font-semibold text-amber-400 underline"
+                >
+                  Texas Workforce Commission: Texas Payday Law
+                </a>
+              </li>
+              <li>
+                <Link
+                  to="/guides/unpaid-wages-el-paso-texas/"
+                  className="font-semibold text-amber-400 underline"
+                >
+                  EPBL Guide: What to Do About Unpaid Wages in El Paso
+                </Link>
+              </li>
+            </ul>
+          </div>
+        </section>
+
         <section className="mt-14 grid gap-6 lg:grid-cols-2">
           <article className="rounded-2xl border border-slate-700/70 bg-slate-900/45 p-7">
             <h2 className="text-2xl font-medium">

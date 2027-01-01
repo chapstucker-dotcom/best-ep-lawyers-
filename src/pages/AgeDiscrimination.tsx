@@ -89,6 +89,80 @@ export default function AgeDiscrimination() {
           </div>
         </section>
 
+        <section id="age-discrimination-rights" className="mt-14">
+          <h2 className="text-3xl font-medium">
+            Age Discrimination Protections for Workers 40 and Older
+          </h2>
+
+          <div className="mt-5 max-w-5xl space-y-5 leading-7 text-slate-300">
+            <p>
+              The federal Age Discrimination in Employment Act (ADEA)
+              protects employees and job applicants age 40 and older from
+              age-based employment discrimination. Whether the law applies
+              depends on employer coverage and the circumstances of the
+              employment decision.
+            </p>
+
+            <h3 className="text-xl font-semibold text-amber-400">
+              When an Age-Related Employment Decision May Deserve Review
+            </h3>
+
+            <ul className="list-disc space-y-3 pl-6">
+              <li>Layoffs or termination accompanied by age-related statements.</li>
+              <li>Hiring or promotion decisions potentially influenced by age.</li>
+              <li>Pressure to retire or accept a severance agreement.</li>
+              <li>Changes in assignments or performance evaluations that may reflect age bias.</li>
+              <li>Potential retaliation after raising an age discrimination concern.</li>
+            </ul>
+
+            <p>
+              A layoff, unfavorable review or replacement by a younger worker
+              does not by itself establish unlawful discrimination. The
+              employer&apos;s explanation, employment history, timing and
+              surrounding evidence can help an attorney evaluate the matter.
+            </p>
+
+            <h3 className="text-xl font-semibold text-amber-400">
+              Filing a Discrimination Complaint
+            </h3>
+
+            <p>
+              Filing deadlines and procedures can differ depending on the
+              applicable law and employer. Federal employees and applicants
+              have a separate complaint process. Contact the appropriate
+              agency or an employment attorney promptly to understand the
+              requirements that may apply to your circumstances.
+            </p>
+
+            <p>
+              Preserve relevant records you are lawfully permitted to access.
+              Consider obtaining legal guidance before signing a severance
+              agreement or release of claims.
+            </p>
+
+            <ul className="list-disc space-y-3 pl-6">
+              <li>
+                <a
+                  href="https://www.eeoc.gov/age-discrimination"
+                  target="_blank" rel="noopener noreferrer"
+                  className="font-semibold text-amber-400 underline"
+                >
+                  EEOC: Age Discrimination Protections
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://www.eeoc.gov/how-file-charge-employment-discrimination"
+                  target="_blank" rel="noopener noreferrer"
+                  className="font-semibold text-amber-400 underline"
+                >
+                  EEOC: How to File an Employment Discrimination Charge
+                </a>
+              </li>
+            </ul>
+          </div>
+        </section>
+
         <section className="mt-14 grid gap-6 lg:grid-cols-2">
           <article className="rounded-2xl border border-slate-700/70 bg-slate-900/45 p-7">
             <h2 className="text-2xl font-medium">
@@ -172,6 +246,9 @@ export default function AgeDiscrimination() {
           </h2>
 
           <div className="mt-5 flex flex-wrap gap-3">
+            <Link to="/es/abogados-de-derecho-laboral-el-paso/" lang="es" className="rounded-lg border border-amber-400/50 px-4 py-3 text-amber-300 hover:border-amber-400">
+              Informaci&oacute;n en espa&ntilde;ol: derecho laboral en El Paso
+            </Link>
             <Link
               to="/el-paso-employment-lawyers"
               className="rounded-lg border border-slate-600 px-4 py-3 hover:border-amber-400"

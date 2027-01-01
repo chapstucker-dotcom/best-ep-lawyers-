@@ -25,6 +25,10 @@ const samples = [
   '/es/abogados-de-inmigracion-el-paso/',
   '/es/abogados-de-accidentes-de-auto-el-paso/',
   '/el-paso-workplace-discrimination-lawyers/',
+  '/el-paso-age-discrimination-lawyers/',
+  '/el-paso-overtime-pay-disputes-lawyers/',
+  '/el-paso-employment-lawyers/',
+  '/el-paso-wage-hour-lawyers/',
   '/el-paso-guardianship-lawyers/',
   '/el-paso-construction-accident-lawyers/',
   '/el-paso-drunk-driving-accident-lawyers/',
@@ -298,6 +302,55 @@ try {
       }
 
       console.log('PASS: Distinct rideshare SEO route ' + path);
+    }
+
+    const employmentRequiredLinks = {
+      '/el-paso-age-discrimination-lawyers/': [
+        '/el-paso-employment-lawyers/',
+        '/el-paso-workplace-discrimination-lawyers/',
+        '/es/abogados-de-derecho-laboral-el-paso/',
+        'https://www.eeoc.gov/age-discrimination',
+        'https://www.eeoc.gov/how-file-charge-employment-discrimination',
+      ],
+      '/el-paso-overtime-pay-disputes-lawyers/': [
+        '/el-paso-employment-lawyers/',
+        '/el-paso-wage-hour-lawyers/',
+        '/guides/unpaid-wages-el-paso-texas/',
+        'https://www.dol.gov/agencies/whd/contact/complaints/information',
+        'https://www.twc.texas.gov/programs/wage-and-hour/texas-payday-law',
+      ],
+      '/el-paso-employment-lawyers/': [
+        '/el-paso-age-discrimination-lawyers/',
+        '/el-paso-overtime-pay-disputes-lawyers/',
+      ],
+      '/el-paso-wage-hour-lawyers/': [
+        '/el-paso-overtime-pay-disputes-lawyers/',
+        '/guides/unpaid-wages-el-paso-texas/',
+      ],
+      '/el-paso-workplace-discrimination-lawyers/': [
+        '/el-paso-age-discrimination-lawyers/',
+      ],
+    };
+
+    if (employmentRequiredLinks[path]) {
+      for (const href of employmentRequiredLinks[path]) {
+        if (!links.includes(href)) {
+          throw Error("Missing employment resource: " + path + " " + href);
+        }
+      }
+
+      console.log("PASS: Employment resource links " + path);
+    }
+
+    if (path === '/el-paso-age-discrimination-lawyers/' &&
+        await page.locator('#age-discrimination-rights').count() !== 1) {
+      throw Error("Age discrimination education section missing");
+    }
+
+    if (path === '/el-paso-overtime-pay-disputes-lawyers/' &&
+        (await page.locator('#overtime-claim-options').count() !== 1 ||
+         await page.locator('#overtime-inquiry').count() !== 1)) {
+      throw Error("Overtime resources or inquiry section missing");
     }
 
     if (path === '/el-paso-criminal-defense-lawyers/') {
