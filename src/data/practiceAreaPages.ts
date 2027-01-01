@@ -3629,11 +3629,25 @@ export const practiceAreaPages: PracticeAreaPageData[] = [
       "Important emails, texts, complaints, reviews, schedules, or disciplinary records may need to be preserved.",
     ],
     localContent: [
+      "Workers' compensation retaliation in El Paso may arise when an employer takes adverse action because an employee pursued protected workers' compensation rights. Texas Labor Code Section 451.001 prohibits certain retaliatory employment actions connected to good-faith compensation claims, obtaining legal representation for a claim, and specified compensation proceedings.",
+      "An employee who experiences termination or other unfavorable treatment after pursuing a work injury claim may benefit from legal review. The timing alone does not establish unlawful retaliation. Employer coverage, protected conduct, the employer's stated reasons, and supporting evidence may affect the analysis.",
+      "A dispute about medical treatment or workers' compensation benefits is different from an allegation that an employer retaliated against an injured employee. These issues may involve separate legal procedures, evidence and deadlines. Different considerations may apply when an employer does not participate in the Texas workers' compensation system.",
+      "For a potential retaliation dispute following a workplace injury, prepare a timeline of the injury, employer notification, compensation claim, medical restrictions, return-to-work communications and subsequent employment decisions. Preserve documents you are legally permitted to access.",
       "Workplace retaliation disputes in El Paso can arise across healthcare, construction, logistics, manufacturing, retail, hospitality, education, government contracting, professional services, and other workplaces.",
       "An El Paso retaliation attorney can review the timing between protected activity and later employment decisions, identify relevant decision-makers and witnesses, and evaluate records that may support or contradict the employer's stated reason for its actions.",
       "Employees should consider preserving complaints, emails, text messages, performance reviews, disciplinary records, schedules, pay records, leave documents, policies, termination notices, and notes identifying important dates and witnesses.",
     ],
     faqs: [
+      {
+        question: "Can an employer retaliate against someone for filing a workers' compensation claim?",
+        answer:
+          "Texas Labor Code Chapter 451 provides protections against certain adverse employment actions connected to protected workers' compensation activities. Whether those protections apply depends on the facts, coverage and applicable law.",
+      },
+      {
+        question: "Is workers' compensation retaliation the same as a denied injury claim?",
+        answer:
+          "No. A benefits dispute involves questions such as compensation, coverage or medical treatment. Retaliation concerns an employer's actions allegedly taken because an employee exercised protected rights. Both issues can arise from the same workplace injury.",
+      },
       {
         question: "What is workplace retaliation?",
         answer:
@@ -3661,6 +3675,9 @@ export const practiceAreaPages: PracticeAreaPageData[] = [
       },
     ],
     relatedPages: [
+      { label: "Workers' Compensation", path: "/el-paso-workers-compensation-lawyers/" },
+      { label: "Construction Accident", path: "/el-paso-construction-accident-lawyers/" },
+      { label: "Spanish Employment Law Resources", path: "/es/abogados-de-derecho-laboral-el-paso/" },
       { label: "Employment Law", path: "/el-paso-employment-lawyers/" },
       {
         label: "Wrongful Termination",
@@ -3677,9 +3694,12 @@ export const practiceAreaPages: PracticeAreaPageData[] = [
       { label: "Wage and Hour", path: "/el-paso-wage-hour-lawyers/" },
     ],
     resourceLinks: [
+      { label: "Texas Labor Code Chapter 451: Workers' Compensation Retaliation", path: "https://statutes.capitol.texas.gov/GetStatute.aspx?Code=LA&Value=451.001" },
+      { label: "EEOC: Retaliation and Protected Activity Guidance", path: "https://www.eeoc.gov/laws/guidance/questions-and-answers-enforcement-guidance-retaliation-and-related-issues" },
+      { label: "Texas Workforce Commission: Wrongful Discharge", path: "https://efte.twc.texas.gov/wrongful_discharge.html" },
       { label: "Browse All Texas Law Guides", path: "/guides/" },
     ],
-    lastUpdated: "September 7, 2026",
+    lastUpdated: "December 31, 2026",
   },
 
   {

@@ -29,6 +29,7 @@ const samples = [
   '/el-paso-overtime-pay-disputes-lawyers/',
   '/el-paso-sex-discrimination-lawyers/',
   '/el-paso-employment-lawyers/',
+  '/el-paso-retaliation-lawyers/',
   '/el-paso-wage-hour-lawyers/',
   '/el-paso-guardianship-lawyers/',
   '/el-paso-construction-accident-lawyers/',
@@ -306,6 +307,24 @@ try {
     }
 
     const employmentRequiredLinks = {
+      '/el-paso-retaliation-lawyers/': [
+        '/el-paso-employment-lawyers/',
+        '/el-paso-wrongful-termination-lawyers/',
+        '/el-paso-workers-compensation-lawyers/',
+        '/es/abogados-de-derecho-laboral-el-paso/',
+        'https://statutes.capitol.texas.gov/GetStatute.aspx?Code=LA&Value=451.001',
+        'https://www.eeoc.gov/laws/guidance/questions-and-answers-enforcement-guidance-retaliation-and-related-issues',
+        'https://efte.twc.texas.gov/wrongful_discharge.html',
+      ],
+      '/el-paso-wrongful-termination-lawyers/': [
+        '/el-paso-employment-lawyers/',
+        '/el-paso-retaliation-lawyers/',
+        '/el-paso-workers-compensation-lawyers/',
+        'https://efte.twc.texas.gov/wrongful_discharge.html',
+      ],
+      '/el-paso-workers-compensation-lawyers/': [
+        '/el-paso-retaliation-lawyers/',
+      ],
       '/el-paso-sex-discrimination-lawyers/': [
         '/el-paso-employment-lawyers/',
         '/el-paso-workplace-discrimination-lawyers/',
@@ -371,6 +390,17 @@ try {
     if (path === '/el-paso-sex-discrimination-lawyers/' &&
         await page.locator('#equal-pay-discrimination').count() !== 1) {
       throw Error("Equal pay education section missing");
+    }
+
+
+    if (path === '/el-paso-wrongful-termination-lawyers/' &&
+        await page.locator('#wrongful-termination-rights').count() !== 1) {
+      throw Error("Wrongful termination education missing");
+    }
+
+    if (path === '/el-paso-retaliation-lawyers/' &&
+        !(await page.locator('main').textContent()).includes('Texas Labor Code Section 451.001')) {
+      throw Error("Workers compensation retaliation education missing");
     }
 
     if (path === '/el-paso-criminal-defense-lawyers/') {

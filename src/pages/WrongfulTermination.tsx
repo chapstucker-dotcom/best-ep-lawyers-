@@ -157,6 +157,65 @@ export default function WrongfulTermination() {
           </div>
         </section>
 
+        <section id="wrongful-termination-rights" className="mt-14">
+          <h2 className="text-3xl font-medium">
+            Fired From Your Job in El Paso? Understanding Your Rights
+          </h2>
+
+          <div className="mt-5 max-w-5xl space-y-5 leading-7 text-slate-300">
+            <p>
+              Texas generally follows employment at will. However, statutory
+              protections, enforceable employment agreements and certain
+              recognized legal exceptions can restrict an employer&apos;s
+              ability to terminate employment.
+            </p>
+
+            <p>
+              An unfair or unexpected termination is not necessarily an
+              unlawful termination. A lawyer can evaluate whether the
+              circumstances involve prohibited discrimination, protected
+              workplace activity, applicable leave rights or other legal
+              protections.
+            </p>
+
+            <h3 className="text-xl font-semibold text-amber-400">
+              Prepare a Termination Timeline
+            </h3>
+
+            <ul className="list-disc space-y-3 pl-6">
+              <li>Record important dates and the reason given for termination.</li>
+              <li>Preserve your legally accessible performance and disciplinary records.</li>
+              <li>Document relevant workplace complaints and employer responses.</li>
+              <li>Keep termination documents, contracts and severance offers.</li>
+              <li>Identify relevant witnesses and communications.</li>
+            </ul>
+
+            <p>
+              If you believe your termination followed a protected workplace
+              complaint or workers&apos; compensation claim, explore our{" "}
+              <Link
+                to="/el-paso-retaliation-lawyers/"
+                className="font-semibold text-amber-400 underline"
+              >
+                El Paso workplace retaliation resources
+              </Link>.
+            </p>
+
+            <p>
+              Review the{" "}
+              <a
+                href="https://efte.twc.texas.gov/wrongful_discharge.html"
+                target="_blank" rel="noopener noreferrer"
+                className="font-semibold text-amber-400 underline"
+              >
+                Texas Workforce Commission guidance on wrongful discharge
+              </a>.
+              Different claims may have different procedures and deadlines,
+              so consider seeking timely legal guidance.
+            </p>
+          </div>
+        </section>
+
         <section className="mt-14">
           <h2 className="text-3xl font-medium">
             Frequently Asked Questions
@@ -181,6 +240,25 @@ export default function WrongfulTermination() {
           </h2>
 
           <div className="mt-5 flex flex-wrap gap-3">
+            <Link
+              to="/el-paso-employment-lawyers/"
+              className="rounded-lg border border-slate-600 px-4 py-3 hover:border-amber-400"
+            >
+              Employment Lawyers
+            </Link>
+            <Link
+              to="/el-paso-retaliation-lawyers/"
+              className="rounded-lg border border-slate-600 px-4 py-3 hover:border-amber-400"
+            >
+              Workplace Retaliation Lawyers
+            </Link>
+            <Link
+              to="/el-paso-workers-compensation-lawyers/"
+              className="rounded-lg border border-slate-600 px-4 py-3 hover:border-amber-400"
+            >
+              Workers&apos; Compensation Lawyers
+            </Link>
+
             <Link to="/es/abogados-de-derecho-laboral-el-paso/" lang="es" className="rounded-lg border border-amber-400/50 px-4 py-3 text-amber-300 hover:border-amber-400">Información en español: derecho laboral en El Paso</Link>
             <Link
               to="/el-paso-workplace-discrimination-lawyers"

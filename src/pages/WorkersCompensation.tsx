@@ -37,6 +37,7 @@ const workersCompensationPage: PracticeAreaPageData = {
     "A third party may have contributed to your work-related injury.",
   ],
   localContent: [
+    "If an employer takes unfavorable action because an injured employee exercised protected workers' compensation rights, the matter may involve a separate retaliation issue rather than only a benefits dispute. Employment counsel can evaluate the circumstances and applicable protections.",
     "Reporting an injury to your employer and filing a workers' compensation claim with the Texas Division of Workers' Compensation (DWC) are separate steps. Obtain appropriate medical care, document the injury, verify insurance coverage and keep copies of all submitted forms.",
     "Workers receiving a denial or dispute notice should identify the issue being contested and preserve the written decision. Organize medical records, work restrictions, wage statements, claim numbers and correspondence before discussing the dispute with an attorney or qualified ombudsman.",
     "A workers' compensation consultation may be especially useful when an insurance carrier disputes whether an injury is work-related, challenges an impairment rating, denies treatment or disagrees with the wages used to calculate benefits.",
@@ -113,6 +114,7 @@ const workersCompensationPage: PracticeAreaPageData = {
     },
   ],
   relatedPages: [
+    { label: "Workers' Compensation Retaliation", path: "/el-paso-retaliation-lawyers/" },
     { label: "Construction Accident", path: "/el-paso-construction-accident-lawyers" },
     { label: "Personal Injury", path: "/el-paso-personal-injury-lawyers" },
     { label: "Employment Law", path: "/el-paso-employment-lawyers" },
