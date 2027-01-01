@@ -25,6 +25,8 @@ const samples = [
   '/el-paso-car-accident-lawyers/',
   '/el-paso-drug-crimes-lawyers/',
   '/el-paso-criminal-defense-lawyers/',
+  '/firm/bill-d-hicks',
+  '/firm/carter-law-firm',
 ];
 const root = resolve('dist');
 const types = {'.html':'text/html', '.js':'application/javascript', '.css':'text/css',
@@ -75,6 +77,17 @@ try {
       }
     }
     const links = await page.locator('a[href]').evaluateAll(anchors=>anchors.map(a=>a.getAttribute('href')));
+    if (path.startsWith('/firm/')) {
+      const records = JSON.parse(readFileSync('src/data/firmSeoMetadata.json', 'utf8'));
+      const expected = records[path.split('/').pop()];
+      if (await page.title() !== expected.title ||
+          await page.locator('meta[name="description"]').getAttribute('content') !== expected.description ||
+          await page.locator('link[rel="canonical"]').count() !== 1 ||
+          await page.locator('link[rel="canonical"]').getAttribute('href') !== 'https://www.elpasosbestlawyers.com' + path ||
+          await page.locator('meta[name="robots"]').getAttribute('content') !== 'index, follow') {
+        throw Error('Rendered firm metadata mismatch: ' + path);
+      }
+    }
     if (path === '/el-paso-criminal-defense-lawyers/') {
       if (!links.includes('/el-paso-drug-crimes-lawyers/') ||
           !links.includes('https://www.epcounty.com/877/I-Need-a-Lawyer')) {

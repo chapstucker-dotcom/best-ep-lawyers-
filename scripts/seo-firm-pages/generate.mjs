@@ -13,8 +13,19 @@ const professionalProfiles = {
   'nava-law-texas': { path: '/el-paso-criminal-defense-lawyers/', label: 'El Paso Criminal Defense Lawyers' },
   'bieganowski-law-group': { path: '/el-paso-personal-injury-lawyers/', label: 'El Paso Personal Injury Lawyers' }
 };
+const profileMetadata = JSON.parse(readFileSync(join(cwd, 'src/data/firmSeoMetadata.json'), 'utf8'));
 const professionalIds = Object.keys(professionalProfiles);
 const ids = [...exclusiveIds, ...professionalIds];
+if (Object.keys(profileMetadata).sort().join('|') !== [...ids].sort().join('|')) {
+  throw new Error('Firm SEO metadata does not match the approved generation list');
+}
+for (const id of professionalIds) {
+  const expected = professionalProfiles[id];
+  const actual = profileMetadata[id].related;
+  if (!actual || actual.path !== expected.path || actual.label !== expected.label) {
+    throw new Error('Professional profile link mismatch: ' + id);
+  }
+}
 const professionalFirms = JSON.parse(readFileSync(join(cwd,'src/data/seoFirmSnapshot.json'),'utf8'));
 const bundle = join(cwd, '.seo-firm-pages-temp.mjs');
 const base = 'https://www.elpasosbestlawyers.com';
@@ -58,12 +69,10 @@ try {
     }
     if (typeof firm.name !== 'string' || !firm.name.trim() || typeof firm.description !== 'string' || !firm.description.trim()) throw new Error(`Missing firm name/description: ${id}`);
     const name = firm.name.trim();
-    const description = id === 'julie-aaron-law'
-      ? 'Connect with Julie Aaron, an El Paso criminal defense attorney handling felony charges, homicide cases and state and federal criminal defense.'
-      : firm.description.trim().replace(/\s+/g,' ').slice(0,300);
-    const title = id === 'julie-aaron-law'
-      ? "Julie Aaron Law - El Paso Criminal Defense Attorney | El Paso's Best Lawyers"
-      : `${name} | El Paso's Best Lawyers`;
+    const { title, description } = profileMetadata[id];
+    if (!title || !description || !title.includes('El Paso')) {
+      throw new Error('Invalid local firm metadata: ' + id);
+    }
     const canonical = `${base}/firm/${id}`;
     const categories = Array.isArray(firm.categories) ? firm.categories.filter(v=>typeof v==='string') : [];
     const specialties = Array.isArray(firm.specialties) ? firm.specialties.filter(v=>typeof v==='string') : [];

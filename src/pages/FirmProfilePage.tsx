@@ -52,6 +52,13 @@ import { trackEvent } from "@/services/analyticsService";
 
 import { getLocalExclusiveShowcase, getLocalShowcasePracticeAreaLink } from "../data/exclusiveShowcases";
 import { useSeo } from "../hooks/use-seo";
+import firmSeoMetadata from "../data/firmSeoMetadata.json";
+
+const approvedFirmSeo: Record<string, {
+  title: string;
+  description: string;
+  related?: { path: string; label: string };
+}> = firmSeoMetadata;
 import { usePublicPremiumVideo } from "@/hooks/use-public-premium-video";
 
 type PaidProfilePlacement = {
@@ -258,7 +265,11 @@ export default function FirmProfilePage() {
   } | null)?.attribution;
   const { id } = useParams<{ id: string }>();
   const localExclusiveShowcase = getLocalExclusiveShowcase(id);
-  const relatedPracticeAreaLink = getLocalShowcasePracticeAreaLink(id);
+  const curatedSeo = id && Object.prototype.hasOwnProperty.call(approvedFirmSeo, id)
+    ? approvedFirmSeo[id]
+    : undefined;
+  const relatedPracticeAreaLink =
+    getLocalShowcasePracticeAreaLink(id) ?? curatedSeo?.related ?? null;
   const isLocalExclusiveShowcase = Boolean(localExclusiveShowcase);
 
   const entitledVideoUrl = usePublicPremiumVideo(
@@ -318,31 +329,32 @@ export default function FirmProfilePage() {
     };
   }, [id]);
 
+  const currentSeoFirm = liveFirm?.id === id ? liveFirm : null;
+
+  const provisionalSeo = loadingFirm ? curatedSeo : undefined;
+  const selectedSeo = currentSeoFirm ? curatedSeo : provisionalSeo;
+
+  const indexableProfile = Boolean(
+    (loadingFirm && curatedSeo) ||
+    (!loadingFirm && currentSeoFirm)
+  );
+
   const seoDescription =
-    liveFirm?.description?.trim() ||
-    liveFirm?.blurb?.trim() ||
-    (liveFirm
-      ? `${liveFirm.name}${liveFirm.city ? ` in ${liveFirm.city}` : ""}${liveFirm.state ? `, ${liveFirm.state}` : ""}. View firm details, practice areas, attorneys, reviews, and contact information.`
+    currentSeoFirm?.description?.trim() ||
+    currentSeoFirm?.blurb?.trim() ||
+    (currentSeoFirm
+      ? currentSeoFirm.name + ". View firm details, legal services and contact information."
       : "Law firm profile information on El Paso's Best Lawyers.");
 
   useSeo({
-    title:
-      id === "julie-aaron-law" && liveFirm
-        ? "Julie Aaron Law - El Paso Criminal Defense Attorney"
-        : liveFirm
-          ? `${liveFirm.name} | El Paso's Best Lawyers`
-          : "Law Firm Profile | El Paso's Best Lawyers",
-    description:
-      id === "julie-aaron-law" && liveFirm
-        ? "Connect with Julie Aaron, an El Paso criminal defense attorney handling felony charges, homicide cases and state and federal criminal defense."
-        : seoDescription,
-    path: id ? `/firm/${id}` : "/firm",
-    robots:
-      !loadingFirm && liveFirm
-        ? "index, follow"
-        : "noindex, nofollow",
-    canonical:
-      !loadingFirm && Boolean(liveFirm),
+    title: selectedSeo?.title ||
+      (currentSeoFirm
+        ? currentSeoFirm.name + " | El Paso's Best Lawyers"
+        : "Law Firm Profile | El Paso's Best Lawyers"),
+    description: selectedSeo?.description || seoDescription,
+    path: id ? "/firm/" + id : "/firm",
+    robots: indexableProfile ? "index, follow" : "noindex, nofollow",
+    canonical: indexableProfile,
   });
 
   const loadLiveFirm = async (firmId: string) => {

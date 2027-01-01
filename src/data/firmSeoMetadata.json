@@ -1,0 +1,66 @@
+{
+  "bill-d-hicks": {
+    "title": "Bill D. Hicks | El Paso Personal Injury & Civil Litigation",
+    "description": "Explore the Law Offices of Bill D. Hicks in El Paso, including personal injury, civil litigation, attorney information and contact details."
+  },
+  "carter-law-firm": {
+    "title": "Carter Law Firm | El Paso Truck & Car Accident Attorneys",
+    "description": "Explore the Carter Law Firm's El Paso personal injury practice, including truck accidents, car crashes, wrongful death and other injury matters."
+  },
+  "cesar-ornelas-injury-law": {
+    "title": "Cesar Ornelas Injury Law | El Paso Personal Injury",
+    "description": "Explore Cesar Ornelas Injury Law in El Paso, including accident, catastrophic injury and wrongful death practice information."
+  },
+  "labinoti-law-firm": {
+    "title": "Labinoti Law Firm | El Paso Serious Injury Attorneys",
+    "description": "Explore Labinoti Law Firm in El Paso, including serious accidents, traumatic brain injuries, catastrophic injuries and firm contact information."
+  },
+  "lozano-meza-law-firm": {
+    "title": "Lozano Meza Law Firm | El Paso Criminal Defense & Injury",
+    "description": "Explore Lozano Meza Law Firm in El Paso, including state and federal criminal defense, personal injury and attorney information."
+  },
+  "scherr-legate-pllc": {
+    "title": "Scherr Legate PLLC | El Paso Workplace Injury Lawyers",
+    "description": "Explore Scherr Legate PLLC in El Paso, including construction accidents, industrial injuries, workplace accidents and catastrophic injury matters."
+  },
+  "julie-aaron-law": {
+    "title": "Julie Aaron Law | El Paso Criminal Defense Attorney",
+    "description": "Explore Julie Aaron Law in El Paso, including felony defense, homicide cases, and state and federal criminal defense.",
+    "related": {
+      "path": "/el-paso-criminal-defense-lawyers/",
+      "label": "El Paso Criminal Defense Lawyers"
+    }
+  },
+  "jm-munoz-law-firm": {
+    "title": "JM Munoz Law Firm | El Paso Property Insurance Claims",
+    "description": "Explore JM Munoz Law Firm in El Paso, including denied, delayed and underpaid property insurance claims and hail or storm damage matters.",
+    "related": {
+      "path": "/el-paso-civil-litigation-lawyers/",
+      "label": "El Paso Civil Litigation Lawyers"
+    }
+  },
+  "dunham-jones": {
+    "title": "Dunham & Jones | El Paso Criminal Defense Attorneys",
+    "description": "Explore Dunham & Jones in El Paso, including DWI, drug possession, assault, misdemeanor and felony defense practice information.",
+    "related": {
+      "path": "/el-paso-criminal-defense-lawyers/",
+      "label": "El Paso Criminal Defense Lawyers"
+    }
+  },
+  "nava-law-texas": {
+    "title": "Nava Law Texas | El Paso Criminal Defense Attorneys",
+    "description": "Explore Nava Law Texas in El Paso, including DWI defense, drug charges, assault, misdemeanor and felony matters.",
+    "related": {
+      "path": "/el-paso-criminal-defense-lawyers/",
+      "label": "El Paso Criminal Defense Lawyers"
+    }
+  },
+  "bieganowski-law-group": {
+    "title": "Bieganowski Law Group | El Paso Personal Injury",
+    "description": "Explore Bieganowski Law Group in El Paso, including auto accident and serious personal injury practice information.",
+    "related": {
+      "path": "/el-paso-personal-injury-lawyers/",
+      "label": "El Paso Personal Injury Lawyers"
+    }
+  }
+}
