@@ -7,6 +7,7 @@ import type { PracticeAreaPageData } from "../data/practiceAreaPages";
 
 const relatedPages = [
   ["Federal Criminal Defense", "/el-paso-federal-criminal-defense-lawyers/"],
+  ["Appeals and Appellate Law", "/el-paso-appeals-lawyers/"],
   ["Weapons Charges", "/el-paso-weapons-charges-lawyers/"],
   ["Probation Violations", "/el-paso-probation-violation-lawyers/"],
   ["DWI / DUI", "/el-paso-dwi-lawyers/"],

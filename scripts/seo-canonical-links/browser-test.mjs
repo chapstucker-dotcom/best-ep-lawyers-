@@ -37,6 +37,8 @@ const samples = [
   '/el-paso-car-accident-lawyers/',
   '/el-paso-drug-crimes-lawyers/',
   '/el-paso-criminal-defense-lawyers/',
+  '/el-paso-federal-criminal-defense-lawyers/',
+  '/el-paso-appeals-lawyers/',
   '/guides/el-paso-bicycle-pedestrian-safety/',
   '/guides/el-paso-traffic-crash-statistics/',
   '/el-paso-pedestrian-accident-lawyers/',
@@ -401,6 +403,39 @@ try {
     if (path === '/el-paso-retaliation-lawyers/' &&
         !(await page.locator('main').textContent()).includes('Texas Labor Code Section 451.001')) {
       throw Error("Workers compensation retaliation education missing");
+    }
+
+    const federalResourceLinks = {
+      '/el-paso-federal-criminal-defense-lawyers/': [
+        '/el-paso-criminal-defense-lawyers/',
+        '/el-paso-appeals-lawyers/',
+        '/es/abogados-de-defensa-penal-el-paso/',
+        'https://www.txwd.uscourts.gov/court-information/jurisdiction-and-venue/',
+        'https://www.uscourts.gov/about-federal-courts/types-cases/criminal-cases',
+        'https://www.uscourts.gov/about-federal-courts/defender-services',
+        'https://www.uscourts.gov/court-records/find-a-case-pacer',
+      ],
+      '/el-paso-appeals-lawyers/': [
+        '/el-paso-federal-criminal-defense-lawyers/',
+        'https://www.ca5.uscourts.gov/about-the-court',
+        'https://www.ca5.uscourts.gov/rules-procedures',
+        'https://www.uscourts.gov/forms-rules/current-rules-practice-procedure',
+        'https://www.txcourts.gov/8thcoa',
+      ],
+      '/el-paso-criminal-defense-lawyers/': [
+        '/el-paso-federal-criminal-defense-lawyers/',
+        '/el-paso-appeals-lawyers/',
+      ],
+    };
+
+    if (federalResourceLinks[path]) {
+      for (const href of federalResourceLinks[path]) {
+        if (!links.includes(href)) {
+          throw Error("Missing federal court resource: " + path + " " + href);
+        }
+      }
+
+      console.log("PASS: Federal court and appellate resources " + path);
     }
 
     if (path === '/el-paso-criminal-defense-lawyers/') {

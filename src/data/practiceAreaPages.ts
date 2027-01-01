@@ -2388,12 +2388,27 @@ export const practiceAreaPages: PracticeAreaPageData[] = [
       "You need advice before deciding whether to speak with federal investigators or prosecutors.",
     ],
     localContent: [
+      "The United States District Court for the Western District of Texas includes an El Paso Division serving El Paso and Hudspeth counties. Federal criminal proceedings are distinct from cases handled in Texas state criminal courts.",
+      "Individuals and families seeking information about a pending federal case can begin by identifying the court, division, case number, assigned attorney and scheduled court dates. Retain available charging documents, notices, release orders and correspondence for review with counsel.",
+      "Public federal court records may be available through PACER or the appropriate court clerk. Access restrictions and fees may apply, and not every investigation or court document is publicly available.",
+      "Federal defendants who cannot afford representation may qualify for appointed counsel under the Criminal Justice Act. Representation may be provided by a federal defender or an appointed private attorney, depending on the court's determination.",
+      "A federal criminal defense attorney evaluates matters involving investigation, charges, trial and sentencing. When a judgment has already been entered, appellate counsel may help determine whether an appeal or another review procedure is available.",
       "El Paso is part of the Western District of Texas and is a major border community where federal prosecutions may involve multiple investigative agencies and offenses connected to interstate or international activity.",
       "Federal cases in the El Paso Division may involve the FBI, DEA, HSI, ATF, U.S. Border Patrol, IRS-CI, or other federal agencies depending on the investigation.",
       "Federal criminal practice can involve grand-jury proceedings, extensive discovery, detention hearings, motion practice, plea negotiations, trial preparation, sentencing, and supervised-release issues.",
       "An El Paso federal criminal defense attorney can evaluate the investigation, charging documents, search warrants, discovery, potential motions, guideline exposure, negotiations, trial issues, and sentencing considerations in the Western District of Texas.",
     ],
     faqs: [
+      {
+        question: "Which federal district court serves El Paso?",
+        answer:
+          "The El Paso Division of the United States District Court for the Western District of Texas serves El Paso and Hudspeth counties. The appropriate court for a particular case depends on jurisdiction, venue and the circumstances.",
+      },
+      {
+        question: "What if I cannot afford a federal criminal defense attorney?",
+        answer:
+          "Eligible federal defendants may receive court-appointed representation through the Criminal Justice Act. The court determines eligibility and whether appointed representation is appropriate.",
+      },
       {
         question: "What makes a federal criminal case different from a Texas state case?",
         answer:
@@ -2446,15 +2461,21 @@ export const practiceAreaPages: PracticeAreaPageData[] = [
       },
     ],
     relatedPages: [
+      { label: "Federal Appeals and Appellate Law", path: "/el-paso-appeals-lawyers/" },
+      { label: "Spanish Criminal Defense Resources", path: "/es/abogados-de-defensa-penal-el-paso/" },
       { label: "Criminal Defense", path: "/el-paso-criminal-defense-lawyers/" },
       { label: "Drug Crimes", path: "/el-paso-drug-crimes-lawyers/" },
       { label: "Weapons Charges", path: "/el-paso-weapons-charges-lawyers/" },
       { label: "Immigration", path: "/el-paso-immigration-lawyers/" },
     ],
     resourceLinks: [
+      { label: "Western District of Texas: Court Jurisdiction and Venue", path: "https://www.txwd.uscourts.gov/court-information/jurisdiction-and-venue/" },
+      { label: "U.S. Courts: Understanding Federal Criminal Cases", path: "https://www.uscourts.gov/about-federal-courts/types-cases/criminal-cases" },
+      { label: "U.S. Courts: Federal Defender Services", path: "https://www.uscourts.gov/about-federal-courts/defender-services" },
+      { label: "U.S. Courts: Finding Federal Court Records", path: "https://www.uscourts.gov/court-records/find-a-case-pacer" },
       { label: "Browse All Texas Law Guides", path: "/guides/" },
     ],
-    lastUpdated: "August 31, 2026",
+    lastUpdated: "December 31, 2026",
   },
 
   {
@@ -4670,12 +4691,26 @@ export const practiceAreaPages: PracticeAreaPageData[] = [
       "You believe extraordinary relief such as mandamus may be necessary because an ordinary appeal may not provide an adequate remedy.",
     ],
     localContent: [
+      "Determining whether an appeal belongs in the Texas state appellate system or the federal appellate system is an important first step. The originating court, type of decision and applicable jurisdictional requirements affect where review may be sought.",
+      "Federal appeals from the Western District of Texas generally fall within the jurisdiction of the United States Court of Appeals for the Fifth Circuit. Texas state court appeals may proceed through the Eighth Court of Appeals or another appropriate appellate court, depending on the case.",
+      "Federal appellate procedure is governed by the Federal Rules of Appellate Procedure and applicable circuit rules. Notice-of-appeal deadlines can be short, particularly in criminal matters. A lawyer should review the actual judgment, docket, relevant motions and current rules promptly.",
+      "When consulting an El Paso federal appeals attorney, identify the originating court, case number, date the judgment or order was entered, existing representation, notices received and any known deadlines. A direct appeal, post-judgment motion and collateral challenge are distinct procedures with different requirements.",
       "The Eighth Court of Appeals is located in El Paso and has appellate jurisdiction over qualifying civil and criminal cases from district and county courts in El Paso County and other counties within its appellate district. It also has jurisdiction over certain original proceedings, including mandamus matters.",
       "Federal cases originating in the Western District of Texas may proceed to the United States Court of Appeals for the Fifth Circuit when federal appellate jurisdiction exists. Federal appellate rules, deadlines, briefing requirements, and standards differ from Texas state appellate procedure.",
       "Useful appellate materials can include the signed judgment or order, docket sheet, pleadings, motions, responses, objections, offers of proof, findings of fact and conclusions of law, jury charge materials, exhibits, clerk's record, reporter's record, hearing or trial transcripts, and post-judgment motions.",
       "An El Paso appellate attorney can review the procedural history and record, identify potentially reviewable issues, assess preservation and jurisdiction, research the applicable standard of review, prepare appellate briefing, and explain the possible appellate remedies and next steps.",
     ],
     faqs: [
+      {
+        question: "Where are federal appeals from El Paso heard?",
+        answer:
+          "Qualifying appeals from the Western District of Texas generally proceed to the United States Court of Appeals for the Fifth Circuit. State court appeals follow a separate appellate system.",
+      },
+      {
+        question: "Do federal criminal appeals have the same deadlines as Texas state appeals?",
+        answer:
+          "No single deadline applies to both systems. Federal and state appellate procedures have different rules, with requirements that depend on the case and decision being reviewed. Prompt review of the current rules and docket is important.",
+      },
       {
         question: "What does an appellate lawyer do?",
         answer:
@@ -4734,9 +4769,13 @@ export const practiceAreaPages: PracticeAreaPageData[] = [
       { label: "Federal Criminal Defense", path: "/el-paso-federal-criminal-defense-lawyers/" },
     ],
     resourceLinks: [
+      { label: "U.S. Court of Appeals for the Fifth Circuit", path: "https://www.ca5.uscourts.gov/about-the-court" },
+      { label: "Fifth Circuit: Rules and Procedures", path: "https://www.ca5.uscourts.gov/rules-procedures" },
+      { label: "U.S. Courts: Current Federal Rules of Procedure", path: "https://www.uscourts.gov/forms-rules/current-rules-practice-procedure" },
+      { label: "Texas Eighth Court of Appeals in El Paso", path: "https://www.txcourts.gov/8thcoa" },
       { label: "Browse All Texas Law Guides", path: "/guides/" },
     ],
-    lastUpdated: "September 9, 2026",
+    lastUpdated: "December 31, 2026",
   },
   {
     path: "/el-paso-civil-rights-lawyers",
