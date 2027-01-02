@@ -1379,7 +1379,7 @@ const visibleFeaturedFirms = useMemo(() => {
       </section>
 
       {/* How it works */}
-      <section className="bg-gradient-to-br from-[#0F2A43] to-[#1FA8A1] py-16 text-white">
+      <section data-epbl-lazy-layout="how-it-works" className="bg-gradient-to-br from-[#0F2A43] to-[#1FA8A1] py-16 text-white">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <h2 className="mb-12 text-center text-3xl font-bold">
             How It Works
@@ -1432,7 +1432,7 @@ const visibleFeaturedFirms = useMemo(() => {
       </section>
 
       <section
-        id="legal-media-feature"
+        id="legal-media-feature" data-epbl-lazy-layout="legal-media"
         className="relative overflow-hidden bg-gradient-to-br from-[#071D2F] via-[#0F2A43] to-[#176B78] py-16 text-white sm:py-24"
       >
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
@@ -1508,7 +1508,7 @@ const visibleFeaturedFirms = useMemo(() => {
 
       {/* Resources */}
       <section
-        id="resources"
+        id="resources" data-epbl-lazy-layout="guides"
         className="border-y border-slate-200 bg-[#F5F7FA] py-16 sm:py-24"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -1538,7 +1538,7 @@ const visibleFeaturedFirms = useMemo(() => {
 
       {/* Community Legal Resources feature */}
       <section
-        id="community-resources-feature"
+        id="community-resources-feature" data-epbl-lazy-layout="community"
         className="border-y border-slate-200 bg-[#F5F7FA] py-16 sm:py-24"
       >
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
@@ -1651,7 +1651,7 @@ const visibleFeaturedFirms = useMemo(() => {
 
       {/* Disclaimers */}
       <section
-        id="disclaimers"
+        id="disclaimers" data-epbl-lazy-layout="disclaimers"
         className="bg-gray-50 py-16"
       >
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">

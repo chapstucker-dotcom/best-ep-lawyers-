@@ -86,3 +86,45 @@
         box-shadow: 0 12px 24px rgba(15, 42, 67, 0.25);
     }
 }
+
+/* Homepage-only mobile offscreen rendering. */
+@supports (content-visibility: auto) and (contain-intrinsic-block-size: auto 1px) {
+  @media (max-width: 767px) {
+    [data-epbl-lazy-layout] { content-visibility: auto; }
+  }
+  @media (min-width: 0px) and (max-width: 359px) {
+    [data-epbl-lazy-layout="how-it-works"] { contain-intrinsic-block-size: auto 664px; }
+    [data-epbl-lazy-layout="legal-media"] { contain-intrinsic-block-size: auto 1387px; }
+    [data-epbl-lazy-layout="guides"] { contain-intrinsic-block-size: auto 2791px; }
+    [data-epbl-lazy-layout="community"] { contain-intrinsic-block-size: auto 2802px; }
+    [data-epbl-lazy-layout="disclaimers"] { contain-intrinsic-block-size: auto 604px; }
+  }
+  @media (min-width: 360px) and (max-width: 434px) {
+    [data-epbl-lazy-layout="how-it-works"] { contain-intrinsic-block-size: auto 644px; }
+    [data-epbl-lazy-layout="legal-media"] { contain-intrinsic-block-size: auto 1259px; }
+    [data-epbl-lazy-layout="guides"] { contain-intrinsic-block-size: auto 2329px; }
+    [data-epbl-lazy-layout="community"] { contain-intrinsic-block-size: auto 2436px; }
+    [data-epbl-lazy-layout="disclaimers"] { contain-intrinsic-block-size: auto 604px; }
+  }
+  @media (min-width: 435px) and (max-width: 539px) {
+    [data-epbl-lazy-layout="how-it-works"] { contain-intrinsic-block-size: auto 644px; }
+    [data-epbl-lazy-layout="legal-media"] { contain-intrinsic-block-size: auto 1143px; }
+    [data-epbl-lazy-layout="guides"] { contain-intrinsic-block-size: auto 1984px; }
+    [data-epbl-lazy-layout="community"] { contain-intrinsic-block-size: auto 2212px; }
+    [data-epbl-lazy-layout="disclaimers"] { contain-intrinsic-block-size: auto 508px; }
+  }
+  @media (min-width: 540px) and (max-width: 639px) {
+    [data-epbl-lazy-layout="how-it-works"] { contain-intrinsic-block-size: auto 644px; }
+    [data-epbl-lazy-layout="legal-media"] { contain-intrinsic-block-size: auto 1066px; }
+    [data-epbl-lazy-layout="guides"] { contain-intrinsic-block-size: auto 1804px; }
+    [data-epbl-lazy-layout="community"] { contain-intrinsic-block-size: auto 2088px; }
+    [data-epbl-lazy-layout="disclaimers"] { contain-intrinsic-block-size: auto 484px; }
+  }
+  @media (min-width: 640px) and (max-width: 767px) {
+    [data-epbl-lazy-layout="how-it-works"] { contain-intrinsic-block-size: auto 644px; }
+    [data-epbl-lazy-layout="legal-media"] { contain-intrinsic-block-size: auto 804px; }
+    [data-epbl-lazy-layout="guides"] { contain-intrinsic-block-size: auto 1631px; }
+    [data-epbl-lazy-layout="community"] { contain-intrinsic-block-size: auto 1606px; }
+    [data-epbl-lazy-layout="disclaimers"] { contain-intrinsic-block-size: auto 484px; }
+  }
+}

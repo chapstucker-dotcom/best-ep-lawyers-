@@ -1102,6 +1102,126 @@ try {
     }
   }
 
+
+  {
+    const context = await browser.newContext({
+      viewport: { width: 390, height: 844 },
+      isMobile: true,
+      hasTouch: true
+    });
+
+    try {
+      const page = await context.newPage();
+
+      await page.addInitScript(() => {
+        const NativeObserver = window.IntersectionObserver;
+
+        window.__epblMediaObserver = {
+          observed: false,
+          started: false
+        };
+
+        window.IntersectionObserver = class extends NativeObserver {
+          observe(target) {
+            if (target.id === "legal-media-feature") {
+              this.epblMedia = true;
+              window.__epblMediaObserver.observed = true;
+            }
+
+            return super.observe(target);
+          }
+
+          disconnect() {
+            if (this.epblMedia) {
+              window.__epblMediaObserver.started = true;
+            }
+
+            return super.disconnect();
+          }
+        };
+      });
+
+      await page.route("**/*", route => {
+        return route.request().url().startsWith(base + "/")
+          ? route.continue()
+          : route.abort();
+      });
+
+      await page.goto(base + "/", {
+        waitUntil: "domcontentloaded"
+      });
+
+      await page.waitForFunction(() =>
+        window.__epblMediaObserver?.observed
+      );
+
+      await page.waitForTimeout(500);
+
+      const early = await page.evaluate(() =>
+        window.__epblMediaObserver.started
+      );
+
+      if (early) throw Error("Homepage media activated prematurely");
+
+      const sections = page.locator("[data-epbl-lazy-layout]");
+
+      if (await sections.count() !== 5) {
+        throw Error("Unexpected deferred layout scope");
+      }
+
+      const styles = await sections.evaluateAll(elements =>
+        elements.map(el => getComputedStyle(el).contentVisibility)
+      );
+
+      if (styles.some(value => value !== "auto")) {
+        throw Error("Mobile layout optimization missing");
+      }
+
+      await page.locator("#legal-media-feature").evaluate(el =>
+        el.scrollIntoView({ block: "start", behavior: "instant" })
+      );
+
+      await page.waitForFunction(() =>
+        window.__epblMediaObserver.started
+      );
+
+      for (const id of [
+        "resources",
+        "community-resources-feature",
+        "disclaimers"
+      ]) {
+        const heading = page.locator("#" + id + " h2").first();
+
+        await heading.scrollIntoViewIfNeeded();
+
+        if (!await heading.isVisible()) {
+          throw Error("Deferred section failed to reveal: " + id);
+        }
+      }
+
+      if (await page.locator("#resources a[href*='/guides/']").count() < 6) {
+        throw Error("Homepage legal guide links missing");
+      }
+
+      console.log("PASS: mobile deferred layout and media activation");
+      console.log("PASS: deferred homepage content and guide links preserved");
+
+      await page.setViewportSize({ width: 1280, height: 900 });
+
+      const desktop = await sections.evaluateAll(elements =>
+        elements.map(el => getComputedStyle(el).contentVisibility)
+      );
+
+      if (desktop.some(value => value !== "visible")) {
+        throw Error("Mobile optimization leaked to desktop");
+      }
+
+      console.log("PASS: desktop rendering unchanged");
+    } finally {
+      await context.close();
+    }
+  }
+
   for (const testPath of ["/", "/el-paso-personal-injury-lawyers/"]) {
     const context = await browser.newContext({
       viewport: { width: 390, height: 844 },

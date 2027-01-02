@@ -662,10 +662,36 @@ export function HomepageLegalMedia() {
       }
     }
 
-    void load();
+    const section = document.getElementById("legal-media-feature");
+    let observer: IntersectionObserver | undefined;
+    let started = false;
+
+    const start = () => {
+      if (!active || started) return;
+      started = true;
+      observer?.disconnect();
+      void load();
+    };
+
+    if (
+      section &&
+      window.matchMedia("(max-width: 767px)").matches &&
+      typeof IntersectionObserver !== "undefined"
+    ) {
+      observer = new IntersectionObserver(entries => {
+        if (entries.some(entry => entry.isIntersecting)) start();
+      }, { rootMargin: "800px 0px" });
+
+      observer.observe(section);
+      section.addEventListener("focusin", start);
+    } else {
+      start();
+    }
 
     return () => {
       active = false;
+      observer?.disconnect();
+      section?.removeEventListener("focusin", start);
     };
   }, []);
 
