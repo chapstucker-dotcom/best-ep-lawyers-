@@ -970,6 +970,80 @@ try {
     }
     await page.close();
   }
+
+  for (const testPath of ["/", "/el-paso-personal-injury-lawyers/"]) {
+    const context = await browser.newContext({
+      viewport: { width: 390, height: 844 },
+      isMobile: true,
+      hasTouch: true
+    });
+
+    try {
+      const page = await context.newPage();
+      let widgetRequests = 0;
+
+      await page.route("**/*", async route => {
+        const url = route.request().url();
+
+        if (url.startsWith(base + "/")) {
+          return route.continue();
+        }
+
+        if (url.startsWith(
+          "https://challenges.cloudflare.com/turnstile/v0/api.js"
+        )) {
+          widgetRequests++;
+
+          return route.fulfill({
+            status: 200,
+            contentType: "application/javascript",
+            body: 'window.turnstile = {' +
+              'render(el) { el.setAttribute("data-epbl-test-turnstile", "true"); return "mock-widget"; },' +
+              'remove() {}, reset() {} };'
+          });
+        }
+
+        return route.abort();
+      });
+
+      await page.goto(base + testPath, {
+        waitUntil: "domcontentloaded",
+        timeout: 30000
+      });
+
+      await page.waitForFunction(() => {
+        const root = document.getElementById("root");
+
+        return root &&
+          Object.keys(root).some(key =>
+            key.startsWith("__reactContainer$")) &&
+          root.querySelector("#lead-form form");
+      }, {}, { timeout: 20000 });
+
+      await page.waitForTimeout(500);
+
+      if (widgetRequests !== 0 ||
+          await page.locator("script[data-epbl-turnstile]").count()) {
+        throw Error("Turnstile loaded prematurely: " + testPath);
+      }
+
+      await page.locator("#lead-form").evaluate(element =>
+        element.scrollIntoView({ block: "start", behavior: "instant" })
+      );
+
+      await page.locator(
+        '#lead-form [data-epbl-test-turnstile="true"]'
+      ).waitFor({ state: "attached", timeout: 15000 });
+
+      if (widgetRequests !== 1) {
+        throw Error("Unexpected Turnstile loader count: " + testPath);
+      }
+
+      console.log("PASS: deferred security widget " + testPath);
+    } finally {
+      await context.close();
+    }
+  }
 } finally {
   if(browser) await browser.close();
   await new Promise(resolve=>server.close(resolve));

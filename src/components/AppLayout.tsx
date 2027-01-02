@@ -961,6 +961,8 @@ const visibleFeaturedFirms = useMemo(() => {
                             <img
                               src={logo}
                               alt={`${firm.name} logo`}
+                              loading="lazy"
+                              decoding="async"
                               className="max-h-24 max-w-[90%] object-contain"
                             />
                           ) : (
@@ -1066,6 +1068,8 @@ const visibleFeaturedFirms = useMemo(() => {
                               <img
                                 src={logo}
                                 alt={`${firm.name} logo`}
+                                loading="lazy"
+                                decoding="async"
                                 className="max-h-16 max-w-full object-contain"
                               />
                             ) : (

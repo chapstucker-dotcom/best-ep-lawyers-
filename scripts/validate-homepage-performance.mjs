@@ -46,4 +46,22 @@ assert(
 );
 
 console.log('PASS: SPANISH LEGAL CONTENT DEFERRED FROM HOMEPAGE');
+const localCss = readdirSync('dist/assets')
+    .filter(name => name.endsWith('.css'))
+    .map(name => readFileSync('dist/assets/' + name, 'utf8'))
+    .join('\n');
+
+assert(!localCss.includes('fonts.googleapis.com'),
+    'External render-blocking Google Fonts import remains');
+
+assert(localCss.includes('Inter Variable'),
+    'Local Inter font missing');
+
+assert(localCss.includes('JetBrains Mono Variable'),
+    'Local JetBrains Mono font missing');
+
+assert(readdirSync('dist/assets').some(name => name.endsWith('.woff2')),
+    'Local WOFF2 font assets missing');
+
+console.log('PASS: LOCALLY HOSTED FONTS');
 console.log('PASS: HOMEPAGE PERFORMANCE BUDGET, GUIDE LINKS AND HERO PRIORITY');

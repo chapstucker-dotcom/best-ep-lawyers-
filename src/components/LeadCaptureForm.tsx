@@ -743,7 +743,7 @@ export default function LeadCaptureForm({
                   </>
                 )}
               </Button>
-              <LeadTurnstile onToken={setTurnstileToken} resetKey={turnstileResetKey} />
+              <LeadTurnstile deferUntilNearViewport onToken={setTurnstileToken} resetKey={turnstileResetKey} />
             </form>
           </div>
         </div>
@@ -978,7 +978,7 @@ export default function LeadCaptureForm({
           <p className="text-center text-xs leading-5 text-gray-500">
             {es ? "EPBL recibe su solicitud y solo la comparte con los despachos que autorice. El envío no crea una relación abogado-cliente ni garantiza representación. No incluya información confidencial. Consulte nuestra " : "EPBL receives your request and shares it only with firms you authorize. Submission does not establish an attorney-client relationship or guarantee representation. Do not include confidential or highly sensitive information. See our "}<a href="/privacy" className="font-semibold underline">{es ? "Política de privacidad" : "Privacy Policy"}</a>.
           </p>
-          <LeadTurnstile onToken={setTurnstileToken} resetKey={turnstileResetKey} />
+          <LeadTurnstile deferUntilNearViewport onToken={setTurnstileToken} resetKey={turnstileResetKey} />
         </form>
       </div>
     </section>

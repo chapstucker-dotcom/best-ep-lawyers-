@@ -6,6 +6,8 @@ import { preparePracticeAreaPage } from "./routes/deferredPracticeAreaPages";
 import { initializeLeadAttribution } from "./services/leadAttribution";
 import MetaPixelTracker from "./components/MetaPixelTracker";
 import { Analytics } from "@vercel/analytics/react";
+import "@fontsource-variable/inter";
+import "@fontsource-variable/jetbrains-mono";
 import "./index.css";
 
 function ScrollToTop() {

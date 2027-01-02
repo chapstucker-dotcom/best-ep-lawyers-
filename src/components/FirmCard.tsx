@@ -193,6 +193,8 @@ export default function FirmCard({
           <img
             src={logo}
             alt={`${firm.name} logo`}
+            loading="lazy"
+            decoding="async"
             className="h-full w-full object-contain p-6"
           />
         ) : (
