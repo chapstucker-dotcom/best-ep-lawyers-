@@ -330,6 +330,42 @@ try {
       console.log('PASS: Truck search-intent differentiation ' + path);
     }
 
+
+    if (path === '/el-paso-personal-injury-lawyers/') {
+      const section = page.locator('#personal-injury-local-resources');
+
+      if (await section.count() !== 1) {
+        throw Error('Missing personal injury local resources');
+      }
+
+      const localLinks = await section.locator('a[href]').evaluateAll(
+        anchors => anchors.map(a => a.getAttribute('href'))
+      );
+
+      for (const href of [
+        'https://epcounty.com/576/Records-Search',
+        'https://www.txdot.gov/data-maps/crash-reports-records.html',
+        'https://www.tdi.texas.gov/consumer/get-help-with-an-insurance-complaint.html',
+        '/guides/how-to-get-texas-crash-report-el-paso/',
+        '/guides/how-to-choose-a-lawyer-el-paso/',
+        '/guides/el-paso-traffic-crash-statistics/',
+      ]) {
+        if (!localLinks.includes(href)) {
+          throw Error('Missing personal injury local resource: ' + href);
+        }
+      }
+
+      const content = await section.textContent();
+
+      if (!content.includes('El Paso County') ||
+          !content.includes('Horizon City') ||
+          !content.includes('New Mexico')) {
+        throw Error('Missing personal injury regional context');
+      }
+
+      console.log('PASS: Personal injury local SEO and official resources');
+    }
+
     const spanishCarRoute = '/es/abogados-de-accidentes-de-auto-el-paso/';
 
     if (path === spanishCarRoute) {

@@ -562,6 +562,77 @@ export default function PersonalInjury() {
               </Link>
               . Deadlines for other personal injury claims can differ, so seek advice about your specific circumstances.
             </p>
+            <div id="personal-injury-local-resources" className="mt-8 rounded-2xl border border-slate-800 bg-slate-900 p-6">
+              <h3 className="text-xl font-bold text-amber-400">
+                Local Records and Resources for El Paso Injury Claims
+              </h3>
+
+              <p className="mt-4 leading-7 text-slate-300">
+                Whether an injury occurred in Central El Paso, the Eastside,
+                the Westside, Horizon City, or another part of El Paso County,
+                document the location, date, responding agency, and available
+                incident or insurance reference numbers. For incidents involving
+                New Mexico or other jurisdictions, tell your attorney exactly
+                where the injury occurred so applicable legal requirements can
+                be evaluated.
+              </p>
+
+              <ul className="mt-5 space-y-4 text-slate-300">
+                <li>
+                  <a href="https://epcounty.com/576/Records-Search"
+                    target="_blank" rel="noopener noreferrer"
+                    className="font-semibold text-amber-400 hover:underline">
+                    El Paso County Records Search
+                  </a>
+                  : Find available public civil case information.
+                </li>
+
+                <li>
+                  <a href="https://www.txdot.gov/data-maps/crash-reports-records.html"
+                    target="_blank" rel="noopener noreferrer"
+                    className="font-semibold text-amber-400 hover:underline">
+                    TxDOT Crash Reports and Records
+                  </a>
+                  : Learn about obtaining eligible Texas crash reports.
+                </li>
+
+                <li>
+                  <a href="https://www.tdi.texas.gov/consumer/get-help-with-an-insurance-complaint.html"
+                    target="_blank" rel="noopener noreferrer"
+                    className="font-semibold text-amber-400 hover:underline">
+                    Texas Department of Insurance
+                  </a>
+                  : Explore help with insurance questions and complaints.
+                </li>
+
+                <li>
+                  <Link to="/guides/how-to-get-texas-crash-report-el-paso/"
+                    className="font-semibold text-amber-400 hover:underline">
+                    How to Obtain a Texas Crash Report in El Paso
+                  </Link>
+                </li>
+
+                <li>
+                  <Link to="/guides/how-to-choose-a-lawyer-el-paso/"
+                    className="font-semibold text-amber-400 hover:underline">
+                    How to Choose an El Paso Lawyer
+                  </Link>
+                </li>
+
+                <li>
+                  <Link to="/guides/el-paso-traffic-crash-statistics/"
+                    className="font-semibold text-amber-400 hover:underline">
+                    El Paso Traffic Crash Statistics
+                  </Link>
+                </li>
+              </ul>
+
+              <p className="mt-5 text-sm leading-6 text-slate-400">
+                These resources provide general information. They do not
+                determine fault, establish filing deadlines, or replace advice
+                from a qualified attorney.
+              </p>
+            </div>
           </article>
           <aside className="rounded-2xl border border-slate-800 bg-slate-900 p-7">
             <h2 className="text-xl font-bold text-amber-400">Start with the type of claim</h2>
