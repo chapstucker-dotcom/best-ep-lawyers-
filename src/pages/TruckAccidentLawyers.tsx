@@ -382,6 +382,19 @@ import type { PracticeAreaPageData } from "../data/practiceAreaPages";
               information.
             </p>
 
+            <p id="truck-crash-topics" style={{ marginBottom: "28px" }}>
+              Truck accident claims can involve delivery vehicles, work trucks,
+              commercial fleets and tractor-trailers. The applicable rules depend
+              on the vehicle, its operation and the circumstances of the crash.
+              For more specific information, explore our{" "}
+              <a href="/el-paso-semi-truck-accident-lawyer/" className="font-semibold text-amber-400 underline">
+                semi-truck carrier and trucking regulations resources
+              </a>{" "}or our{" "}
+              <a href="/el-paso-18-wheeler-accident-lawyer/" className="font-semibold text-amber-400 underline">
+                18-wheeler collision evidence and serious injury resources
+              </a>.
+            </p>
+
             <p style={{ marginBottom: "28px" }}>
               If you have been injured in a truck, semi-truck or 18-wheeler
               crash, our{" "}

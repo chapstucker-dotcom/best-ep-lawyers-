@@ -35,6 +35,10 @@ const samples = [
   '/el-paso-construction-accident-lawyers/',
   '/el-paso-drunk-driving-accident-lawyers/',
   '/el-paso-car-accident-lawyers/',
+  '/el-paso-truck-accident-lawyers/',
+  '/el-paso-semi-truck-accident-lawyer/',
+  '/el-paso-18-wheeler-accident-lawyer/',
+  '/guides/truck-accident-evidence-texas/',
   '/el-paso-motorcycle-accident-lawyers/',
   '/guides/what-to-do-after-motorcycle-accident-el-paso/',
   '/el-paso-t-bone-accident-lawyers/',
@@ -297,6 +301,33 @@ try {
       '/guides/what-to-do-after-motorcycle-accident-el-paso/'
     ].includes(path) && !links.includes(motorcycleRoute)) {
       throw Error('Missing motorcycle backlink: ' + path);
+    }
+
+    const truckLinks = {
+      '/el-paso-truck-accident-lawyers/': ['/el-paso-semi-truck-accident-lawyer/', '/el-paso-18-wheeler-accident-lawyer/', '/guides/truck-accident-evidence-texas/'],
+      '/el-paso-semi-truck-accident-lawyer/': ['/el-paso-truck-accident-lawyers/', '/el-paso-18-wheeler-accident-lawyer/', '/guides/truck-accident-evidence-texas/', 'https://safer.fmcsa.dot.gov/companysnapshot.aspx', 'https://www.fmcsa.dot.gov/regulations/hours-of-service', 'https://www.fmcsa.dot.gov/regulations/cargo-securement/cargo-securement-rules', 'https://www.ecfr.gov/current/title-49/subtitle-B/chapter-III/subchapter-B/part-396'],
+      '/el-paso-18-wheeler-accident-lawyer/': ['/el-paso-truck-accident-lawyers/', '/el-paso-semi-truck-accident-lawyer/', '/guides/truck-accident-evidence-texas/', 'https://www.fmcsa.dot.gov/hours-service/elds/how-long-must-motor-carrier-retain-electronic-logging-device-eld-record-duty-0', 'https://www.txdot.gov/data-maps/crash-reports-records.html'],
+      '/guides/truck-accident-evidence-texas/': ['/el-paso-truck-accident-lawyers/'],
+    };
+
+    if (truckLinks[path]) {
+      for (const href of truckLinks[path]) {
+        if (!links.includes(href)) {
+          throw Error('Missing truck resource: ' + path + ' ' + href);
+        }
+      }
+
+      if (path === '/el-paso-truck-accident-lawyers/' &&
+          await page.locator('#truck-crash-topics').count() !== 1) {
+        throw Error('Truck topic differentiation missing');
+      }
+
+      if (['/el-paso-semi-truck-accident-lawyer/', '/el-paso-18-wheeler-accident-lawyer/'].includes(path) &&
+          await page.locator('#official-legal-resources').count() !== 1) {
+        throw Error('Missing trucking official resources');
+      }
+
+      console.log('PASS: Truck search-intent differentiation ' + path);
     }
 
     const spanishSections = {

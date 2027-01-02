@@ -11,5 +11,5 @@ export default function PracticeAreaPage() {
     return <NotFound />;
   }
 
-  return <PracticeAreaTemplate page={page} />;
+  return <PracticeAreaTemplate page={page} officialResources={page.officialResources} />;
 }

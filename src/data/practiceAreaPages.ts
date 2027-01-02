@@ -22,6 +22,7 @@ export type PracticeAreaPageData = {
   faqs: PracticeAreaFaq[];
   relatedPages: RelatedPracticeArea[];
   resourceLinks?: RelatedPracticeArea[];
+  officialResources?: ReadonlyArray<{ label: string; url: string }>;
   lastUpdated?: string;
 };
 
@@ -3216,7 +3217,7 @@ export const practiceAreaPages: PracticeAreaPageData[] = [
     description:
       "Compare El Paso 18-wheeler accident attorneys handling tractor-trailer crashes, FMCSA compliance, driver fatigue, electronic logging data, black-box evidence, cargo issues, catastrophic injuries, and wrongful death.",
     metaDescription:
-      "Compare El Paso 18-wheeler accident lawyers for serious tractor-trailer crashes, driver logs, electronic evidence and trucking safety investigations.",
+      "Compare El Paso 18-wheeler accident lawyers and learn about crash reconstruction, electronic vehicle evidence, serious injuries and legal options.",
     heroText:
       "Compare El Paso 18-wheeler accident attorneys handling serious tractor-trailer crashes, federal trucking regulations, electronic evidence, interstate carriers, catastrophic injuries, and wrongful death claims.",
     topics: [
@@ -3234,6 +3235,7 @@ export const practiceAreaPages: PracticeAreaPageData[] = [
       "Wrongful Death",
     ],
     overview: [
+      "People injured in serious 18-wheeler collisions may need to document treatment, rehabilitation, missed work, changes in daily activities and future care requirements. These records address different issues from the evidence used to reconstruct the collision.",
       "After a serious tractor-trailer collision, ask an attorney about preserving electronic vehicle information, driver duty-status records, dash-camera footage and inspection records. Different records may help explain different aspects of the crash.",
       "An El Paso 18-wheeler accident lawyer can represent people injured in collisions involving tractor-trailers and large interstate commercial trucks. These cases often involve federal safety regulations, commercial carriers, multiple insurance policies, electronic evidence, and several potentially responsible companies.",
       "Evidence can include electronic logging device records, engine-control or onboard vehicle data, driver qualification files, hours-of-service information, inspection and maintenance records, dispatch communications, dash-camera footage, cargo documents, fuel and toll records, and company safety policies.",
@@ -3259,6 +3261,11 @@ export const practiceAreaPages: PracticeAreaPageData[] = [
       "An El Paso 18-wheeler accident attorney can investigate the driver and carrier, preserve electronic trucking evidence, review federal safety compliance, identify potentially responsible companies, evaluate commercial insurance, and document catastrophic injuries or wrongful-death losses.",
     ],
     faqs: [
+      {
+        question: "Are electronic driver logs the same as truck black-box data?",
+        answer:
+          "No. Electronic logging devices record driver duty-status information. Separate vehicle or engine systems may contain operational information depending on the equipment. An investigation may require both types of records.",
+      },
       { question: "What should I ask an 18-wheeler accident attorney about electronic evidence?", answer: "Ask which vehicle and driver records may exist, how they can be preserved, who may control them and whether technical experts may be needed to interpret the available information." },
       {
         question: "What makes an 18-wheeler accident case different from a regular car accident?",
@@ -3318,11 +3325,17 @@ export const practiceAreaPages: PracticeAreaPageData[] = [
       { label: "Traumatic Brain Injury", path: "/el-paso-traumatic-brain-injury-lawyers/" },
       { label: "Wrongful Death", path: "/el-paso-wrongful-death-lawyers/" },
     ],
+    officialResources: [
+      { label: "FMCSA Electronic Logging Record Retention", url: "https://www.fmcsa.dot.gov/hours-service/elds/how-long-must-motor-carrier-retain-electronic-logging-device-eld-record-duty-0" },
+      { label: "FMCSA Carrier Company Snapshot", url: "https://safer.fmcsa.dot.gov/companysnapshot.aspx" },
+      { label: "TxDOT Crash Reports and Records", url: "https://www.txdot.gov/data-maps/crash-reports-records.html" },
+    ],
     resourceLinks: [
+      { label: "How to Get a Texas Crash Report", path: "/guides/how-to-get-texas-crash-report-el-paso/" },
       { label: "Important Truck Accident Evidence", path: "/guides/truck-accident-evidence-texas/" },
       { label: "Browse All Texas Law Guides", path: "/guides/" },
     ],
-    lastUpdated: "August 31, 2026",
+    lastUpdated: "January 1, 2027",
   },
 
   {
@@ -3390,7 +3403,7 @@ export const practiceAreaPages: PracticeAreaPageData[] = [
     description:
       "Compare El Paso semi-truck accident lawyers handling commercial truck crashes, driver fatigue, federal safety rules, electronic evidence, maintenance failures, catastrophic injuries, and wrongful death claims.",
     metaDescription:
-      "Compare El Paso semi-truck accident lawyers for serious collisions involving trucking companies, maintenance failures, cargo issues and commercial insurance.",
+      "Explore El Paso semi-truck accident lawyers, carrier responsibility, trucking safety regulations, maintenance records and legal options.",
     heroText:
       "Compare El Paso semi-truck accident attorneys handling serious commercial trucking crashes involving driver fatigue, safety violations, electronic evidence, multiple companies, catastrophic injuries, and wrongful death.",
     topics: [
@@ -3410,6 +3423,7 @@ export const practiceAreaPages: PracticeAreaPageData[] = [
       "Wrongful Death",
     ],
     overview: [
+      "The FMCSA SAFER Company Snapshot allows the public to identify registered carriers using available company names or identification numbers. Public carrier safety information provides useful background but does not establish responsibility for a particular crash.",
       "When a semi-truck collision involves several businesses, identifying who owned the vehicle, employed the driver, maintained the equipment and controlled the shipment may help an attorney evaluate responsibility.",
       "A semi-truck accident lawyer represents people injured in collisions involving tractor-trailers, commercial carriers, 18-wheelers, and other large trucks. These crashes can cause catastrophic injuries and may involve several businesses, insurance policies, and potentially responsible parties.",
       "Semi-truck cases can require investigation beyond the police crash report. Relevant evidence may include electronic logging information, onboard vehicle data, dash-camera footage, driver qualification records, dispatch communications, inspection and maintenance records, cargo documents, company safety policies, and witness accounts.",
@@ -3433,6 +3447,11 @@ export const practiceAreaPages: PracticeAreaPageData[] = [
       "An El Paso semi-truck accident attorney can help evaluate driver and carrier records, electronic data, maintenance and inspection history, cargo information, available video, witness accounts, insurance coverage, medical evidence, and the roles of potentially responsible companies.",
     ],
     faqs: [
+      {
+        question: "Does a carrier safety record prove who caused a semi-truck crash?",
+        answer:
+          "No. Carrier records can help identify a company and provide safety background. Determining fault requires evaluating collision evidence, company conduct and applicable law.",
+      },
       { question: "What information can help identify the companies involved in a semi-truck crash?", answer: "Available crash reports, carrier names, vehicle markings, insurance documents, shipping information and photographs may help an attorney identify companies connected to the truck and shipment." },
       {
         question: "How do I choose a semi-truck accident lawyer in El Paso?",
@@ -3492,11 +3511,18 @@ export const practiceAreaPages: PracticeAreaPageData[] = [
       { label: "Traumatic Brain Injury", path: "/el-paso-traumatic-brain-injury-lawyers/" },
       { label: "Wrongful Death", path: "/el-paso-wrongful-death-lawyers/" },
     ],
+    officialResources: [
+      { label: "FMCSA Carrier Company Snapshot", url: "https://safer.fmcsa.dot.gov/companysnapshot.aspx" },
+      { label: "FMCSA Hours of Service", url: "https://www.fmcsa.dot.gov/regulations/hours-of-service" },
+      { label: "FMCSA Cargo Securement Rules", url: "https://www.fmcsa.dot.gov/regulations/cargo-securement/cargo-securement-rules" },
+      { label: "Federal Inspection, Repair and Maintenance Regulations", url: "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-III/subchapter-B/part-396" },
+    ],
     resourceLinks: [
+      { label: "How to Get a Texas Crash Report", path: "/guides/how-to-get-texas-crash-report-el-paso/" },
       { label: "Important Truck Accident Evidence", path: "/guides/truck-accident-evidence-texas/" },
       { label: "Browse All Texas Law Guides", path: "/guides/" },
     ],
-    lastUpdated: "September 1, 2026",
+    lastUpdated: "January 1, 2027",
   },
   {
       path: "/el-paso-uncontested-divorce-lawyers",
