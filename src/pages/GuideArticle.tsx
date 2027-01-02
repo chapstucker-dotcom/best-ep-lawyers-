@@ -230,6 +230,16 @@ export default function GuideArticle() {
           )}
 
           {["how-to-choose-a-criminal-defense-lawyer-el-paso", "what-to-do-after-arrest-el-paso"].includes(article.slug) && (
+            <p className="mt-4 text-sm leading-6 text-slate-700">
+              Already on community supervision? Explore our{" "}
+              <Link to="/el-paso-probation-violation-lawyers/" className="font-semibold text-[#0F2A43] underline underline-offset-4">
+                El Paso probation violation legal resources
+              </Link>
+              {" "}for information about revocation, court notices and preparing for legal assistance.
+            </p>
+          )}
+
+          {["how-to-choose-a-criminal-defense-lawyer-el-paso", "what-to-do-after-arrest-el-paso"].includes(article.slug) && (
             <p className="mt-4">
               <Link to="/es/abogados-de-defensa-penal-el-paso/" lang="es" className="font-semibold underline">
                 Información en español: defensa penal y opciones legales en El Paso

@@ -2704,7 +2704,7 @@ export const practiceAreaPages: PracticeAreaPageData[] = [
     description:
       "Compare El Paso probation violation lawyers handling motions to revoke, motions to adjudicate, failed drug tests, missed reporting, new charges, warrants, and revocation hearings.",
     metaDescription:
-      "Compare probation violation lawyers in El Paso, TX for motions to revoke, motions to adjudicate, failed drug tests, missed reporting, new charges, warrants, and revocation hearings.",
+      "Facing a probation violation in El Paso? Understand revocation hearings, deferred adjudication, court notices and options for finding local defense counsel.",
     heroText:
       "Compare El Paso probation violation attorneys handling motions to revoke, motions to adjudicate, alleged supervision violations, failed drug tests, missed reporting, new charges, and revocation hearings.",
     topics: [
@@ -2737,12 +2737,30 @@ export const practiceAreaPages: PracticeAreaPageData[] = [
       "You need help presenting evidence of compliance, treatment, employment, or other mitigating circumstances.",
     ],
     localContent: [
+      "Texas Code of Criminal Procedure Chapter 42A governs community supervision, including regular probation and deferred adjudication. Identifying the type of supervision and reviewing the actual court order are important starting points when a violation is alleged.",
+      "If you receive a motion, warrant notice or hearing notice, retain the documents and confirm court information through the appropriate court or your attorney. Continue complying with applicable supervision conditions unless the court changes them.",
+      "The El Paso County Community Supervision and Corrections Department provides local probation information. The District Clerk provides access to information about filed criminal cases, and the county also explains how eligible individuals can apply for appointed legal representation.",
       "El Paso probation violation matters generally return to the court supervising the underlying criminal case, and the available options can depend on the original charge, sentence, and type of community supervision.",
       "Alleged violations may be based on probation-office records, drug-testing results, police reports, attendance records, payment history, or other documentation.",
       "A warrant can sometimes be issued after an alleged violation, making it important to confirm warrant status and upcoming court settings promptly.",
       "An El Paso probation violation attorney can review the motion, supervision history, alleged violations, warrant status, evidence of compliance, and possible hearing or resolution options before the court.",
     ],
     faqs: [
+      {
+        question: "What should I bring to a probation violation attorney consultation?",
+        answer:
+          "Gather the community supervision order, any motion or hearing notice, reporting records, payment receipts, program completion certificates, relevant medical or treatment documentation and communications concerning the alleged violation. Keep original records intact and discuss the facts privately with counsel.",
+      },
+      {
+        question: "Does an alleged probation violation automatically mean jail?",
+        answer:
+          "An allegation alone does not determine the final outcome. The type of supervision, alleged conduct, applicable law, evidence and court decisions all matter. Counsel can explain the available procedures and potential consequences in your particular case.",
+      },
+      {
+        question: "Where can I find official probation information in El Paso?",
+        answer:
+          "The El Paso County Community Supervision and Corrections Department provides local supervision information. The appropriate court and clerk can provide case information, while legal counsel can advise you about an individual case.",
+      },
       {
         question: "What is a probation violation in Texas?",
         answer:
@@ -2801,9 +2819,15 @@ export const practiceAreaPages: PracticeAreaPageData[] = [
       { label: "Federal Criminal Defense", path: "/el-paso-federal-criminal-defense-lawyers/" },
     ],
     resourceLinks: [
+      { label: "What to Do After an Arrest in El Paso", path: "/guides/what-to-do-after-arrest-el-paso/" },
+      { label: "How to Choose a Criminal Defense Lawyer", path: "/guides/how-to-choose-a-criminal-defense-lawyer-el-paso/" },
+      { label: "Texas Code of Criminal Procedure: Chapter 42A", path: "https://statutes.capitol.texas.gov/?artSec=42A.108&chapter=CR.42A&code=CR&tab=1" },
+      { label: "El Paso County Community Supervision and Corrections Department", path: "https://www.epcounty.com/214/El-Paso-County-Community-Supervision-Cor" },
+      { label: "El Paso County Criminal Case Information", path: "https://www.epcounty.com/1271/Criminal-Cases" },
+      { label: "El Paso County: Applying for Appointed Counsel", path: "https://www.epcounty.com/877/I-Need-a-Lawyer" },
       { label: "Browse All Texas Law Guides", path: "/guides/" },
     ],
-    lastUpdated: "August 31, 2026",
+    lastUpdated: "January 1, 2027",
   },
 
   {

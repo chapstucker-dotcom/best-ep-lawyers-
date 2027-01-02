@@ -42,6 +42,9 @@ const samples = [
   '/guides/uninsured-driver-accident-texas/',
   '/el-paso-drug-crimes-lawyers/',
   '/el-paso-criminal-defense-lawyers/',
+  '/el-paso-probation-violation-lawyers/',
+  '/guides/what-to-do-after-arrest-el-paso/',
+  '/guides/how-to-choose-a-criminal-defense-lawyer-el-paso/',
   '/el-paso-federal-criminal-defense-lawyers/',
   '/el-paso-appeals-lawyers/',
   '/guides/el-paso-bicycle-pedestrian-safety/',
@@ -223,6 +226,36 @@ try {
       '/guides/how-to-get-texas-crash-report-el-paso/'
     ].includes(path) && !links.includes(tBoneRoute)) {
       throw Error('Missing T-bone internal link: ' + path);
+    }
+
+    const probationRoute = '/el-paso-probation-violation-lawyers/';
+
+    if (path === probationRoute) {
+      for (const href of [
+        '/el-paso-criminal-defense-lawyers/',
+        '/guides/what-to-do-after-arrest-el-paso/',
+        '/guides/how-to-choose-a-criminal-defense-lawyer-el-paso/',
+        'https://statutes.capitol.texas.gov/?artSec=42A.108&chapter=CR.42A&code=CR&tab=1',
+        'https://www.epcounty.com/214/El-Paso-County-Community-Supervision-Cor',
+        'https://www.epcounty.com/1271/Criminal-Cases',
+        'https://www.epcounty.com/877/I-Need-a-Lawyer',
+      ]) {
+        if (!links.includes(href)) throw Error('Missing probation resource: ' + href);
+      }
+
+      if (!(await page.locator('main').textContent()).includes('What should I bring to a probation violation attorney consultation?')) {
+        throw Error('Probation education missing');
+      }
+
+      console.log('PASS: Probation education and official resources');
+    }
+
+    if ([
+      '/el-paso-criminal-defense-lawyers/',
+      '/guides/what-to-do-after-arrest-el-paso/',
+      '/guides/how-to-choose-a-criminal-defense-lawyer-el-paso/'
+    ].includes(path) && !links.includes(probationRoute)) {
+      throw Error('Missing probation backlink: ' + path);
     }
 
     const spanishSections = {
