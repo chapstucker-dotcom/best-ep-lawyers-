@@ -10,7 +10,7 @@ const tBoneAccidentPage: PracticeAreaPageData = {
     "Compare El Paso T-bone accident attorneys handling side-impact crashes, intersection collisions, serious injuries, insurance disputes, and wrongful death claims.",
 
   metaDescription:
-    "Compare T-bone accident lawyers in El Paso for side-impact crashes, intersection collisions, serious injuries, insurance claims, and wrongful death.",
+    "Injured in a T-bone or side-impact crash in El Paso? Learn what evidence matters, how to prepare for a claim, and compare local accident lawyers.",
 
   heroText:
     "Compare El Paso attorneys representing people injured in T-bone and side-impact collisions involving intersections, traffic signals, failure to yield, distracted drivers, and serious injuries.",
@@ -46,13 +46,23 @@ const tBoneAccidentPage: PracticeAreaPageData = {
   ],
 
   localContent: [
-    "T-bone collisions can occur at busy intersections throughout El Paso, including intersections along major roads and commercial corridors where vehicles cross multiple lanes of traffic.",
+    "After a side-impact collision in El Paso, recording the precise intersection, direction of travel, traffic controls, and turning movements can help reconstruct what happened. This information can be useful whether the crash occurred along Mesa Street, Montana Avenue, Zaragoza Road, Alameda Avenue, or another local roadway.",
     "Evidence from traffic signals, nearby businesses, dash cameras, witnesses, police investigations, and vehicle damage may help determine which driver had the right of way.",
     "An El Paso T-bone accident attorney can help investigate the crash, preserve available evidence, identify applicable insurance coverage, document injuries and losses, and address disputed liability.",
     "Because surveillance footage, traffic-camera recordings, witness information, and physical evidence may become unavailable over time, prompt investigation can be important after a serious intersection collision.",
   ],
 
   faqs: [
+    {
+      question: "What should I document after a T-bone accident in El Paso?",
+      answer:
+        "When it is safe to do so, preserve photographs of the impact damage, intersection layout, traffic controls, witness contact information, and available video. Keep the crash report number, insurance correspondence, medical records, and repair estimates. Do not return to an unsafe roadway to collect evidence.",
+    },
+    {
+      question: "What should I bring to a T-bone accident attorney consultation?",
+      answer:
+        "Bring any available crash report, photographs, insurance policy information, medical bills, repair estimates, records of missed work, and a written account of what you remember. Ask how the attorney evaluates disputed right-of-way, insurance coverage, fees, and potential next steps.",
+    },
     {
       question: "Who is usually at fault in a T-bone accident?",
       answer:
@@ -138,6 +148,14 @@ const tBoneAccidentPage: PracticeAreaPageData = {
 
   resourceLinks: [
     {
+      label: "El Paso Traffic Crash Statistics and Local Road Safety",
+      path: "/guides/el-paso-traffic-crash-statistics/",
+    },
+    {
+      label: "What Happens if the Driver Who Hit You Is Uninsured?",
+      path: "/guides/uninsured-driver-accident-texas/",
+    },
+    {
       label: "What to Do After a Car Accident in El Paso, Texas",
       path: "/guides/what-to-do-after-car-accident-el-paso",
     },
@@ -151,9 +169,23 @@ const tBoneAccidentPage: PracticeAreaPageData = {
     },
   ],
 
-  lastUpdated: "August 20, 2026",
+  lastUpdated: "January 1, 2027",
 };
 
 export default function TBoneAccident() {
-  return <PracticeAreaTemplate page={tBoneAccidentPage} />;
+  return (
+    <PracticeAreaTemplate
+      page={tBoneAccidentPage}
+      officialResources={[
+        {
+          label: "TxDOT: Texas Crash Reports and Records",
+          url: "https://www.txdot.gov/data-maps/crash-reports-records.html",
+        },
+        {
+          label: "Texas Department of Insurance: Auto Accident Claim Guidance",
+          url: "https://www.tdi.texas.gov/tips/what-to-do-after-a-wreck.html",
+        },
+      ]}
+    />
+  );
 }

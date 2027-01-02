@@ -35,6 +35,9 @@ const samples = [
   '/el-paso-construction-accident-lawyers/',
   '/el-paso-drunk-driving-accident-lawyers/',
   '/el-paso-car-accident-lawyers/',
+  '/el-paso-t-bone-accident-lawyers/',
+  '/el-paso-intersection-accident-lawyers/',
+  '/guides/how-to-get-texas-crash-report-el-paso/',
   '/el-paso-uninsured-motorist-lawyers/',
   '/guides/uninsured-driver-accident-texas/',
   '/el-paso-drug-crimes-lawyers/',
@@ -181,6 +184,47 @@ try {
       }
     }
     const links = await page.locator('a[href]').evaluateAll(anchors=>anchors.map(a=>a.getAttribute('href')));
+    const tBoneRoute = '/el-paso-t-bone-accident-lawyers/';
+
+    if (path === tBoneRoute) {
+      const required = [
+        '/el-paso-car-accident-lawyers/',
+        '/el-paso-intersection-accident-lawyers/',
+        '/guides/el-paso-traffic-crash-statistics/',
+        '/guides/uninsured-driver-accident-texas/',
+        '/guides/how-to-get-texas-crash-report-el-paso/',
+        'https://www.txdot.gov/data-maps/crash-reports-records.html',
+        'https://www.tdi.texas.gov/tips/what-to-do-after-a-wreck.html',
+      ];
+
+      for (const href of required) {
+        if (!links.includes(href)) {
+          throw Error('Missing T-bone resource: ' + href);
+        }
+      }
+
+      if (
+        await page.locator('#official-legal-resources').count() !== 1 ||
+        await page.locator('h1').textContent() !==
+          'Best T-Bone Accident Lawyers in El Paso, Texas' ||
+        !(await page.locator('main').textContent())
+          .includes('What should I document after a T-bone accident in El Paso?')
+      ) {
+        throw Error('T-bone content regression');
+      }
+
+      console.log('PASS: T-bone education and official resources');
+    }
+
+    if ([
+      '/el-paso-car-accident-lawyers/',
+      '/el-paso-intersection-accident-lawyers/',
+      '/guides/what-to-do-after-car-accident-el-paso/',
+      '/guides/how-to-get-texas-crash-report-el-paso/'
+    ].includes(path) && !links.includes(tBoneRoute)) {
+      throw Error('Missing T-bone internal link: ' + path);
+    }
+
     const spanishSections = {
       '/es/abogados-de-inmigracion-el-paso/': 'inmigracion-educacion-es',
       '/es/abogados-de-derecho-laboral-el-paso/': 'derecho-laboral-educacion-es',

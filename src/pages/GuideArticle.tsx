@@ -195,6 +195,19 @@ export default function GuideArticle() {
             </p>
           )}
 
+          {["what-to-do-after-car-accident-el-paso", "how-to-get-texas-crash-report-el-paso"].includes(article.slug) && (
+            <p className="mt-4 text-sm leading-6 text-slate-700">
+              Was your vehicle struck from the side? Explore our{" "}
+              <Link
+                to="/el-paso-t-bone-accident-lawyers/"
+                className="font-semibold text-[#0F2A43] underline underline-offset-4 hover:text-[#1FA8A1]"
+              >
+                El Paso T-bone and side-impact accident resources
+              </Link>
+              {" "}for evidence, insurance and attorney consultation guidance.
+            </p>
+          )}
+
           {["what-to-do-after-car-accident-el-paso", "how-to-get-texas-crash-report-el-paso", "uninsured-driver-accident-texas"].includes(article.slug) && (
             <p className="mt-4">
               <Link to="/es/abogados-de-accidentes-de-auto-el-paso/" lang="es" className="font-semibold text-[#0F2A43] underline underline-offset-4 hover:text-[#1FA8A1]">
