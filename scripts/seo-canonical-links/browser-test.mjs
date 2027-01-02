@@ -330,6 +330,40 @@ try {
       console.log('PASS: Truck search-intent differentiation ' + path);
     }
 
+    const spanishCarRoute = '/es/abogados-de-accidentes-de-auto-el-paso/';
+
+    if (path === spanishCarRoute) {
+      for (const href of [
+        '/el-paso-car-accident-lawyers/',
+        '/guides/el-paso-traffic-crash-statistics/',
+        '/guides/texas-car-accident-statute-of-limitations/',
+        'https://www.tdi.texas.gov/consumer/auto-insurance-faq-sp.html',
+        'https://www.tdi.texas.gov/consumer/get-help-with-an-insurance-complaint-sp.html',
+      ]) {
+        if (!links.includes(href)) {
+          throw Error('Missing Spanish accident resource: ' + href);
+        }
+      }
+
+      if (!(await page.locator('main').textContent()).includes(
+        'Accidentes de carro en El Paso'
+      )) {
+        throw Error('Missing local Spanish accident education');
+      }
+
+      console.log('PASS: Spanish car accident local relevance and official resources');
+    }
+
+    if ([
+      '/el-paso-car-accident-lawyers/',
+      '/el-paso-personal-injury-lawyers/',
+      '/guides/what-to-do-after-car-accident-el-paso/',
+      '/guides/how-to-get-texas-crash-report-el-paso/',
+      '/guides/uninsured-driver-accident-texas/'
+    ].includes(path) && !links.includes(spanishCarRoute)) {
+      throw Error('Missing Spanish car accident backlink: ' + path);
+    }
+
     const spanishSections = {
       '/es/abogados-de-inmigracion-el-paso/': 'inmigracion-educacion-es',
       '/es/abogados-de-derecho-laboral-el-paso/': 'derecho-laboral-educacion-es',

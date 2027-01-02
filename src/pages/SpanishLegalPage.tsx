@@ -257,6 +257,14 @@ const carEducation = [
     ],
   },
   {
+    heading: "Accidentes de carro en El Paso y la región fronteriza",
+    paragraphs: [
+      "Un choque de carro en la I-10, Loop 375, Montana Avenue, Mesa Street o Zaragoza Road puede involucrar distintas agencias y aseguradoras. Anote la ubicación exacta, el sentido de circulación y la intersección o salida cercana, cuando conozca estos datos.",
+      "Si el accidente ocurrió cerca de Nuevo México o durante un viaje relacionado con Ciudad Juárez, confirme el lugar del choque y la agencia que realizó la investigación. Las leyes, los informes y las coberturas aplicables pueden variar según las circunstancias.",
+      "Si necesita ayuda en español con una reclamación, el Departamento de Seguros de Texas ofrece orientación sobre seguros de auto y procedimientos de quejas. Una consulta legal puede ayudarle a comprender sus opciones individuales.",
+    ],
+  },
+  {
     heading: "Cómo obtener el reporte de un accidente en El Paso",
     paragraphs: [
       "Identifique qué agencia investigó el choque: puede ser la policía municipal, una agencia del condado u otra autoridad, según el lugar de los hechos. Anote la fecha, la ubicación y el número de reporte si lo tiene.",
@@ -282,6 +290,8 @@ const carEducation = [
 ] as const;
 
 const carRelatedGuides = [
+  { label: "Estadísticas de accidentes de tránsito en El Paso", path: "/guides/el-paso-traffic-crash-statistics/" },
+  { label: "Información sobre plazos para reclamaciones por accidentes en Texas", path: "/guides/texas-car-accident-statute-of-limitations/" },
   { label: "Qué hacer después de un accidente de auto", path: "/guides/what-to-do-after-car-accident-el-paso/" },
   { label: "Cómo obtener un reporte de accidente en Texas", path: "/guides/how-to-get-texas-crash-report-el-paso/" },
   { label: "Accidentes con conductores sin seguro", path: "/guides/uninsured-driver-accident-texas/" },
@@ -289,6 +299,8 @@ const carRelatedGuides = [
 ] as const;
 
 const carOfficialResources = [
+  { label: "Departamento de Seguros de Texas: preguntas frecuentes sobre seguros de auto (en español)", path: "https://www.tdi.texas.gov/consumer/auto-insurance-faq-sp.html" },
+  { label: "Departamento de Seguros de Texas: ayuda con una queja de seguros (en español)", path: "https://www.tdi.texas.gov/consumer/get-help-with-an-insurance-complaint-sp.html" },
   { label: "Departamento de Seguros de Texas: qué hacer después de un choque (en español)", path: "https://www.tdi.texas.gov/tips/spanish/what-to-do-after-a-wreck-sp.html" },
   { label: "Departamento de Seguros de Texas: cómo tratar con el seguro del otro conductor (en español)", path: "https://www.tdi.texas.gov/tips/spanish/how-to-deal-with-the-other-drivers-insurance-sp.html" },
   { label: "TxDOT: informes de accidentes y requisitos de acceso (en inglés)", path: "https://www.txdot.gov/data-maps/crash-reports-records.html" },
