@@ -95,7 +95,7 @@ export default function LegalMedia() {
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-5 px-6 py-5">
           <Link to="/" className="flex items-center gap-3">
             <img
-              src="/logo.png"
+              src="/logo-header-168.webp" width={48} height={48}
               alt="El Paso's Best Lawyers emblem"
               className="h-12 w-12 rounded-full object-contain"
             />

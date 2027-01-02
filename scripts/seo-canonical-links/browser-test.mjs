@@ -265,6 +265,18 @@ try {
     }
     const links = await page.locator('a[href]').evaluateAll(anchors=>anchors.map(a=>a.getAttribute('href')));
 
+    if (path === "/legal-media/") {
+      const emblem = page.locator('header img[src="/logo-header-168.webp"]');
+
+      if (await emblem.count() !== 1) {
+        throw Error("Optimized Legal Media emblem missing");
+      }
+
+      await emblem.evaluate(img => img.decode());
+
+      console.log("PASS: optimized Legal Media header emblem");
+    }
+
     const expectedGuideLinks = expectedContextualGuideLinks[path];
     const guideResources = page.locator('#guide-contextual-practice-links');
 

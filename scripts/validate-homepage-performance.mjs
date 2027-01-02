@@ -65,3 +65,15 @@ assert(readdirSync('dist/assets').some(name => name.endsWith('.woff2')),
 
 console.log('PASS: LOCALLY HOSTED FONTS');
 console.log('PASS: HOMEPAGE PERFORMANCE BUDGET, GUIDE LINKS AND HERO PRIORITY');
+
+
+for (const name of ["scherr-legate-logo", "carter-law-logo"]) {
+  const original = readFileSync("dist/attorneys/" + name + ".png");
+  const optimized = readFileSync("dist/attorneys/" + name + "-card.webp");
+
+  assert(optimized.toString("ascii", 0, 4) === "RIFF");
+  assert(optimized.toString("ascii", 8, 12) === "WEBP");
+  assert(optimized.length < original.length * 0.8);
+}
+
+console.log("PASS: OPTIMIZED FIRM CARD LOGOS AND ORIGINAL ASSETS PRESERVED");

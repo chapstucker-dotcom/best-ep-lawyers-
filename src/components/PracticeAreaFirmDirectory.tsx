@@ -1,3 +1,4 @@
+import { getFirmCardLogo } from "@/lib/firmCardLogo";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowRight,
@@ -929,7 +930,7 @@ const presentation = getPracticeAreaCardPresentation(
                         }
                       >
                         {firm.logo_url ? (
-                          <img src={firm.logo_url} alt={`${firm.name} logo`} loading="lazy" decoding="async" className="h-full w-full object-contain" />
+                          <img src={getFirmCardLogo(firm.logo_url)} alt={`${firm.name} logo`} loading="lazy" decoding="async" className="h-full w-full object-contain" />
                         ) : isGoldPresentation ? (
                           <Crown className="h-7 w-7" />
                         ) : isPremierPresentation ||

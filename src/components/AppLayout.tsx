@@ -1,3 +1,4 @@
+import { getFirmCardLogo } from "@/lib/firmCardLogo";
 import "./HomepageCategoryIcons.css";
 import { HomepageLegalMedia } from "./LegalMediaLibrary";
 import { Crown as PremiumCrown, Award as PremiumAward } from "lucide-react";
@@ -959,7 +960,7 @@ const visibleFeaturedFirms = useMemo(() => {
                         <div className="flex h-28 items-center justify-center">
                           {logo ? (
                             <img
-                              src={logo}
+                              src={getFirmCardLogo(logo)}
                               alt={`${firm.name} logo`}
                               loading="lazy"
                               decoding="async"
@@ -1066,7 +1067,7 @@ const visibleFeaturedFirms = useMemo(() => {
 
                             {logo ? (
                               <img
-                                src={logo}
+                                src={getFirmCardLogo(logo)}
                                 alt={`${firm.name} logo`}
                                 loading="lazy"
                                 decoding="async"

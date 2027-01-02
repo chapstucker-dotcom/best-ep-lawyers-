@@ -1,3 +1,4 @@
+import { getFirmCardLogo } from "@/lib/firmCardLogo";
 import { getMarketByKey as resolveAttributionMarket } from "@/data/platformModel";
 import type { MouseEvent } from 'react';
 
@@ -191,7 +192,7 @@ export default function FirmCard({
       <div className="relative flex h-40 items-center justify-center overflow-hidden bg-gradient-to-br from-[#0F2A43] via-[#176B78] to-[#1FA8A1]">
         {logo ? (
           <img
-            src={logo}
+            src={getFirmCardLogo(logo)}
             alt={`${firm.name} logo`}
             loading="lazy"
             decoding="async"
