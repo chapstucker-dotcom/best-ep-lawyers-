@@ -3,7 +3,7 @@ import "./HomepageCategoryIcons.css";
 import { HomepageLegalMedia } from "./LegalMediaLibrary";
 import { Crown as PremiumCrown, Award as PremiumAward } from "lucide-react";
 import SeoPracticeAreaLinks from "./SeoPracticeAreaLinks";
-import { useEffect, useMemo, useState } from 'react';
+import { startTransition, useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import type { ProfileNavigationState } from './PublicProfileNavigation';
 
@@ -332,38 +332,41 @@ export default function AppLayout() {
 
       if (!active) return;
 
-      if (placementResult.error) {
-        console.error(
-          "Unable to verify commercial homepage placements:",
-          placementResult.error
-        );
-        setPaidPlacements(null);
-      } else {
-        setPaidPlacements(
-          (placementResult.data ?? []) as PaidPlacement[]
-        );
-      }
+      // Keep the completed directory snapshot together while allowing urgent input to take priority.
+      startTransition(() => {
+        if (placementResult.error) {
+          console.error(
+            "Unable to verify commercial homepage placements:",
+            placementResult.error
+          );
+          setPaidPlacements(null);
+        } else {
+          setPaidPlacements(
+            (placementResult.data ?? []) as PaidPlacement[]
+          );
+        }
 
-      if (error) {
-        console.error(
-          'Failed to load firms:',
-          error
-        );
-      }
+        if (error) {
+          console.error(
+            'Failed to load firms:',
+            error
+          );
+        }
 
-      const internalQaNames = new Set([
-        'epbl onboarding qa october 2026',
-        'epbl fresh onboarding qa',
-      ]);
-      setFirms(
-        (data ?? []).filter(
-          (firm) =>
-            !internalQaNames.has(
-              String(firm.name ?? '').trim().toLowerCase()
-            )
-        )
-      );
-      setLoading(false);
+        const internalQaNames = new Set([
+          'epbl onboarding qa october 2026',
+          'epbl fresh onboarding qa',
+        ]);
+        setFirms(
+          (data ?? []).filter(
+            (firm) =>
+              !internalQaNames.has(
+                String(firm.name ?? '').trim().toLowerCase()
+              )
+          )
+        );
+        setLoading(false);
+      });
     };
 
     void loadFirms();
@@ -806,67 +809,85 @@ export default function AppLayout() {
   const isBroadDirectory =
     selectedCategory === "all" && !searchQuery.trim();
 
-  const getDirectoryShowcasePlacement = (
+  const exclusiveShowcaseIds = useMemo(
+    () => new Set(homepageExclusiveFirms.map(firm => firm.id)),
+    [homepageExclusiveFirms]
+  );
+
+  const featuredShowcaseIds = useMemo(
+    () => new Set(homepageFeaturedFirms.map(firm => firm.id)),
+    [homepageFeaturedFirms]
+  );
+
+  const getDirectoryShowcasePlacement = useCallback((
     firm: Firm
   ): "gold" | "silver" | undefined => {
     if (!isBroadDirectory || paidPlacements === null) {
       return undefined;
     }
 
-    if (homepageExclusiveFirms.some(
-      (item) => item.id === firm.id
-    )) {
-      return "gold";
-    }
-
-    if (homepageFeaturedFirms.some(
-      (item) => item.id === firm.id
-    )) {
-      return "silver";
-    }
+    if (exclusiveShowcaseIds.has(firm.id)) return "gold";
+    if (featuredShowcaseIds.has(firm.id)) return "silver";
 
     return undefined;
-  };
+  }, [
+    isBroadDirectory,
+    paidPlacements,
+    exclusiveShowcaseIds,
+    featuredShowcaseIds,
+  ]);
 
-  const getDirectoryDisplayRank = (firm: Firm) => {
-    const showcase = getDirectoryShowcasePlacement(firm);
+  const orderedDirectoryFirms = useMemo(() => {
+    const rankCache = new Map<Firm, number>();
 
-    if (showcase === "gold") return 3;
-    if (showcase === "silver") return 2;
+    const computeRank = (firm: Firm): number => {
+      const showcase = getDirectoryShowcasePlacement(firm);
 
-    const rules = getPlanRules(
-      String(firm.plan ?? "").trim()
-    );
+      if (showcase === "gold") return 3;
+      if (showcase === "silver") return 2;
 
-    if (rules.categoryOwner) return 3;
+      const rules = getPlanRules(
+        String(firm.plan ?? "").trim()
+      );
 
-    if (
-      rules.featuredPlacement ||
-      firm.is_featured ||
-      firm.featured
-    ) {
-      return 2;
-    }
+      if (rules.categoryOwner) return 3;
 
-    if (rules.id === "expert") return 1;
+      if (
+        rules.featuredPlacement ||
+        firm.is_featured ||
+        firm.featured
+      ) {
+        return 2;
+      }
 
-    return 0;
-  };
+      if (rules.id === "expert") return 1;
 
-  const eligibleDirectoryFirms = featuredOnly
-    ? sortedFirms.filter(
-        (firm) => getDirectoryDisplayRank(firm) >= 2
-      )
-    : sortedFirms;
+      return 0;
+    };
 
-const orderedDirectoryFirms =
-    isBroadDirectory && sortBy === "relevance"
-      ? [...eligibleDirectoryFirms].sort(
-          (a, b) =>
-            getDirectoryDisplayRank(b) -
-            getDirectoryDisplayRank(a)
-        )
-      : eligibleDirectoryFirms;
+    const rank = (firm: Firm): number => {
+      const cached = rankCache.get(firm);
+      if (cached !== undefined) return cached;
+
+      const value = computeRank(firm);
+      rankCache.set(firm, value);
+      return value;
+    };
+
+    const eligible = featuredOnly
+      ? sortedFirms.filter(firm => rank(firm) >= 2)
+      : sortedFirms;
+
+    return isBroadDirectory && sortBy === "relevance"
+      ? [...eligible].sort((a, b) => rank(b) - rank(a))
+      : eligible;
+  }, [
+    sortedFirms,
+    featuredOnly,
+    isBroadDirectory,
+    sortBy,
+    getDirectoryShowcasePlacement,
+  ]);
 
 const visibleFeaturedFirms = useMemo(() => {
     const count = homepageFeaturedFirms.length;
