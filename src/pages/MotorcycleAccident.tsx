@@ -37,11 +37,21 @@ const motorcyclePage: PracticeAreaPageData = {
     "Video, witness information, vehicle data, or other evidence needs to be preserved quickly.",
   ],
   localContent: [
-    "El Paso motorcycle riders regularly travel Interstate 10, Loop 375, U.S. Highway 54, Montana Avenue, Mesa Street, Dyer Street, Zaragoza Road, Transmountain Road, and other high-speed local routes.",
+    "El Paso motorcycle collisions can occur along Interstate 10, Loop 375, U.S. Highway 54, Montana Avenue, Mesa Street, Dyer Street, Zaragoza Road, Transmountain Road and other local corridors. The exact crash location, roadway conditions, traffic controls and investigating agency can help guide an evidence review.",
     "Local claims can involve city streets, construction zones, interstate traffic, cross-border travel, and collisions near New Mexico. The investigating agency, available insurance, roadway ownership, and location of the crash can affect the claim.",
     "An El Paso motorcycle accident attorney can help evaluate fault, preserve evidence, identify available insurance coverage, document damages, and determine whether negotiation or litigation is appropriate.",
   ],
   faqs: [
+    {
+      question: "What if a motorcycle crash happens near the Texas and New Mexico state line?",
+      answer:
+        "Record the actual roadway location and investigating agency. Crashes near the state line may raise questions about which jurisdiction and laws apply. An attorney can evaluate the circumstances rather than assume that Texas rules or deadlines control every claim.",
+    },
+    {
+      question: "What if the driver says they did not see my motorcycle?",
+      answer:
+        "The driver's statement is only one piece of evidence. Traffic signals, sight lines, lighting, vehicle damage, witness accounts and available recordings may help clarify how the collision occurred. Fault should be evaluated using the evidence rather than assumptions about motorcyclists.",
+    },
     {
       question: "How do I choose a motorcycle accident lawyer in El Paso?",
       answer:
@@ -70,7 +80,7 @@ const motorcyclePage: PracticeAreaPageData = {
     {
       question: "What if the insurance company says I was partly at fault?",
       answer:
-        "Texas proportionate-responsibility rules may reduce recovery according to a claimant's percentage of responsibility and may bar recovery when that percentage is greater than 50 percent.",
+        "For claims governed by Texas Civil Practice and Remedies Code Chapter 33, an assigned share of responsibility can reduce recoverable damages. A claimant assigned more than 50 percent of the responsibility cannot recover damages under that chapter.",
     },
     {
       question: "What evidence should I preserve?",
@@ -89,6 +99,14 @@ const motorcyclePage: PracticeAreaPageData = {
     },
   ],
   resourceLinks: [
+    {
+      label: "El Paso Traffic Crash Statistics and Local Road Safety",
+      path: "/guides/el-paso-traffic-crash-statistics/",
+    },
+    {
+      label: "Texas Car Accident Claim Deadlines",
+      path: "/guides/texas-car-accident-statute-of-limitations/",
+    },
     { label: "What to Do After a Motorcycle Accident in El Paso", path: "/guides/what-to-do-after-motorcycle-accident-el-paso/" },
   ],
   relatedPages: [
@@ -104,9 +122,28 @@ const motorcyclePage: PracticeAreaPageData = {
     { label: "Uber/Lyft Accident", path: "/el-paso-uber-lyft-accident-lawyers/" },
     { label: "Wrongful Death", path: "/el-paso-wrongful-death-lawyers/" },
   ],
+  lastUpdated: "January 1, 2027",
 };
 
 export default function MotorcycleAccident() {
-  return <PracticeAreaTemplate page={motorcyclePage} />;
+  return (
+    <PracticeAreaTemplate
+      page={motorcyclePage}
+      officialResources={[
+        {
+          label: "TxDOT: Motorcycle Safety and Sharing the Road",
+          url: "https://www.txdot.gov/safety/traffic-safety-campaigns/motorcycle-safety.html",
+        },
+        {
+          label: "TxDOT: Texas Crash Reports and Records",
+          url: "https://www.txdot.gov/data-maps/crash-reports-records.html",
+        },
+        {
+          label: "Texas Civil Practice and Remedies Code Chapter 33",
+          url: "https://statutes.capitol.texas.gov/GetStatute.aspx?Code=CP&Value=33.001",
+        },
+      ]}
+    />
+  );
 }
 

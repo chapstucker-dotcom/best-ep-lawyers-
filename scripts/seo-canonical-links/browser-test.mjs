@@ -35,6 +35,8 @@ const samples = [
   '/el-paso-construction-accident-lawyers/',
   '/el-paso-drunk-driving-accident-lawyers/',
   '/el-paso-car-accident-lawyers/',
+  '/el-paso-motorcycle-accident-lawyers/',
+  '/guides/what-to-do-after-motorcycle-accident-el-paso/',
   '/el-paso-t-bone-accident-lawyers/',
   '/el-paso-intersection-accident-lawyers/',
   '/guides/how-to-get-texas-crash-report-el-paso/',
@@ -256,6 +258,45 @@ try {
       '/guides/how-to-choose-a-criminal-defense-lawyer-el-paso/'
     ].includes(path) && !links.includes(probationRoute)) {
       throw Error('Missing probation backlink: ' + path);
+    }
+
+    const motorcycleRoute = '/el-paso-motorcycle-accident-lawyers/';
+
+    if (path === motorcycleRoute) {
+      for (const href of [
+        '/guides/what-to-do-after-motorcycle-accident-el-paso/',
+        '/guides/el-paso-traffic-crash-statistics/',
+        '/el-paso-personal-injury-lawyers/',
+        '/el-paso-uninsured-motorist-lawyers/',
+        'https://www.txdot.gov/safety/traffic-safety-campaigns/motorcycle-safety.html',
+        'https://www.txdot.gov/data-maps/crash-reports-records.html',
+        'https://statutes.capitol.texas.gov/GetStatute.aspx?Code=CP&Value=33.001',
+      ]) {
+        if (!links.includes(href)) {
+          throw Error('Missing motorcycle resource: ' + href);
+        }
+      }
+
+      if (
+        await page.locator('#official-legal-resources').count() !== 1 ||
+        await page.locator('h1').textContent() !==
+          'Motorcycle Accident Lawyers in El Paso, TX' ||
+        !(await page.locator('main').textContent()).includes(
+          'What if a motorcycle crash happens near the Texas and New Mexico state line?'
+        )
+      ) {
+        throw Error('Motorcycle education regression');
+      }
+
+      console.log('PASS: Motorcycle local SEO and official resources');
+    }
+
+    if ([
+      '/el-paso-personal-injury-lawyers/',
+      '/el-paso-car-accident-lawyers/',
+      '/guides/what-to-do-after-motorcycle-accident-el-paso/'
+    ].includes(path) && !links.includes(motorcycleRoute)) {
+      throw Error('Missing motorcycle backlink: ' + path);
     }
 
     const spanishSections = {
