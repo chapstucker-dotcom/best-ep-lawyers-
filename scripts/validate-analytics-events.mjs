@@ -152,3 +152,167 @@ const send=read("api/send-lead.ts");
 assert.match(send,/for \(const recipient of assigned\)[\s\S]*?\.from\("attribution_events"\)\.insert\(\{[\s\S]*?lead_id: leadId, firm_id: recipient\.id, action: "consultation_submit"/);
 console.log("PASS: trusted API source retains assignment-linked conversion");
 console.log("PASS: ANALYTICS REGRESSION - MOCKS ONLY, NO PROVIDER OR DATABASE REQUESTS");
+
+
+{
+  function schedulerFixture({
+    search = "",
+    referrer = "",
+    visibility = "visible"
+  } = {}) {
+    const listeners = new Map();
+    const documentListeners = new Map();
+    const frames = [];
+    const idle = [];
+    const timers = new Map();
+    const scripts = [];
+
+    let nextTimer = 0;
+
+    const window = {
+      location: {
+        search,
+        origin: "https://www.elpasosbestlawyers.com"
+      },
+      requestAnimationFrame: fn => frames.push(fn),
+      requestIdleCallback: fn => idle.push(fn),
+      setTimeout: (fn, ms) => {
+        const id = ++nextTimer;
+        timers.set(id, { fn, ms });
+        return id;
+      },
+      clearTimeout: id => timers.delete(id),
+      addEventListener: (event, fn) => listeners.set(event, fn),
+      removeEventListener: event => listeners.delete(event)
+    };
+
+    const document = {
+      referrer,
+      visibilityState: visibility,
+      addEventListener: (event, fn) => documentListeners.set(event, fn),
+      removeEventListener: event => documentListeners.delete(event),
+      createElement: () => ({}),
+      getElementsByTagName: () => [],
+      head: { appendChild: script => scripts.push(script) }
+    };
+
+    const api = loadService(
+      "src/services/metaPixel.ts",
+      ["trackMetaPageView", "trackMetaLead"],
+      {window, document, URL}
+    );
+
+    return {
+      window, document, api, listeners, documentListeners,
+      frames, idle, timers, scripts
+    };
+  }
+
+  const queue = s => plain(s.window.fbq.queue);
+
+  function assertStarted(s) {
+    assert.equal(s.scripts.length, 1);
+    assert.equal(s.scripts[0].async, true);
+
+    assert.equal(
+      s.scripts[0].src,
+      "https://connect.facebook.net/en_US/fbevents.js"
+    );
+
+    assert.equal(s.timers.size, 0);
+    assert.equal(s.listeners.size, 0);
+    assert.equal(s.documentListeners.size, 0);
+  }
+
+  let s = schedulerFixture();
+
+  s.api.trackMetaPageView();
+
+  assert.equal(s.scripts.length, 0);
+
+  assert.deepEqual(queue(s), [
+    ["init", "1071951739171747"],
+    ["track", "PageView"]
+  ]);
+
+  assert.equal([...s.timers.values()][0].ms, 750);
+
+  s.frames.shift()();
+  assert.equal(s.scripts.length, 0);
+
+  s.frames.shift()();
+  assert.equal(s.scripts.length, 0);
+
+  s.idle.shift()();
+  assertStarted(s);
+
+  s.api.trackMetaLead();
+
+  assertStarted(s);
+  assert.deepEqual(queue(s).at(-1), ["track", "Lead"]);
+
+  console.log("PASS: immediate PageView queue and post-paint loading");
+
+  for (const trigger of [
+    "pointerdown", "keydown", "touchstart", "click",
+    "popstate", "pagehide", "deadline", "visibilitychange",
+    "conversion", "navigation"
+  ]) {
+    s = schedulerFixture();
+    s.api.trackMetaPageView();
+
+    assert.equal(s.scripts.length, 0);
+
+    if (trigger === "deadline") {
+      [...s.timers.values()][0].fn();
+    } else if (trigger === "visibilitychange") {
+      s.document.visibilityState = "hidden";
+      s.documentListeners.get(trigger)();
+    } else if (trigger === "conversion") {
+      s.api.trackMetaLead();
+    } else if (trigger === "navigation") {
+      s.api.trackMetaPageView();
+    } else {
+      s.listeners.get(trigger)();
+    }
+
+    assertStarted(s);
+
+    for (const frame of s.frames) frame();
+    for (const task of s.idle) task();
+
+    assertStarted(s);
+
+    if (trigger === "conversion") {
+      assert.deepEqual(queue(s).at(-1), ["track", "Lead"]);
+    }
+
+    if (trigger === "navigation") {
+      assert.equal(
+        queue(s).filter(q => q[1] === "PageView").length,
+        2
+      );
+    }
+  }
+
+  console.log("PASS: interaction, conversion, navigation and deadline");
+
+  for (const options of [
+    {search: "?utm_source=epbl-test"},
+    {search: "?fbclid=mock"},
+    {search: "?gclid=mock"},
+    {search: "?ttclid=mock"},
+    {referrer: "https://www.facebook.com/"},
+    {referrer: "https://www.google.com/"},
+    {visibility: "hidden"}
+  ]) {
+    s = schedulerFixture(options);
+    s.api.trackMetaPageView();
+
+    assertStarted(s);
+    assert.deepEqual(queue(s).at(-1), ["track", "PageView"]);
+  }
+
+  console.log("PASS: campaign and referred visits remain immediate");
+  console.log("PASS: META PIXEL PAINT SCHEDULING - MOCKS ONLY");
+}
