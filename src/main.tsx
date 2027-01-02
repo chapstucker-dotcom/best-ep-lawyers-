@@ -48,6 +48,7 @@ const app = (
 );
 
 const ssrRoutes: Record<string, string> = {
+  "/": "homepage",
   "/el-paso-personal-injury-lawyers": "personal-injury",
   "/el-paso-motorcycle-accident-lawyers": "motorcycle",
   "/el-paso-car-accident-lawyers": "car-accident",
@@ -86,7 +87,11 @@ async function mountApplication() {
     ssrRoutes[pathname] &&
     root.dataset.ssr === ssrRoutes[pathname]
   ) {
-    hydrateRoot(root, app);
+    hydrateRoot(root, app, {
+      onRecoverableError(error) {
+        console.error("EPBL hydration recovery:", error);
+      }
+    });
   } else {
     createRoot(root).render(app);
   }

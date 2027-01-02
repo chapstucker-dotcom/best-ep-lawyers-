@@ -27,7 +27,7 @@ for (const [name, value] of [["twitter:title", title], ["twitter:description", d
 replaceOne(/<script type="application\/ld\+json">\s*\{[^<]*"@type": "WebSite"[\s\S]*?<\/script>/, "", "WebSite structured data");
 replaceOne(/<script type="application\/ld\+json">\s*\{[^<]*"@type": "Organization"[\s\S]*?<\/script>/, "", "Organization structured data");
 
-replaceOne(/<div id="root">[\s\S]*?<\/div>(?=\s*<script|\s*<\/body>)/, '<div id="root"><main class="min-h-screen bg-slate-50 p-8 text-center" role="status"><h1>Create Firm Account</h1><p>Loading secure registration...</p></main></div>', "signup root");
+replaceOne(/<div id="root"(?: data-ssr="homepage")?>[\s\S]*?<\/div>(?=\s*<script|\s*<\/body>)/, '<div id="root"><main class="min-h-screen bg-slate-50 p-8 text-center" role="status"><h1>Create Firm Account</h1><p>Loading secure registration...</p></main></div>', "signup root");
 
 if (!html.includes('id="root"') || !html.includes('src="/assets/')) {
   throw new Error("Compiled React application missing");

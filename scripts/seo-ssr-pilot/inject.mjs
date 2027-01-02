@@ -23,7 +23,20 @@ for (const path of ["/", ...routes]) {
   const rootRx = /<div id="root"><\/div>/g;
   if ([...source.matchAll(rootRx)].length !== 1) throw new Error(`${path}: expected one empty root`);
   const rendered = await renderRoute(path);
-  let output = source.replace(rootRx, `<div id="root">${rendered}</div>`);
+  const hydrationMarker = path === "/"
+    ? "homepage"
+    : path === "/el-paso-personal-injury-lawyers"
+      ? "personal-injury"
+      : "";
+
+  const rootAttribute = hydrationMarker
+    ? ' data-ssr="' + hydrationMarker + '"'
+    : "";
+
+  let output = source.replace(
+    rootRx,
+    () => '<div id="root"' + rootAttribute + '>' + rendered + '</div>'
+  );
   if ((output.match(/<h1\b/gi) ?? []).length !== 1) throw new Error(`${path}: invalid final H1`);
 
   const pair = languagePairs.find(([en, es]) => path === en || path === es);

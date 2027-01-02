@@ -983,6 +983,125 @@ try {
     await page.close();
   }
 
+
+  for (const scenario of [
+    { path: "/", reducedMotion: "no-preference" },
+    { path: "/?utm_source=epbl-test", reducedMotion: "reduce" },
+    { path: "/el-paso-personal-injury-lawyers/", reducedMotion: "no-preference" }
+  ]) {
+    const context = await browser.newContext({
+      viewport: { width: 390, height: 844 },
+      isMobile: true,
+      hasTouch: true,
+      reducedMotion: scenario.reducedMotion
+    });
+
+    let releaseScripts;
+    const gate = new Promise(resolve => { releaseScripts = resolve; });
+
+    try {
+      const page = await context.newPage();
+      const hydrationErrors = [];
+
+      page.on("pageerror", error => {
+        hydrationErrors.push(error.message);
+      });
+
+      page.on("console", message => {
+        if (
+          /hydration|hydrating|server[- ]rendered html|text content does not match|react error #(?:418|423|425)/i
+            .test(message.text())
+        ) {
+          hydrationErrors.push(message.text());
+        }
+      });
+
+      await page.route("**/*", async route => {
+        const request = route.request();
+
+        if (!request.url().startsWith(base + "/")) {
+          return route.abort();
+        }
+
+        if (request.resourceType() === "script") {
+          await gate;
+        }
+
+        return route.continue();
+      });
+
+      await page.goto(base + scenario.path, {
+        waitUntil: "commit",
+        timeout: 30000
+      });
+
+      await page.locator("#root h1").waitFor({
+        state: "attached",
+        timeout: 20000
+      });
+
+      await page.locator("#lead-form form").waitFor({
+        state: "attached",
+        timeout: 20000
+      });
+
+      await page.evaluate(() => {
+        window.__epblSSRHeading = document.querySelector("#root h1");
+        window.__epblSSRForm = document.querySelector("#lead-form form");
+      });
+
+      releaseScripts();
+
+      await page.waitForFunction(() => {
+        const heading = document.querySelector("#root h1");
+
+        return heading && Object.keys(heading).some(
+          key => key.startsWith("__reactFiber$")
+        );
+      }, {}, { timeout: 20000 });
+
+      await page.waitForTimeout(750);
+
+      const preserved = await page.evaluate(() => ({
+        heading: window.__epblSSRHeading === document.querySelector("#root h1"),
+        form: window.__epblSSRForm === document.querySelector("#lead-form form")
+      }));
+
+      if (!preserved.heading || !preserved.form || hydrationErrors.length) {
+        throw Error(
+          "Hydration pilot failed: " + scenario.path + " " +
+          JSON.stringify({ preserved, hydrationErrors })
+        );
+      }
+
+      if (scenario.path.startsWith("/?") || scenario.path === "/") {
+        await page.getByRole("button", { name: "Open menu", exact: true }).click();
+
+        await page.getByRole("navigation", {
+          name: "Mobile navigation"
+        }).waitFor();
+
+        await page.getByRole("button", { name: "Close menu", exact: true }).click();
+      } else {
+        const input = page.locator("#lead-full-name");
+        await input.fill("EPBL mock verification");
+
+        if (await input.inputValue() !== "EPBL mock verification") {
+          throw Error("Hydrated inquiry input is not working");
+        }
+      }
+
+      console.log(
+        "PASS: original SSR elements preserved and interactive " +
+        scenario.path + " " + scenario.reducedMotion
+      );
+
+    } finally {
+      releaseScripts();
+      await context.close();
+    }
+  }
+
   for (const testPath of ["/", "/el-paso-personal-injury-lawyers/"]) {
     const context = await browser.newContext({
       viewport: { width: 390, height: 844 },

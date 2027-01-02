@@ -93,7 +93,7 @@ try {
       html = meta(html, new RegExp(`<meta\\s+name="${property}"\\s+content="[\\s\\S]*?"\\s*\\/>`,'gi'), `<meta name="${property}" content="${escapeHtml(value)}" />`,property);
     }
     const content = `<main data-firm-seo="${escapeHtml(id)}"><h1>${escapeHtml(name)}</h1><p>${escapeHtml(profileDescription)}</p>${website?`<p><a href="${escapeHtml(website)}">Firm website</a></p>`:""}${address?`<p>${escapeHtml(address)}</p>`:''}${categories.length?`<h2>Practice areas</h2><p>${escapeHtml(categories.join(', '))}</p>`:''}${specialties.length?`<h2>Legal services</h2><p>${escapeHtml(specialties.join(', '))}</p>`:''}${related?`<nav aria-label="Related practice area"><a href="${escapeHtml(related.path)}">${escapeHtml(related.label)}</a></nav>`:""}<script type="application/ld+json" id="firm-profile-schema">${schema}</script></main>`;
-    html = meta(html, /<div id="root">[\s\S]*?<\/div>(?=\s*<script|\s*<\/body>)/g, `<div id="root">${content}</div>`, 'root');
+    html = meta(html, /<div id="root"(?: data-ssr="homepage")?>[\s\S]*?<\/div>(?=\s*<script|\s*<\/body>)/g, `<div id="root">${content}</div>`, 'root');
     const outdir = join(dist,'firm',id);
     mkdirSync(outdir,{recursive:true});
     writeFileSync(join(outdir,'index.html'),html);

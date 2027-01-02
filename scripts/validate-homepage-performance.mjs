@@ -77,3 +77,21 @@ for (const name of ["scherr-legate-logo", "carter-law-logo"]) {
 }
 
 console.log("PASS: OPTIMIZED FIRM CARD LOGOS AND ORIGINAL ASSETS PRESERVED");
+
+
+assert(
+  html.includes('<div id="root" data-ssr="homepage">'),
+  'Homepage hydration marker missing'
+);
+
+const personalInjuryHtml = readFileSync(
+  'dist/el-paso-personal-injury-lawyers/index.html',
+  'utf8'
+);
+
+assert(
+  personalInjuryHtml.includes('<div id="root" data-ssr="personal-injury">'),
+  'Personal injury hydration marker missing'
+);
+
+console.log('PASS: SELECTIVE HYDRATION MARKERS');
