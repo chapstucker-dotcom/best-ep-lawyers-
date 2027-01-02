@@ -4,6 +4,115 @@ import Footer from '@/components/Footer';
 import { articles, getArticleBySlug } from '@/data/articles';
 import { useSeo } from '../hooks/use-seo';
 
+const additionalPracticeResources: Record<string, { intro: string; links: [string, string][] }> = {
+  "how-to-choose-a-lawyer-el-paso": {
+    "intro": "Start with the practice area that matches your situation.",
+    "links": [
+      [
+        "Personal injury legal resources",
+        "/el-paso-personal-injury-lawyers/"
+      ],
+      [
+        "Criminal defense legal resources",
+        "/el-paso-criminal-defense-lawyers/"
+      ]
+    ]
+  },
+  "el-paso-traffic-crash-statistics": {
+    "intro": "Explore local legal information relevant to different types of traffic injuries.",
+    "links": [
+      [
+        "Personal injury claims",
+        "/el-paso-personal-injury-lawyers/"
+      ],
+      [
+        "Motorcycle accidents",
+        "/el-paso-motorcycle-accident-lawyers/"
+      ],
+      [
+        "Commercial truck accidents",
+        "/el-paso-truck-accident-lawyers/"
+      ],
+      [
+        "T-bone and side-impact accidents",
+        "/el-paso-t-bone-accident-lawyers/"
+      ]
+    ]
+  },
+  "what-to-do-after-car-accident-el-paso": {
+    "intro": "Explore additional information based on the injuries or collision circumstances involved.",
+    "links": [
+      [
+        "Personal injury claims",
+        "/el-paso-personal-injury-lawyers/"
+      ],
+      [
+        "Wrong-way accidents",
+        "/el-paso-wrong-way-accident-lawyers/"
+      ],
+      [
+        "Sideswipe accidents",
+        "/el-paso-sideswipe-accident-lawyers/"
+      ],
+      [
+        "Lane-change accidents",
+        "/el-paso-lane-change-accident-lawyers/"
+      ],
+      [
+        "Merging accidents",
+        "/el-paso-merging-accident-lawyers/"
+      ],
+      [
+        "Failure-to-yield accidents",
+        "/el-paso-failure-to-yield-accident-lawyers/"
+      ],
+      [
+        "Red-light accidents",
+        "/el-paso-red-light-accident-lawyers/"
+      ]
+    ]
+  },
+  "how-to-get-texas-crash-report-el-paso": {
+    "intro": "If you were injured, explore information about documenting losses and comparing legal assistance.",
+    "links": [
+      [
+        "El Paso personal injury resources",
+        "/el-paso-personal-injury-lawyers/"
+      ]
+    ]
+  },
+  "truck-accident-evidence-texas": {
+    "intro": "Explore more focused information about commercial trucking collisions.",
+    "links": [
+      [
+        "Semi-truck accident resources",
+        "/el-paso-semi-truck-accident-lawyer/"
+      ],
+      [
+        "18-wheeler accident resources",
+        "/el-paso-18-wheeler-accident-lawyer/"
+      ]
+    ]
+  },
+  "catastrophic-injury-future-care-lost-income-el-paso": {
+    "intro": "Depending on how the injury occurred, these additional resources may help you identify relevant legal assistance.",
+    "links": [
+      [
+        "Personal injury legal resources",
+        "/el-paso-personal-injury-lawyers/"
+      ],
+      [
+        "Truck accident legal resources",
+        "/el-paso-truck-accident-lawyers/"
+      ],
+      [
+        "Motorcycle accident legal resources",
+        "/el-paso-motorcycle-accident-lawyers/"
+      ]
+    ]
+  }
+};
+
 export default function GuideArticle() {
   const { slug } = useParams();
   const article = getArticleBySlug(slug);
@@ -75,6 +184,8 @@ export default function GuideArticle() {
       </div>
     );
   }
+
+  const contextualResources = additionalPracticeResources[article.slug];
 
   const site = "https://www.elpasosbestlawyers.com";
   const canonicalUrl = site + "/guides/" + article.slug + "/";
@@ -384,6 +495,35 @@ export default function GuideArticle() {
               {article.relatedPracticeArea.label}
               <ArrowRight className="h-4 w-4" />
             </Link>
+
+            {contextualResources && (
+              <section
+                id="guide-contextual-practice-links"
+                aria-labelledby="guide-contextual-practice-heading"
+                className="mt-6 border-t border-white/20 pt-5"
+              >
+                <h3 id="guide-contextual-practice-heading" className="font-bold">
+                  Related legal resources
+                </h3>
+
+                <p className="mt-2 text-sm leading-6 text-gray-200">
+                  {contextualResources.intro}
+                </p>
+
+                <div className="mt-4 flex flex-wrap gap-x-5 gap-y-3">
+                  {contextualResources.links.map(([label, href]) => (
+                    <Link
+                      key={href}
+                      to={href}
+                      className="text-sm font-semibold text-white underline underline-offset-4 hover:text-amber-300"
+                    >
+                      {label}
+                    </Link>
+                  ))}
+                </div>
+              </section>
+            )}
+
             {isSafetyGuide && (
               <div className="mt-5 flex flex-wrap gap-4 text-sm font-semibold">
                 <Link to="/el-paso-pedestrian-accident-lawyers/" className="underline">Pedestrian accident information</Link>

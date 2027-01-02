@@ -54,11 +54,82 @@ const samples = [
   '/el-paso-federal-criminal-defense-lawyers/',
   '/el-paso-appeals-lawyers/',
   '/guides/el-paso-bicycle-pedestrian-safety/',
+  '/guides/how-to-choose-a-lawyer-el-paso/',
+  '/guides/catastrophic-injury-future-care-lost-income-el-paso/',
   '/guides/el-paso-traffic-crash-statistics/',
   '/el-paso-pedestrian-accident-lawyers/',
   '/firm/bill-d-hicks',
   '/firm/carter-law-firm',
 ];
+
+const expectedContextualGuideLinks = {
+  "/guides/how-to-choose-a-lawyer-el-paso/": [
+    "/el-paso-personal-injury-lawyers/",
+    "/el-paso-criminal-defense-lawyers/"
+  ],
+  "/guides/el-paso-traffic-crash-statistics/": [
+    "/el-paso-personal-injury-lawyers/",
+    "/el-paso-motorcycle-accident-lawyers/",
+    "/el-paso-truck-accident-lawyers/",
+    "/el-paso-t-bone-accident-lawyers/"
+  ],
+  "/guides/what-to-do-after-car-accident-el-paso/": [
+    "/el-paso-personal-injury-lawyers/",
+    "/el-paso-wrong-way-accident-lawyers/",
+    "/el-paso-sideswipe-accident-lawyers/",
+    "/el-paso-lane-change-accident-lawyers/",
+    "/el-paso-merging-accident-lawyers/",
+    "/el-paso-failure-to-yield-accident-lawyers/",
+    "/el-paso-red-light-accident-lawyers/"
+  ],
+  "/guides/how-to-get-texas-crash-report-el-paso/": [
+    "/el-paso-personal-injury-lawyers/"
+  ],
+  "/guides/truck-accident-evidence-texas/": [
+    "/el-paso-semi-truck-accident-lawyer/",
+    "/el-paso-18-wheeler-accident-lawyer/"
+  ],
+  "/guides/catastrophic-injury-future-care-lost-income-el-paso/": [
+    "/el-paso-personal-injury-lawyers/",
+    "/el-paso-truck-accident-lawyers/",
+    "/el-paso-motorcycle-accident-lawyers/"
+  ]
+};
+
+for (const url of sitemapUrls(readFileSync('dist/sitemap.xml','utf8'))) {
+  const route = new URL(url).pathname;
+  const html = readFileSync(
+    resolve('dist', route.replace(/^\/+/, ''), 'index.html'),
+    'utf8'
+  );
+
+  const sections = [...html.matchAll(
+    /<section\b[^>]*\bid="guide-contextual-practice-links"[^>]*>[\s\S]*?<\/section>/gi
+  )];
+
+  const expected = expectedContextualGuideLinks[route];
+
+  if (!expected) {
+    if (sections.length) throw Error('Unexpected contextual links: ' + route);
+    continue;
+  }
+
+  if (sections.length !== 1) {
+    throw Error('Missing static contextual guide section: ' + route);
+  }
+
+  const links = [...sections[0][0].matchAll(
+    /<a\b[^>]*\bhref="([^"]+)"[^>]*>/gi
+  )].map(m => m[1]);
+
+  if (links.length !== expected.length ||
+      !expected.every(href => links.includes(href))) {
+    throw Error('Static contextual guide link mismatch: ' + route);
+  }
+}
+
+console.log('PASS: 19 static contextual links across six guides; no leakage');
+
 async function checkGuideSchema(page,path) {
   const expected="https://www.elpasosbestlawyers.com"+path;
   await page.waitForFunction(url=>{
@@ -193,6 +264,29 @@ try {
       }
     }
     const links = await page.locator('a[href]').evaluateAll(anchors=>anchors.map(a=>a.getAttribute('href')));
+
+    const expectedGuideLinks = expectedContextualGuideLinks[path];
+    const guideResources = page.locator('#guide-contextual-practice-links');
+
+    if (expectedGuideLinks) {
+      if (await guideResources.count() !== 1) {
+        throw Error('Missing rendered contextual guide resources: ' + path);
+      }
+
+      const actualGuideLinks = await guideResources.locator('a[href]').evaluateAll(
+        anchors => anchors.map(a => a.getAttribute('href'))
+      );
+
+      if (actualGuideLinks.length !== expectedGuideLinks.length ||
+          !expectedGuideLinks.every(href => actualGuideLinks.includes(href))) {
+        throw Error('Rendered contextual guide link mismatch: ' + path);
+      }
+
+      console.log('PASS: contextual guide links ' + path);
+    } else if (await guideResources.count()) {
+      throw Error('Contextual guide links leaked onto ' + path);
+    }
+
     const tBoneRoute = '/el-paso-t-bone-accident-lawyers/';
 
     if (path === tBoneRoute) {
